@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import type { Step } from 'react-joyride'
-import { useTour } from '@/hooks/useTour'
+import { useTour } from '@/shared/hooks/tour/useTour'
 
 const LIST_STEP_KEYS = [
   'title',

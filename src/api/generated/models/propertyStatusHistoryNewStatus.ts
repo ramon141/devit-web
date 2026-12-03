@@ -15,6 +15,7 @@ export const PropertyStatusHistoryNewStatus = {
   rented: 'rented',
   unavailable: 'unavailable',
   reserved: 'reserved',
+  simulated_negotiation: 'simulated_negotiation',
   sold: 'sold',
   expired: 'expired',
   to_republish: 'to_republish',

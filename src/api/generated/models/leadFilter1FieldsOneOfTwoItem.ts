@@ -57,4 +57,5 @@ export const LeadFilter1FieldsOneOfTwoItem = {
   categoryId: 'categoryId',
   assignedToId: 'assignedToId',
   assignedReception: 'assignedReception',
+  marketingOptOutAt: 'marketingOptOutAt',
 } as const;

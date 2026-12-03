@@ -53,4 +53,5 @@ export type LeadFilter1FieldsOneOf = {
   categoryId?: boolean;
   assignedToId?: boolean;
   assignedReception?: boolean;
+  marketingOptOutAt?: boolean;
 };

@@ -11,9 +11,9 @@ import {
   useZoneControllerUpdateById,
 } from '@/api/generated/api'
 import type { Zone } from '@/api/generated/models'
-import { usePromisePopup } from '@/contexts/PromisePopupContext'
-import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/utils/getErrorMessageFromRequest'
-import { emptyStringsToNull } from '@/utils/emptyStringsToNull'
+import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
+import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/utils/errors/getErrorMessageFromRequest'
+import { emptyStringsToNull } from '@/shared/utils/convert/emptyStringsToNull'
 import { createZoneSchema, type ZoneFormValues } from '@/pages/Amministrazione/Zone/schemas/zoneSchema'
 
 const emptyValues: ZoneFormValues = { name: '', city: '', region: '', active: true }

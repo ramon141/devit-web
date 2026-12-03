@@ -1,17 +1,17 @@
 import { useTranslation } from 'react-i18next'
 import { TagsIcon } from 'lucide-react'
-import ListToolbar from '@/components/ListToolbar'
-import TablePagination from '@/components/TablePagination'
-import JoyrideWrapper from '@/components/JoyrideWrapper'
-import TourFab from '@/components/TourFab'
+import ListToolbar from '@/components/list/ListToolbar'
+import TablePagination from '@/components/list/TablePagination'
+import JoyrideWrapper from '@/components/feedback/JoyrideWrapper'
+import TourFab from '@/components/feedback/TourFab'
 import type { PropertyCategory } from '@/api/generated/models'
 import { useCategoryList } from '@/pages/Amministrazione/Categorie/hooks/useCategoryList'
-import { useEditModalState } from '@/hooks/useEditModalState'
+import { useEditModalState } from '@/shared/hooks/ui/useEditModalState'
 import {
   useCategorieTour,
   MODAL_TOUR_START_STEP,
 } from '@/pages/Amministrazione/Categorie/hooks/useCategorieTour'
-import { useTourModalSync } from '@/hooks/useTourModalSync'
+import { useTourModalSync } from '@/shared/hooks/tour/useTourModalSync'
 import CategoryTable from '@/pages/Amministrazione/Categorie/components/CategoryTable'
 import CategoryFormModal from '@/pages/Amministrazione/Categorie/components/CategoryFormModal'
 

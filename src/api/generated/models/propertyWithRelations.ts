@@ -112,6 +112,8 @@ export interface PropertyWithRelations {
   /** @nullable */
   description?: string | null;
   /** @nullable */
+  internalDescription?: string | null;
+  /** @nullable */
   status?: PropertyWithRelationsStatus;
   /** @nullable */
   featured?: boolean | null;

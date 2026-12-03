@@ -9,8 +9,8 @@ import {
   useRentalContractControllerFind,
 } from '@/api/generated/api'
 import { useQueryClient } from '@tanstack/react-query'
-import { usePromisePopup } from '@/contexts/PromisePopupContext'
-import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/utils/getErrorMessageFromRequest'
+import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
+import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/utils/errors/getErrorMessageFromRequest'
 
 const MIN_INDEX_PERCENT = -50
 const MAX_INDEX_PERCENT = 100

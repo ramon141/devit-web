@@ -43,8 +43,6 @@ export interface UserPartialExcludingPasswordHashCreatedAtUpdatedAt {
   active?: boolean | null;
   /** @nullable */
   avatarId?: string | null;
-  /** @nullable */
-  branchId?: string | null;
   /**
    * @maxLength 7
    * @nullable

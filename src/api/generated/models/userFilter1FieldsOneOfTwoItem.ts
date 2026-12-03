@@ -26,6 +26,5 @@ export const UserFilter1FieldsOneOfTwoItem = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   avatarId: 'avatarId',
-  branchId: 'branchId',
   calendarColor: 'calendarColor',
 } as const;

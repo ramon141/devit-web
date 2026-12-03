@@ -7,7 +7,6 @@
  */
 import type { UserExcludingPasswordHashWithRelationsAccessLevel } from './userExcludingPasswordHashWithRelationsAccessLevel';
 import type { AttachmentExcludingPasswordHash } from './attachmentExcludingPasswordHash';
-import type { BranchExcludingPasswordHash } from './branchExcludingPasswordHash';
 
 /**
  * (tsType: Omit<UserWithRelations, 'passwordHash'>, schemaOptions: { includeRelations: true, exclude: [ 'passwordHash' ] })
@@ -50,8 +49,6 @@ export interface UserExcludingPasswordHashWithRelations {
   updatedAt: string;
   /** @nullable */
   avatarId?: string | null;
-  /** @nullable */
-  branchId?: string | null;
   /**
    * @maxLength 7
    * @nullable
@@ -60,5 +57,4 @@ export interface UserExcludingPasswordHashWithRelations {
   calendarColor?: string | null;
   avatar?: AttachmentExcludingPasswordHash;
   foreignKey?: unknown;
-  branch?: BranchExcludingPasswordHash;
 }

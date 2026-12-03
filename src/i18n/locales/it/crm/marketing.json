@@ -1,0 +1,272 @@
+{
+  "index": {
+    "title": "Marketing",
+    "description": "Monitora le comunicazioni inviate ai clienti",
+    "breadcrumb": "Marketing",
+    "dashboardTab": "Bacheca",
+    "inviaTab": "Invia campagna",
+    "storicoTab": "Storico",
+    "modelliTab": "Modelli",
+    "rimozioniTab": "Rimozioni",
+    "emailTab": "E-mail Marketing",
+    "whatsappTab": "WhatsApp Marketing",
+    "whatsappHint": "Per inviare un messaggio, vai alla scheda dell'immobile o del cliente.",
+    "comingSoonTitle": "Prossimamente",
+    "comingSoonDescription": "Area del proprietario, Customer Satisfaction, Gestim Analytics, Rivista dell'agenzia, Watermark e Gestione pubblicità.",
+    "matchesTab": "Compatibili"
+  },
+  "whatsappConnection": {
+    "title": {
+      "marketing": "Connessione WhatsApp Marketing",
+      "chatbot": "Connessione WhatsApp Chatbot"
+    },
+    "connected": "Tutto connesso",
+    "scanHint": "Scansiona il QR code con WhatsApp per collegare il numero",
+    "qrCodeAlt": "QR code per connettere WhatsApp",
+    "error": "Impossibile verificare lo stato della connessione WhatsApp",
+    "webhookTitle": "Webhook di stato",
+    "webhookConfigured": {
+      "marketing": "Webhook attivo: consegne e letture vengono registrate",
+      "chatbot": "Webhook attivo: il chatbot riceve i messaggi dei clienti"
+    },
+    "webhookMissing": {
+      "marketing": "Webhook non configurato: le letture dei messaggi non vengono registrate",
+      "chatbot": "Webhook non configurato: il chatbot non riceve i messaggi dei clienti"
+    },
+    "webhookRegister": "Crea configurazione Webhook",
+    "webhookPending": "Registrazione del webhook...",
+    "webhookSuccess": "Webhook registrato",
+    "webhookError": "Impossibile registrare il webhook"
+  },
+  "channelStatusDashboard": {
+    "total": "Totale (ultimi 30 giorni)",
+    "distributionByStatus": "Distribuzione per stato"
+  },
+  "templateChannelOptions": {
+    "email": "E-mail",
+    "whatsapp": "WhatsApp"
+  },
+  "templateCategoryOptions": {
+    "promozione": "Promozione",
+    "aggiornamento": "Aggiornamento",
+    "generico": "Generico"
+  },
+  "templateSchema": {
+    "nameRequired": "Nome obbligatorio",
+    "channelRequired": "Canale obbligatorio",
+    "categoryRequired": "Categoria obbligatoria",
+    "bodyRequired": "Testo obbligatorio",
+    "subjectRequiredForEmail": "L'oggetto è obbligatorio per i modelli via e-mail"
+  },
+  "templateForm": {
+    "pendingCreate": "Creazione modello...",
+    "pendingUpdate": "Aggiornamento modello...",
+    "successCreate": "Modello creato",
+    "successUpdate": "Modello aggiornato",
+    "error": "Errore nel salvataggio del modello"
+  },
+  "deleteTemplate": {
+    "pending": "Eliminazione modello...",
+    "success": "Modello eliminato",
+    "error": "Errore nell'eliminazione del modello"
+  },
+  "templateFormModal": {
+    "newTitle": "Nuovo modello",
+    "editTitle": "Modifica modello",
+    "nameLabel": "Nome",
+    "namePlaceholder": "Es. Promozione estiva",
+    "channelLabel": "Canale",
+    "categoryLabel": "Categoria",
+    "subjectLabel": "Oggetto",
+    "subjectPlaceholder": "Oggetto dell'e-mail",
+    "bodyLabel": "Testo",
+    "bodyPlaceholder": "Testo del messaggio...",
+    "activeLabel": "Attivo"
+  },
+  "templateTableColumns": {
+    "name": "Nome",
+    "channel": "Canale",
+    "category": "Categoria",
+    "status": "Stato",
+    "active": "Attivo",
+    "inactive": "Inattivo",
+    "actions": "Azioni"
+  },
+  "templateTable": {
+    "empty": "Nessun modello trovato",
+    "deleteTitle": "Elimina modello",
+    "deleteDescription": "Vuoi eliminare il modello \"{{name}}\"?",
+    "deleteConfirm": "Elimina"
+  },
+  "modelliTab": {
+    "searchPlaceholder": "Cerca modello...",
+    "newLabel": "Nuovo modello"
+  },
+  "optOutForm": {
+    "pending": "Registrazione rimozione...",
+    "success": "Rimozione registrata",
+    "error": "Errore nella registrazione della rimozione"
+  },
+  "deleteOptOut": {
+    "pending": "Eliminazione in corso...",
+    "success": "Rimozione eliminata",
+    "error": "Errore nell'eliminazione"
+  },
+  "optOutFormModal": {
+    "title": "Nuova rimozione",
+    "personLabel": "Persona",
+    "channelLabel": "Canale",
+    "reasonLabel": "Motivo",
+    "reasonPlaceholder": "Motivo (opzionale)",
+    "personRequired": "Seleziona una persona"
+  },
+  "optOutTable": {
+    "person": "Persona",
+    "channel": "Canale",
+    "reason": "Motivo",
+    "date": "Data",
+    "actions": "Azioni",
+    "empty": "Nessuna rimozione registrata",
+    "deleteTitle": "Elimina rimozione",
+    "deleteDescription": "Vuoi eliminare la rimozione di \"{{name}}\"?",
+    "deleteConfirm": "Elimina"
+  },
+  "rimozioniTab": {
+    "newLabel": "Nuova rimozione"
+  },
+  "storicoTab": {
+    "campaign": "Campagna",
+    "channel": "Canale",
+    "sentAt": "Data invio",
+    "total": "Totale",
+    "sent": "Inviate",
+    "failed": "Fallite",
+    "read": "Lette",
+    "empty": "Nessuna campagna inviata",
+    "untitled": "Campagna del {{date}}"
+  },
+  "campaignDetailDialog": {
+    "title": "Dettaglio campagna",
+    "recipient": "Destinatario",
+    "status": "Stato",
+    "sentAt": "Data invio",
+    "readAt": "Letto",
+    "clickedAt": "Cliccato",
+    "content": "Contenuto",
+    "contentTitle": "Contenuto inviato",
+    "viewContent": "Visualizza",
+    "empty": "Nessun invio trovato per questa campagna"
+  },
+  "sendCampaign": {
+    "recipientsTitle": "Destinatari",
+    "propertiesTitle": "Immobili da allegare",
+    "contentTitle": "Contenuto",
+    "whatsappDisabled": "Provider non configurato",
+    "searchPeoplePlaceholder": "Cerca persona...",
+    "noPeople": "Nessuna persona trovata",
+    "leadsTitle": "Lead",
+    "searchLeadsPlaceholder": "Cerca lead...",
+    "noLeads": "Nessun lead trovato",
+    "selectedCount": "{{count}} selezionati",
+    "searchPropertiesPlaceholder": "Cerca per codice o titolo...",
+    "noProperties": "Nessun immobile trovato",
+    "templateLabel": "Modello",
+    "templatePlaceholder": "Seleziona un modello",
+    "subjectLabel": "Oggetto",
+    "contentLabel": "Messaggio",
+    "sendLabel": "Invia",
+    "pending": "Invio in corso...",
+    "success": "Inviate {{sent}}, fallite {{failed}}, saltate {{skipped}}",
+    "error": "Errore nell'invio della campagna",
+    "lastResult": "Ultimo invio: {{sent}} inviate, {{failed}} fallite, {{skipped}} saltate",
+    "missingEmail": "Senza e-mail",
+    "missingPhone": "Senza telefono",
+    "prefill": {
+      "title": "Invio immobili compatibili",
+      "description": "Clienti e immobili sono già selezionati. Scegli e-mail o WhatsApp, rivedi il messaggio e invia.",
+      "clients_one": "{{count}} cliente selezionato",
+      "clients_other": "{{count}} clienti selezionati",
+      "properties_one": "{{count}} immobile selezionato",
+      "properties_other": "{{count}} immobili selezionati"
+    }
+  },
+  "tour": {
+    "title": {
+      "title": "Marketing",
+      "content": "Qui monitori le comunicazioni inviate ai clienti via e-mail e WhatsApp."
+    },
+    "dashboardTab": {
+      "title": "Bacheca",
+      "content": "Mostra lo stato dei canali e-mail e WhatsApp."
+    },
+    "inviaTab": {
+      "title": "Invia campagna",
+      "content": "Invia una nuova campagna e-mail o WhatsApp ai tuoi contatti."
+    },
+    "storicoTab": {
+      "title": "Storico",
+      "content": "Consulta lo storico delle campagne già inviate."
+    },
+    "modelliTab": {
+      "title": "Modelli",
+      "content": "Gestisci i modelli di messaggio riutilizzabili."
+    },
+    "rimozioniTab": {
+      "title": "Rimozioni",
+      "content": "Vedi chi ha richiesto di non ricevere più comunicazioni."
+    }
+  },
+  "hints": {
+    "whatsappPrefix": "I numeri senza prefisso 55 ricevono il 55 in automatico (standard brasiliano): verifica i numeri italiani."
+  },
+  "leadGroup": {
+    "description": "Filtra per quartiere e via, controlla l'elenco e aggiungi il gruppo ai destinatari.",
+    "neighborhoods": "Quartieri",
+    "neighborhoodsPlaceholder": "Tutti i quartieri",
+    "street": "Via",
+    "streetPlaceholder": "Tutte le vie",
+    "selectAll": "Seleziona tutti",
+    "clearAll": "Deseleziona tutti",
+    "loading": "Caricamento...",
+    "excluded": "{{count}} esclusi: {{optedOut}} non vogliono ricevere comunicazioni, {{withoutContact}} senza contatto per questo canale",
+    "cancel": "Annulla",
+    "confirm": "Aggiungi {{count}} destinatari",
+    "openButton": "Seleziona gruppo",
+    "added": "{{count}} lead dal gruppo",
+    "lead": {
+      "title": "Seleziona gruppo di lead",
+      "count": "{{selected}} di {{total}} lead nel gruppo",
+      "search": "Cerca lead...",
+      "empty": "Nessun lead trovato"
+    },
+    "person": {
+      "title": "Seleziona gruppo di persone",
+      "count": "{{selected}} di {{total}} persone nel gruppo",
+      "search": "Cerca persona...",
+      "empty": "Nessuna persona trovata"
+    }
+  },
+  "matches": {
+    "title": "Immobili compatibili da inviare",
+    "description": "Compatibilità ancora senza contatto. Seleziona clienti e immobili, scegli e-mail o WhatsApp e invia direttamente da qui.",
+    "selectAll": "Seleziona tutti ({{count}})",
+    "selectedSummary": "{{clients}} cliente/i e {{properties}} immobile/i selezionati",
+    "sendSelected": "Invia selezionati",
+    "empty": "Nessuna compatibilità in attesa di contatto.",
+    "groupCount": "{{selected}} di {{total}} immobile/i",
+    "sendNow": "Invia ora",
+    "hiddenCount": "Mostrati i 10 più compatibili. Ci sono altri {{count}} immobile/i per questo cliente.",
+    "fixedTemplate": "Verrà inviato con il modello standard degli immobili compatibili.",
+    "contact": {
+      "addEmail": "Aggiungi e-mail",
+      "addPhone": "Aggiungi telefono",
+      "emailPlaceholder": "nome@esempio.com",
+      "phonePlaceholder": "Telefono, es. +39 333 1234567",
+      "save": "Salva",
+      "cancel": "Annulla",
+      "pending": "Salvataggio contatto...",
+      "success": "Contatto salvato",
+      "error": "Impossibile salvare il contatto"
+    }
+  }
+}

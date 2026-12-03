@@ -11,10 +11,10 @@ import {
   usePropertyCategoryControllerUpdateById,
 } from '@/api/generated/api'
 import type { PropertyCategory } from '@/api/generated/models'
-import { usePromisePopup } from '@/contexts/PromisePopupContext'
-import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/utils/getErrorMessageFromRequest'
-import { emptyStringsToNull } from '@/utils/emptyStringsToNull'
-import { toNumberOrNull } from '@/utils/toNumberOrNull'
+import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
+import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/utils/errors/getErrorMessageFromRequest'
+import { emptyStringsToNull } from '@/shared/utils/convert/emptyStringsToNull'
+import { toNumberOrNull } from '@/shared/utils/convert/toNumberOrNull'
 import { createCategorySchema, type CategoryFormValues } from '@/pages/Amministrazione/Categorie/schemas/categorySchema'
 
 const emptyValues: CategoryFormValues = {

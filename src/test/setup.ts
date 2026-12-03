@@ -3,7 +3,7 @@ import { cleanup } from '@testing-library/react'
 import { faker } from '@faker-js/faker'
 import { afterAll, afterEach, beforeAll } from 'vitest'
 import '@/i18n'
-import { server } from './server'
+import { server } from './mocks/server'
 import { installBrowserPolyfills } from './polyfills'
 
 // As respostas padrão do orval geram listas com `faker.number.int({ min: 1, max: 10 })`

@@ -1,6 +1,6 @@
 import axios from 'axios'
 import type { AxiosRequestConfig, AxiosError, AxiosResponse } from 'axios'
-import { Auth } from '@/auth'
+import { Auth } from '@/app/auth'
 
 type ParamValue =
   | string

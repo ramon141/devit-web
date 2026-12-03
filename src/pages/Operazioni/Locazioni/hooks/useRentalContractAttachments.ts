@@ -7,9 +7,9 @@ import {
   useContractAttachmentControllerDeleteById,
   useContractAttachmentControllerFind,
 } from '@/api/generated/api'
-import { useAttachmentUpload } from '@/hooks/useAttachmentUpload'
-import { usePromisePopup } from '@/contexts/PromisePopupContext'
-import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/utils/getErrorMessageFromRequest'
+import { useAttachmentUpload } from '@/shared/hooks/ui/useAttachmentUpload'
+import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
+import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/utils/errors/getErrorMessageFromRequest'
 
 export function useRentalContractAttachments(contractId: string) {
   const { t } = useTranslation('operazioni')

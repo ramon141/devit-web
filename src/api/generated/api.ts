@@ -107,36 +107,6 @@ import type {
   AuthControllerResetPassword415,
   AuthControllerResetPassword422,
   AuthControllerResetPasswordBody,
-  Branch,
-  BranchControllerCount400,
-  BranchControllerCount401,
-  BranchControllerCount422,
-  BranchControllerCountParams,
-  BranchControllerCreate400,
-  BranchControllerCreate401,
-  BranchControllerCreate415,
-  BranchControllerCreate422,
-  BranchControllerDeleteById400,
-  BranchControllerDeleteById401,
-  BranchControllerDeleteById404,
-  BranchControllerDeleteById422,
-  BranchControllerFind400,
-  BranchControllerFind401,
-  BranchControllerFind422,
-  BranchControllerFindById400,
-  BranchControllerFindById401,
-  BranchControllerFindById404,
-  BranchControllerFindById422,
-  BranchControllerFindByIdParams,
-  BranchControllerFindParams,
-  BranchControllerUpdateById400,
-  BranchControllerUpdateById401,
-  BranchControllerUpdateById404,
-  BranchControllerUpdateById415,
-  BranchControllerUpdateById422,
-  BranchExcludingAddressIdCreatedAtUpdatedAtActiveWithRelations,
-  BranchPartialExcludingCreatedAtUpdatedAt,
-  BranchWithRelations,
   CalendarEvent,
   CalendarEventAttachment,
   CalendarEventAttachmentControllerCreate400,
@@ -521,7 +491,6 @@ import type {
   NeighborhoodPartialExcludingCreatedAtUpdatedAt,
   NeighborhoodWithRelations,
   NewAddress,
-  NewBranch,
   NewCalendarEvent,
   NewCalendarEventAttachment,
   NewCalendarEventOutcome,
@@ -577,36 +546,6 @@ import type {
   NotificationControllerUpdateById422,
   NotificationPartialExcludingCreatedAtUpdatedAt,
   NotificationWithRelations,
-  OwnerPortalAccessControllerCreate400,
-  OwnerPortalAccessControllerCreate401,
-  OwnerPortalAccessControllerCreate415,
-  OwnerPortalAccessControllerCreate422,
-  OwnerPortalAccessControllerCreateBody,
-  OwnerPortalAccessControllerFind400,
-  OwnerPortalAccessControllerFind401,
-  OwnerPortalAccessControllerFind422,
-  OwnerPortalAccessControllerFindParams,
-  OwnerPortalAccessControllerResetPin200,
-  OwnerPortalAccessControllerResetPin400,
-  OwnerPortalAccessControllerResetPin401,
-  OwnerPortalAccessControllerResetPin404,
-  OwnerPortalAccessControllerResetPin422,
-  OwnerPortalAccessControllerUpdateById400,
-  OwnerPortalAccessControllerUpdateById401,
-  OwnerPortalAccessControllerUpdateById404,
-  OwnerPortalAccessControllerUpdateById415,
-  OwnerPortalAccessControllerUpdateById422,
-  OwnerPortalAccessExcludingPinHash,
-  OwnerPortalAccessExcludingPinHash1,
-  OwnerPortalAccessPartialExcludingIdPersonIdPinHashCreatedAtUpdatedAtLastAccessAtAccessCount,
-  OwnerPortalControllerLogin200,
-  OwnerPortalControllerLogin400,
-  OwnerPortalControllerLogin415,
-  OwnerPortalControllerLogin422,
-  OwnerPortalControllerLoginBody,
-  OwnerPortalControllerMyProperties200Item,
-  OwnerPortalControllerMyProperties400,
-  OwnerPortalControllerMyProperties422,
   Person,
   PersonActivityControllerFindActivities200,
   PersonActivityControllerFindActivities400,
@@ -1061,12 +1000,15 @@ import type {
   PropertySummaryControllerSummaryPdf401,
   PropertySummaryControllerSummaryPdf404,
   PropertySummaryControllerSummaryPdf422,
+  PropertyTypeControllerFind400,
+  PropertyTypeControllerFind401,
+  PropertyTypeControllerFind422,
+  PropertyTypeControllerFindParams,
+  PropertyTypeWithRelations,
   PropertyWithRelations,
   PublicAttachmentControllerRedirectToFile400,
   PublicAttachmentControllerRedirectToFile404,
   PublicAttachmentControllerRedirectToFile422,
-  PublicBranchControllerFind400,
-  PublicBranchControllerFind422,
   PublicHomeVideoControllerCurrent200,
   PublicHomeVideoControllerCurrent400,
   PublicHomeVideoControllerCurrent422,
@@ -1095,6 +1037,12 @@ import type {
   PublicPropertyMapControllerFind200Item,
   PublicPropertyMapControllerFind400,
   PublicPropertyMapControllerFind422,
+  PublicSiteFieldsControllerFind200Item,
+  PublicSiteFieldsControllerFind400,
+  PublicSiteFieldsControllerFind422,
+  PublicUnsubscribeControllerUnsubscribe400,
+  PublicUnsubscribeControllerUnsubscribe422,
+  PublicUnsubscribeControllerUnsubscribeParams,
   PublicZoneControllerFind200Item,
   PublicZoneControllerFind400,
   PublicZoneControllerFind422,
@@ -2541,487 +2489,6 @@ export const useAuthControllerResetPassword = <TError = ErrorType<AuthController
       return useMutation(mutationOptions, queryClient);
     }
     
-/**
- * @summary Count Branchs
- */
-export const branchControllerCount = (
-    params?: BranchControllerCountParams,
- options?: SecondParameter<typeof mutator>,signal?: AbortSignal
-) => {
-      
-      
-      return mutator<LoopbackCount>(
-      {url: `/branches/count`, method: 'GET',
-        params, signal
-    },
-      options);
-    }
-  
-
-
-
-export const getBranchControllerCountQueryKey = (params?: BranchControllerCountParams,) => {
-    return [
-    `/branches/count`, ...(params ? [params]: [])
-    ] as const;
-    }
-
-    
-export const getBranchControllerCountQueryOptions = <TData = Awaited<ReturnType<typeof branchControllerCount>>, TError = ErrorType<BranchControllerCount400 | BranchControllerCount401 | BranchControllerCount422>>(params?: BranchControllerCountParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof branchControllerCount>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getBranchControllerCountQueryKey(params);
-
-  
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof branchControllerCount>>> = ({ signal }) => branchControllerCount(params, requestOptions, signal);
-
-      
-
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof branchControllerCount>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type BranchControllerCountQueryResult = NonNullable<Awaited<ReturnType<typeof branchControllerCount>>>
-export type BranchControllerCountQueryError = ErrorType<BranchControllerCount400 | BranchControllerCount401 | BranchControllerCount422>
-
-
-export function useBranchControllerCount<TData = Awaited<ReturnType<typeof branchControllerCount>>, TError = ErrorType<BranchControllerCount400 | BranchControllerCount401 | BranchControllerCount422>>(
- params: undefined |  BranchControllerCountParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof branchControllerCount>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof branchControllerCount>>,
-          TError,
-          Awaited<ReturnType<typeof branchControllerCount>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useBranchControllerCount<TData = Awaited<ReturnType<typeof branchControllerCount>>, TError = ErrorType<BranchControllerCount400 | BranchControllerCount401 | BranchControllerCount422>>(
- params?: BranchControllerCountParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof branchControllerCount>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof branchControllerCount>>,
-          TError,
-          Awaited<ReturnType<typeof branchControllerCount>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useBranchControllerCount<TData = Awaited<ReturnType<typeof branchControllerCount>>, TError = ErrorType<BranchControllerCount400 | BranchControllerCount401 | BranchControllerCount422>>(
- params?: BranchControllerCountParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof branchControllerCount>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Count Branchs
- */
-
-export function useBranchControllerCount<TData = Awaited<ReturnType<typeof branchControllerCount>>, TError = ErrorType<BranchControllerCount400 | BranchControllerCount401 | BranchControllerCount422>>(
- params?: BranchControllerCountParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof branchControllerCount>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getBranchControllerCountQueryOptions(params,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
-
-  return query;
-}
-
-
-
-
-
-/**
- * @summary Update a Branch by id
- */
-export const branchControllerUpdateById = (
-    id: string,
-    branchPartialExcludingCreatedAtUpdatedAt: BodyType<BranchPartialExcludingCreatedAtUpdatedAt>,
- options?: SecondParameter<typeof mutator>,) => {
-      
-      
-      return mutator<unknown>(
-      {url: `/branches/${id}`, method: 'PATCH',
-      headers: {'Content-Type': 'application/json', },
-      data: branchPartialExcludingCreatedAtUpdatedAt
-    },
-      options);
-    }
-  
-
-
-export const getBranchControllerUpdateByIdMutationOptions = <TError = ErrorType<BranchControllerUpdateById400 | BranchControllerUpdateById401 | BranchControllerUpdateById404 | BranchControllerUpdateById415 | BranchControllerUpdateById422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof branchControllerUpdateById>>, TError,{id: string;data: BodyType<BranchPartialExcludingCreatedAtUpdatedAt>}, TContext>, request?: SecondParameter<typeof mutator>}
-): UseMutationOptions<Awaited<ReturnType<typeof branchControllerUpdateById>>, TError,{id: string;data: BodyType<BranchPartialExcludingCreatedAtUpdatedAt>}, TContext> => {
-
-const mutationKey = ['branchControllerUpdateById'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof branchControllerUpdateById>>, {id: string;data: BodyType<BranchPartialExcludingCreatedAtUpdatedAt>}> = (props) => {
-          const {id,data} = props ?? {};
-
-          return  branchControllerUpdateById(id,data,requestOptions)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type BranchControllerUpdateByIdMutationResult = NonNullable<Awaited<ReturnType<typeof branchControllerUpdateById>>>
-    export type BranchControllerUpdateByIdMutationBody = BodyType<BranchPartialExcludingCreatedAtUpdatedAt>
-    export type BranchControllerUpdateByIdMutationError = ErrorType<BranchControllerUpdateById400 | BranchControllerUpdateById401 | BranchControllerUpdateById404 | BranchControllerUpdateById415 | BranchControllerUpdateById422>
-
-    /**
- * @summary Update a Branch by id
- */
-export const useBranchControllerUpdateById = <TError = ErrorType<BranchControllerUpdateById400 | BranchControllerUpdateById401 | BranchControllerUpdateById404 | BranchControllerUpdateById415 | BranchControllerUpdateById422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof branchControllerUpdateById>>, TError,{id: string;data: BodyType<BranchPartialExcludingCreatedAtUpdatedAt>}, TContext>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof branchControllerUpdateById>>,
-        TError,
-        {id: string;data: BodyType<BranchPartialExcludingCreatedAtUpdatedAt>},
-        TContext
-      > => {
-
-      const mutationOptions = getBranchControllerUpdateByIdMutationOptions(options);
-
-      return useMutation(mutationOptions, queryClient);
-    }
-    
-/**
- * @summary Get a Branch by id
- */
-export const branchControllerFindById = (
-    id: string,
-    params?: BranchControllerFindByIdParams,
- options?: SecondParameter<typeof mutator>,signal?: AbortSignal
-) => {
-      
-      
-      return mutator<BranchWithRelations>(
-      {url: `/branches/${id}`, method: 'GET',
-        params, signal
-    },
-      options);
-    }
-  
-
-
-
-export const getBranchControllerFindByIdQueryKey = (id?: string,
-    params?: BranchControllerFindByIdParams,) => {
-    return [
-    `/branches/${id}`, ...(params ? [params]: [])
-    ] as const;
-    }
-
-    
-export const getBranchControllerFindByIdQueryOptions = <TData = Awaited<ReturnType<typeof branchControllerFindById>>, TError = ErrorType<BranchControllerFindById400 | BranchControllerFindById401 | BranchControllerFindById404 | BranchControllerFindById422>>(id: string,
-    params?: BranchControllerFindByIdParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof branchControllerFindById>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getBranchControllerFindByIdQueryKey(id,params);
-
-  
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof branchControllerFindById>>> = ({ signal }) => branchControllerFindById(id,params, requestOptions, signal);
-
-      
-
-      
-
-   return  { queryKey, queryFn, enabled: !!(id), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof branchControllerFindById>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type BranchControllerFindByIdQueryResult = NonNullable<Awaited<ReturnType<typeof branchControllerFindById>>>
-export type BranchControllerFindByIdQueryError = ErrorType<BranchControllerFindById400 | BranchControllerFindById401 | BranchControllerFindById404 | BranchControllerFindById422>
-
-
-export function useBranchControllerFindById<TData = Awaited<ReturnType<typeof branchControllerFindById>>, TError = ErrorType<BranchControllerFindById400 | BranchControllerFindById401 | BranchControllerFindById404 | BranchControllerFindById422>>(
- id: string,
-    params: undefined |  BranchControllerFindByIdParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof branchControllerFindById>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof branchControllerFindById>>,
-          TError,
-          Awaited<ReturnType<typeof branchControllerFindById>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useBranchControllerFindById<TData = Awaited<ReturnType<typeof branchControllerFindById>>, TError = ErrorType<BranchControllerFindById400 | BranchControllerFindById401 | BranchControllerFindById404 | BranchControllerFindById422>>(
- id: string,
-    params?: BranchControllerFindByIdParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof branchControllerFindById>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof branchControllerFindById>>,
-          TError,
-          Awaited<ReturnType<typeof branchControllerFindById>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useBranchControllerFindById<TData = Awaited<ReturnType<typeof branchControllerFindById>>, TError = ErrorType<BranchControllerFindById400 | BranchControllerFindById401 | BranchControllerFindById404 | BranchControllerFindById422>>(
- id: string,
-    params?: BranchControllerFindByIdParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof branchControllerFindById>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Get a Branch by id
- */
-
-export function useBranchControllerFindById<TData = Awaited<ReturnType<typeof branchControllerFindById>>, TError = ErrorType<BranchControllerFindById400 | BranchControllerFindById401 | BranchControllerFindById404 | BranchControllerFindById422>>(
- id: string,
-    params?: BranchControllerFindByIdParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof branchControllerFindById>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getBranchControllerFindByIdQueryOptions(id,params,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
-
-  return query;
-}
-
-
-
-
-
-/**
- * @summary Delete a Branch by id
- */
-export const branchControllerDeleteById = (
-    id: string,
- options?: SecondParameter<typeof mutator>,) => {
-      
-      
-      return mutator<unknown>(
-      {url: `/branches/${id}`, method: 'DELETE'
-    },
-      options);
-    }
-  
-
-
-export const getBranchControllerDeleteByIdMutationOptions = <TError = ErrorType<BranchControllerDeleteById400 | BranchControllerDeleteById401 | BranchControllerDeleteById404 | BranchControllerDeleteById422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof branchControllerDeleteById>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof mutator>}
-): UseMutationOptions<Awaited<ReturnType<typeof branchControllerDeleteById>>, TError,{id: string}, TContext> => {
-
-const mutationKey = ['branchControllerDeleteById'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof branchControllerDeleteById>>, {id: string}> = (props) => {
-          const {id} = props ?? {};
-
-          return  branchControllerDeleteById(id,requestOptions)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type BranchControllerDeleteByIdMutationResult = NonNullable<Awaited<ReturnType<typeof branchControllerDeleteById>>>
-    
-    export type BranchControllerDeleteByIdMutationError = ErrorType<BranchControllerDeleteById400 | BranchControllerDeleteById401 | BranchControllerDeleteById404 | BranchControllerDeleteById422>
-
-    /**
- * @summary Delete a Branch by id
- */
-export const useBranchControllerDeleteById = <TError = ErrorType<BranchControllerDeleteById400 | BranchControllerDeleteById401 | BranchControllerDeleteById404 | BranchControllerDeleteById422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof branchControllerDeleteById>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof branchControllerDeleteById>>,
-        TError,
-        {id: string},
-        TContext
-      > => {
-
-      const mutationOptions = getBranchControllerDeleteByIdMutationOptions(options);
-
-      return useMutation(mutationOptions, queryClient);
-    }
-    
-/**
- * @summary Create a new Branch
- */
-export const branchControllerCreate = (
-    newBranch: BodyType<NewBranch>,
- options?: SecondParameter<typeof mutator>,signal?: AbortSignal
-) => {
-      
-      
-      return mutator<Branch>(
-      {url: `/branches`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: newBranch, signal
-    },
-      options);
-    }
-  
-
-
-export const getBranchControllerCreateMutationOptions = <TError = ErrorType<BranchControllerCreate400 | BranchControllerCreate401 | BranchControllerCreate415 | BranchControllerCreate422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof branchControllerCreate>>, TError,{data: BodyType<NewBranch>}, TContext>, request?: SecondParameter<typeof mutator>}
-): UseMutationOptions<Awaited<ReturnType<typeof branchControllerCreate>>, TError,{data: BodyType<NewBranch>}, TContext> => {
-
-const mutationKey = ['branchControllerCreate'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof branchControllerCreate>>, {data: BodyType<NewBranch>}> = (props) => {
-          const {data} = props ?? {};
-
-          return  branchControllerCreate(data,requestOptions)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type BranchControllerCreateMutationResult = NonNullable<Awaited<ReturnType<typeof branchControllerCreate>>>
-    export type BranchControllerCreateMutationBody = BodyType<NewBranch>
-    export type BranchControllerCreateMutationError = ErrorType<BranchControllerCreate400 | BranchControllerCreate401 | BranchControllerCreate415 | BranchControllerCreate422>
-
-    /**
- * @summary Create a new Branch
- */
-export const useBranchControllerCreate = <TError = ErrorType<BranchControllerCreate400 | BranchControllerCreate401 | BranchControllerCreate415 | BranchControllerCreate422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof branchControllerCreate>>, TError,{data: BodyType<NewBranch>}, TContext>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof branchControllerCreate>>,
-        TError,
-        {data: BodyType<NewBranch>},
-        TContext
-      > => {
-
-      const mutationOptions = getBranchControllerCreateMutationOptions(options);
-
-      return useMutation(mutationOptions, queryClient);
-    }
-    
-/**
- * @summary List Branchs
- */
-export const branchControllerFind = (
-    params?: BranchControllerFindParams,
- options?: SecondParameter<typeof mutator>,signal?: AbortSignal
-) => {
-      
-      
-      return mutator<BranchWithRelations[]>(
-      {url: `/branches`, method: 'GET',
-        params, signal
-    },
-      options);
-    }
-  
-
-
-
-export const getBranchControllerFindQueryKey = (params?: BranchControllerFindParams,) => {
-    return [
-    `/branches`, ...(params ? [params]: [])
-    ] as const;
-    }
-
-    
-export const getBranchControllerFindQueryOptions = <TData = Awaited<ReturnType<typeof branchControllerFind>>, TError = ErrorType<BranchControllerFind400 | BranchControllerFind401 | BranchControllerFind422>>(params?: BranchControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof branchControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getBranchControllerFindQueryKey(params);
-
-  
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof branchControllerFind>>> = ({ signal }) => branchControllerFind(params, requestOptions, signal);
-
-      
-
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof branchControllerFind>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type BranchControllerFindQueryResult = NonNullable<Awaited<ReturnType<typeof branchControllerFind>>>
-export type BranchControllerFindQueryError = ErrorType<BranchControllerFind400 | BranchControllerFind401 | BranchControllerFind422>
-
-
-export function useBranchControllerFind<TData = Awaited<ReturnType<typeof branchControllerFind>>, TError = ErrorType<BranchControllerFind400 | BranchControllerFind401 | BranchControllerFind422>>(
- params: undefined |  BranchControllerFindParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof branchControllerFind>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof branchControllerFind>>,
-          TError,
-          Awaited<ReturnType<typeof branchControllerFind>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useBranchControllerFind<TData = Awaited<ReturnType<typeof branchControllerFind>>, TError = ErrorType<BranchControllerFind400 | BranchControllerFind401 | BranchControllerFind422>>(
- params?: BranchControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof branchControllerFind>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof branchControllerFind>>,
-          TError,
-          Awaited<ReturnType<typeof branchControllerFind>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useBranchControllerFind<TData = Awaited<ReturnType<typeof branchControllerFind>>, TError = ErrorType<BranchControllerFind400 | BranchControllerFind401 | BranchControllerFind422>>(
- params?: BranchControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof branchControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary List Branchs
- */
-
-export function useBranchControllerFind<TData = Awaited<ReturnType<typeof branchControllerFind>>, TError = ErrorType<BranchControllerFind400 | BranchControllerFind401 | BranchControllerFind422>>(
- params?: BranchControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof branchControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getBranchControllerFindQueryOptions(params,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
-
-  return query;
-}
-
-
-
-
-
 /**
  * @summary Delete a Calendar Event Attachment by id
  */
@@ -8740,451 +8207,6 @@ export function useNotificationControllerFind<TData = Awaited<ReturnType<typeof 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getNotificationControllerFindQueryOptions(params,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
-
-  return query;
-}
-
-
-
-
-
-/**
- * @summary Login do proprietário (email + PIN)
- */
-export const ownerPortalControllerLogin = (
-    ownerPortalControllerLoginBody: BodyType<OwnerPortalControllerLoginBody>,
- options?: SecondParameter<typeof mutator>,signal?: AbortSignal
-) => {
-      
-      
-      return mutator<OwnerPortalControllerLogin200>(
-      {url: `/owner-portal/login`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: ownerPortalControllerLoginBody, signal
-    },
-      options);
-    }
-  
-
-
-export const getOwnerPortalControllerLoginMutationOptions = <TError = ErrorType<OwnerPortalControllerLogin400 | unknown | OwnerPortalControllerLogin415 | OwnerPortalControllerLogin422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof ownerPortalControllerLogin>>, TError,{data: BodyType<OwnerPortalControllerLoginBody>}, TContext>, request?: SecondParameter<typeof mutator>}
-): UseMutationOptions<Awaited<ReturnType<typeof ownerPortalControllerLogin>>, TError,{data: BodyType<OwnerPortalControllerLoginBody>}, TContext> => {
-
-const mutationKey = ['ownerPortalControllerLogin'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof ownerPortalControllerLogin>>, {data: BodyType<OwnerPortalControllerLoginBody>}> = (props) => {
-          const {data} = props ?? {};
-
-          return  ownerPortalControllerLogin(data,requestOptions)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type OwnerPortalControllerLoginMutationResult = NonNullable<Awaited<ReturnType<typeof ownerPortalControllerLogin>>>
-    export type OwnerPortalControllerLoginMutationBody = BodyType<OwnerPortalControllerLoginBody>
-    export type OwnerPortalControllerLoginMutationError = ErrorType<OwnerPortalControllerLogin400 | unknown | OwnerPortalControllerLogin415 | OwnerPortalControllerLogin422>
-
-    /**
- * @summary Login do proprietário (email + PIN)
- */
-export const useOwnerPortalControllerLogin = <TError = ErrorType<OwnerPortalControllerLogin400 | unknown | OwnerPortalControllerLogin415 | OwnerPortalControllerLogin422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof ownerPortalControllerLogin>>, TError,{data: BodyType<OwnerPortalControllerLoginBody>}, TContext>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof ownerPortalControllerLogin>>,
-        TError,
-        {data: BodyType<OwnerPortalControllerLoginBody>},
-        TContext
-      > => {
-
-      const mutationOptions = getOwnerPortalControllerLoginMutationOptions(options);
-
-      return useMutation(mutationOptions, queryClient);
-    }
-    
-/**
- * @summary Imóveis do proprietário autenticado (read-only)
- */
-export const ownerPortalControllerMyProperties = (
-    
- options?: SecondParameter<typeof mutator>,signal?: AbortSignal
-) => {
-      
-      
-      return mutator<OwnerPortalControllerMyProperties200Item[]>(
-      {url: `/owner-portal/me/properties`, method: 'GET', signal
-    },
-      options);
-    }
-  
-
-
-
-export const getOwnerPortalControllerMyPropertiesQueryKey = () => {
-    return [
-    `/owner-portal/me/properties`
-    ] as const;
-    }
-
-    
-export const getOwnerPortalControllerMyPropertiesQueryOptions = <TData = Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>, TError = ErrorType<OwnerPortalControllerMyProperties400 | unknown | OwnerPortalControllerMyProperties422>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getOwnerPortalControllerMyPropertiesQueryKey();
-
-  
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>> = ({ signal }) => ownerPortalControllerMyProperties(requestOptions, signal);
-
-      
-
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type OwnerPortalControllerMyPropertiesQueryResult = NonNullable<Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>>
-export type OwnerPortalControllerMyPropertiesQueryError = ErrorType<OwnerPortalControllerMyProperties400 | unknown | OwnerPortalControllerMyProperties422>
-
-
-export function useOwnerPortalControllerMyProperties<TData = Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>, TError = ErrorType<OwnerPortalControllerMyProperties400 | unknown | OwnerPortalControllerMyProperties422>>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>,
-          TError,
-          Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useOwnerPortalControllerMyProperties<TData = Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>, TError = ErrorType<OwnerPortalControllerMyProperties400 | unknown | OwnerPortalControllerMyProperties422>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>,
-          TError,
-          Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useOwnerPortalControllerMyProperties<TData = Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>, TError = ErrorType<OwnerPortalControllerMyProperties400 | unknown | OwnerPortalControllerMyProperties422>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Imóveis do proprietário autenticado (read-only)
- */
-
-export function useOwnerPortalControllerMyProperties<TData = Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>, TError = ErrorType<OwnerPortalControllerMyProperties400 | unknown | OwnerPortalControllerMyProperties422>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof ownerPortalControllerMyProperties>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getOwnerPortalControllerMyPropertiesQueryOptions(options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
-
-  return query;
-}
-
-
-
-
-
-/**
- * @summary Gera um novo PIN para o acesso
- */
-export const ownerPortalAccessControllerResetPin = (
-    id: string,
- options?: SecondParameter<typeof mutator>,signal?: AbortSignal
-) => {
-      
-      
-      return mutator<OwnerPortalAccessControllerResetPin200>(
-      {url: `/owner-portal-accesses/${id}/reset-pin`, method: 'POST', signal
-    },
-      options);
-    }
-  
-
-
-export const getOwnerPortalAccessControllerResetPinMutationOptions = <TError = ErrorType<OwnerPortalAccessControllerResetPin400 | OwnerPortalAccessControllerResetPin401 | OwnerPortalAccessControllerResetPin404 | OwnerPortalAccessControllerResetPin422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof ownerPortalAccessControllerResetPin>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof mutator>}
-): UseMutationOptions<Awaited<ReturnType<typeof ownerPortalAccessControllerResetPin>>, TError,{id: string}, TContext> => {
-
-const mutationKey = ['ownerPortalAccessControllerResetPin'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof ownerPortalAccessControllerResetPin>>, {id: string}> = (props) => {
-          const {id} = props ?? {};
-
-          return  ownerPortalAccessControllerResetPin(id,requestOptions)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type OwnerPortalAccessControllerResetPinMutationResult = NonNullable<Awaited<ReturnType<typeof ownerPortalAccessControllerResetPin>>>
-    
-    export type OwnerPortalAccessControllerResetPinMutationError = ErrorType<OwnerPortalAccessControllerResetPin400 | OwnerPortalAccessControllerResetPin401 | OwnerPortalAccessControllerResetPin404 | OwnerPortalAccessControllerResetPin422>
-
-    /**
- * @summary Gera um novo PIN para o acesso
- */
-export const useOwnerPortalAccessControllerResetPin = <TError = ErrorType<OwnerPortalAccessControllerResetPin400 | OwnerPortalAccessControllerResetPin401 | OwnerPortalAccessControllerResetPin404 | OwnerPortalAccessControllerResetPin422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof ownerPortalAccessControllerResetPin>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof ownerPortalAccessControllerResetPin>>,
-        TError,
-        {id: string},
-        TContext
-      > => {
-
-      const mutationOptions = getOwnerPortalAccessControllerResetPinMutationOptions(options);
-
-      return useMutation(mutationOptions, queryClient);
-    }
-    
-/**
- * @summary Atualiza email/status de um acesso
- */
-export const ownerPortalAccessControllerUpdateById = (
-    id: string,
-    ownerPortalAccessPartialExcludingIdPersonIdPinHashCreatedAtUpdatedAtLastAccessAtAccessCount: BodyType<OwnerPortalAccessPartialExcludingIdPersonIdPinHashCreatedAtUpdatedAtLastAccessAtAccessCount>,
- options?: SecondParameter<typeof mutator>,) => {
-      
-      
-      return mutator<unknown>(
-      {url: `/owner-portal-accesses/${id}`, method: 'PATCH',
-      headers: {'Content-Type': 'application/json', },
-      data: ownerPortalAccessPartialExcludingIdPersonIdPinHashCreatedAtUpdatedAtLastAccessAtAccessCount
-    },
-      options);
-    }
-  
-
-
-export const getOwnerPortalAccessControllerUpdateByIdMutationOptions = <TError = ErrorType<OwnerPortalAccessControllerUpdateById400 | OwnerPortalAccessControllerUpdateById401 | OwnerPortalAccessControllerUpdateById404 | OwnerPortalAccessControllerUpdateById415 | OwnerPortalAccessControllerUpdateById422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof ownerPortalAccessControllerUpdateById>>, TError,{id: string;data: BodyType<OwnerPortalAccessPartialExcludingIdPersonIdPinHashCreatedAtUpdatedAtLastAccessAtAccessCount>}, TContext>, request?: SecondParameter<typeof mutator>}
-): UseMutationOptions<Awaited<ReturnType<typeof ownerPortalAccessControllerUpdateById>>, TError,{id: string;data: BodyType<OwnerPortalAccessPartialExcludingIdPersonIdPinHashCreatedAtUpdatedAtLastAccessAtAccessCount>}, TContext> => {
-
-const mutationKey = ['ownerPortalAccessControllerUpdateById'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof ownerPortalAccessControllerUpdateById>>, {id: string;data: BodyType<OwnerPortalAccessPartialExcludingIdPersonIdPinHashCreatedAtUpdatedAtLastAccessAtAccessCount>}> = (props) => {
-          const {id,data} = props ?? {};
-
-          return  ownerPortalAccessControllerUpdateById(id,data,requestOptions)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type OwnerPortalAccessControllerUpdateByIdMutationResult = NonNullable<Awaited<ReturnType<typeof ownerPortalAccessControllerUpdateById>>>
-    export type OwnerPortalAccessControllerUpdateByIdMutationBody = BodyType<OwnerPortalAccessPartialExcludingIdPersonIdPinHashCreatedAtUpdatedAtLastAccessAtAccessCount>
-    export type OwnerPortalAccessControllerUpdateByIdMutationError = ErrorType<OwnerPortalAccessControllerUpdateById400 | OwnerPortalAccessControllerUpdateById401 | OwnerPortalAccessControllerUpdateById404 | OwnerPortalAccessControllerUpdateById415 | OwnerPortalAccessControllerUpdateById422>
-
-    /**
- * @summary Atualiza email/status de um acesso
- */
-export const useOwnerPortalAccessControllerUpdateById = <TError = ErrorType<OwnerPortalAccessControllerUpdateById400 | OwnerPortalAccessControllerUpdateById401 | OwnerPortalAccessControllerUpdateById404 | OwnerPortalAccessControllerUpdateById415 | OwnerPortalAccessControllerUpdateById422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof ownerPortalAccessControllerUpdateById>>, TError,{id: string;data: BodyType<OwnerPortalAccessPartialExcludingIdPersonIdPinHashCreatedAtUpdatedAtLastAccessAtAccessCount>}, TContext>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof ownerPortalAccessControllerUpdateById>>,
-        TError,
-        {id: string;data: BodyType<OwnerPortalAccessPartialExcludingIdPersonIdPinHashCreatedAtUpdatedAtLastAccessAtAccessCount>},
-        TContext
-      > => {
-
-      const mutationOptions = getOwnerPortalAccessControllerUpdateByIdMutationOptions(options);
-
-      return useMutation(mutationOptions, queryClient);
-    }
-    
-/**
- * @summary Cria acesso ao portal para um proprietário
- */
-export const ownerPortalAccessControllerCreate = (
-    ownerPortalAccessControllerCreateBody: BodyType<OwnerPortalAccessControllerCreateBody>,
- options?: SecondParameter<typeof mutator>,signal?: AbortSignal
-) => {
-      
-      
-      return mutator<OwnerPortalAccessExcludingPinHash>(
-      {url: `/owner-portal-accesses`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: ownerPortalAccessControllerCreateBody, signal
-    },
-      options);
-    }
-  
-
-
-export const getOwnerPortalAccessControllerCreateMutationOptions = <TError = ErrorType<OwnerPortalAccessControllerCreate400 | OwnerPortalAccessControllerCreate401 | OwnerPortalAccessControllerCreate415 | OwnerPortalAccessControllerCreate422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof ownerPortalAccessControllerCreate>>, TError,{data: BodyType<OwnerPortalAccessControllerCreateBody>}, TContext>, request?: SecondParameter<typeof mutator>}
-): UseMutationOptions<Awaited<ReturnType<typeof ownerPortalAccessControllerCreate>>, TError,{data: BodyType<OwnerPortalAccessControllerCreateBody>}, TContext> => {
-
-const mutationKey = ['ownerPortalAccessControllerCreate'];
-const {mutation: mutationOptions, request: requestOptions} = options ?
-      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
-      options
-      : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, request: undefined};
-
-      
-
-
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof ownerPortalAccessControllerCreate>>, {data: BodyType<OwnerPortalAccessControllerCreateBody>}> = (props) => {
-          const {data} = props ?? {};
-
-          return  ownerPortalAccessControllerCreate(data,requestOptions)
-        }
-
-        
-
-
-  return  { mutationFn, ...mutationOptions }}
-
-    export type OwnerPortalAccessControllerCreateMutationResult = NonNullable<Awaited<ReturnType<typeof ownerPortalAccessControllerCreate>>>
-    export type OwnerPortalAccessControllerCreateMutationBody = BodyType<OwnerPortalAccessControllerCreateBody>
-    export type OwnerPortalAccessControllerCreateMutationError = ErrorType<OwnerPortalAccessControllerCreate400 | OwnerPortalAccessControllerCreate401 | OwnerPortalAccessControllerCreate415 | OwnerPortalAccessControllerCreate422>
-
-    /**
- * @summary Cria acesso ao portal para um proprietário
- */
-export const useOwnerPortalAccessControllerCreate = <TError = ErrorType<OwnerPortalAccessControllerCreate400 | OwnerPortalAccessControllerCreate401 | OwnerPortalAccessControllerCreate415 | OwnerPortalAccessControllerCreate422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof ownerPortalAccessControllerCreate>>, TError,{data: BodyType<OwnerPortalAccessControllerCreateBody>}, TContext>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient): UseMutationResult<
-        Awaited<ReturnType<typeof ownerPortalAccessControllerCreate>>,
-        TError,
-        {data: BodyType<OwnerPortalAccessControllerCreateBody>},
-        TContext
-      > => {
-
-      const mutationOptions = getOwnerPortalAccessControllerCreateMutationOptions(options);
-
-      return useMutation(mutationOptions, queryClient);
-    }
-    
-/**
- * @summary Lista acessos do portal do proprietário
- */
-export const ownerPortalAccessControllerFind = (
-    params?: OwnerPortalAccessControllerFindParams,
- options?: SecondParameter<typeof mutator>,signal?: AbortSignal
-) => {
-      
-      
-      return mutator<OwnerPortalAccessExcludingPinHash1[]>(
-      {url: `/owner-portal-accesses`, method: 'GET',
-        params, signal
-    },
-      options);
-    }
-  
-
-
-
-export const getOwnerPortalAccessControllerFindQueryKey = (params?: OwnerPortalAccessControllerFindParams,) => {
-    return [
-    `/owner-portal-accesses`, ...(params ? [params]: [])
-    ] as const;
-    }
-
-    
-export const getOwnerPortalAccessControllerFindQueryOptions = <TData = Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>, TError = ErrorType<OwnerPortalAccessControllerFind400 | OwnerPortalAccessControllerFind401 | OwnerPortalAccessControllerFind422>>(params?: OwnerPortalAccessControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getOwnerPortalAccessControllerFindQueryKey(params);
-
-  
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>> = ({ signal }) => ownerPortalAccessControllerFind(params, requestOptions, signal);
-
-      
-
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type OwnerPortalAccessControllerFindQueryResult = NonNullable<Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>>
-export type OwnerPortalAccessControllerFindQueryError = ErrorType<OwnerPortalAccessControllerFind400 | OwnerPortalAccessControllerFind401 | OwnerPortalAccessControllerFind422>
-
-
-export function useOwnerPortalAccessControllerFind<TData = Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>, TError = ErrorType<OwnerPortalAccessControllerFind400 | OwnerPortalAccessControllerFind401 | OwnerPortalAccessControllerFind422>>(
- params: undefined |  OwnerPortalAccessControllerFindParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>,
-          TError,
-          Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useOwnerPortalAccessControllerFind<TData = Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>, TError = ErrorType<OwnerPortalAccessControllerFind400 | OwnerPortalAccessControllerFind401 | OwnerPortalAccessControllerFind422>>(
- params?: OwnerPortalAccessControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>,
-          TError,
-          Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useOwnerPortalAccessControllerFind<TData = Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>, TError = ErrorType<OwnerPortalAccessControllerFind400 | OwnerPortalAccessControllerFind401 | OwnerPortalAccessControllerFind422>>(
- params?: OwnerPortalAccessControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Lista acessos do portal do proprietário
- */
-
-export function useOwnerPortalAccessControllerFind<TData = Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>, TError = ErrorType<OwnerPortalAccessControllerFind400 | OwnerPortalAccessControllerFind401 | OwnerPortalAccessControllerFind422>>(
- params?: OwnerPortalAccessControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof ownerPortalAccessControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getOwnerPortalAccessControllerFindQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -15773,6 +14795,100 @@ export function usePropertyStatusHistoryControllerFind<TData = Awaited<ReturnTyp
 
 
 /**
+ * @summary List Property Types (tipologias por tipo de categoria)
+ */
+export const propertyTypeControllerFind = (
+    params?: PropertyTypeControllerFindParams,
+ options?: SecondParameter<typeof mutator>,signal?: AbortSignal
+) => {
+      
+      
+      return mutator<PropertyTypeWithRelations[]>(
+      {url: `/property-types`, method: 'GET',
+        params, signal
+    },
+      options);
+    }
+  
+
+
+
+export const getPropertyTypeControllerFindQueryKey = (params?: PropertyTypeControllerFindParams,) => {
+    return [
+    `/property-types`, ...(params ? [params]: [])
+    ] as const;
+    }
+
+    
+export const getPropertyTypeControllerFindQueryOptions = <TData = Awaited<ReturnType<typeof propertyTypeControllerFind>>, TError = ErrorType<PropertyTypeControllerFind400 | PropertyTypeControllerFind401 | PropertyTypeControllerFind422>>(params?: PropertyTypeControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof propertyTypeControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPropertyTypeControllerFindQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof propertyTypeControllerFind>>> = ({ signal }) => propertyTypeControllerFind(params, requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof propertyTypeControllerFind>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PropertyTypeControllerFindQueryResult = NonNullable<Awaited<ReturnType<typeof propertyTypeControllerFind>>>
+export type PropertyTypeControllerFindQueryError = ErrorType<PropertyTypeControllerFind400 | PropertyTypeControllerFind401 | PropertyTypeControllerFind422>
+
+
+export function usePropertyTypeControllerFind<TData = Awaited<ReturnType<typeof propertyTypeControllerFind>>, TError = ErrorType<PropertyTypeControllerFind400 | PropertyTypeControllerFind401 | PropertyTypeControllerFind422>>(
+ params: undefined |  PropertyTypeControllerFindParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof propertyTypeControllerFind>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof propertyTypeControllerFind>>,
+          TError,
+          Awaited<ReturnType<typeof propertyTypeControllerFind>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePropertyTypeControllerFind<TData = Awaited<ReturnType<typeof propertyTypeControllerFind>>, TError = ErrorType<PropertyTypeControllerFind400 | PropertyTypeControllerFind401 | PropertyTypeControllerFind422>>(
+ params?: PropertyTypeControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof propertyTypeControllerFind>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof propertyTypeControllerFind>>,
+          TError,
+          Awaited<ReturnType<typeof propertyTypeControllerFind>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePropertyTypeControllerFind<TData = Awaited<ReturnType<typeof propertyTypeControllerFind>>, TError = ErrorType<PropertyTypeControllerFind400 | PropertyTypeControllerFind401 | PropertyTypeControllerFind422>>(
+ params?: PropertyTypeControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof propertyTypeControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List Property Types (tipologias por tipo de categoria)
+ */
+
+export function usePropertyTypeControllerFind<TData = Awaited<ReturnType<typeof propertyTypeControllerFind>>, TError = ErrorType<PropertyTypeControllerFind400 | PropertyTypeControllerFind401 | PropertyTypeControllerFind422>>(
+ params?: PropertyTypeControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof propertyTypeControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPropertyTypeControllerFindQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
  * @summary Redirecionar para a foto de imóvel (link público estável)
  */
 export const publicAttachmentControllerRedirectToFile = (
@@ -15853,99 +14969,6 @@ export function usePublicAttachmentControllerRedirectToFile<TData = Awaited<Retu
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getPublicAttachmentControllerRedirectToFileQueryOptions(id,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
-
-  return query;
-}
-
-
-
-
-
-/**
- * @summary Listar agências ativas (Contatti/Chi Siamo)
- */
-export const publicBranchControllerFind = (
-    
- options?: SecondParameter<typeof mutator>,signal?: AbortSignal
-) => {
-      
-      
-      return mutator<BranchExcludingAddressIdCreatedAtUpdatedAtActiveWithRelations[]>(
-      {url: `/public/branches`, method: 'GET', signal
-    },
-      options);
-    }
-  
-
-
-
-export const getPublicBranchControllerFindQueryKey = () => {
-    return [
-    `/public/branches`
-    ] as const;
-    }
-
-    
-export const getPublicBranchControllerFindQueryOptions = <TData = Awaited<ReturnType<typeof publicBranchControllerFind>>, TError = ErrorType<PublicBranchControllerFind400 | PublicBranchControllerFind422>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicBranchControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getPublicBranchControllerFindQueryKey();
-
-  
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof publicBranchControllerFind>>> = ({ signal }) => publicBranchControllerFind(requestOptions, signal);
-
-      
-
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof publicBranchControllerFind>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type PublicBranchControllerFindQueryResult = NonNullable<Awaited<ReturnType<typeof publicBranchControllerFind>>>
-export type PublicBranchControllerFindQueryError = ErrorType<PublicBranchControllerFind400 | PublicBranchControllerFind422>
-
-
-export function usePublicBranchControllerFind<TData = Awaited<ReturnType<typeof publicBranchControllerFind>>, TError = ErrorType<PublicBranchControllerFind400 | PublicBranchControllerFind422>>(
-  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicBranchControllerFind>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof publicBranchControllerFind>>,
-          TError,
-          Awaited<ReturnType<typeof publicBranchControllerFind>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function usePublicBranchControllerFind<TData = Awaited<ReturnType<typeof publicBranchControllerFind>>, TError = ErrorType<PublicBranchControllerFind400 | PublicBranchControllerFind422>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicBranchControllerFind>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof publicBranchControllerFind>>,
-          TError,
-          Awaited<ReturnType<typeof publicBranchControllerFind>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function usePublicBranchControllerFind<TData = Awaited<ReturnType<typeof publicBranchControllerFind>>, TError = ErrorType<PublicBranchControllerFind400 | PublicBranchControllerFind422>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicBranchControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Listar agências ativas (Contatti/Chi Siamo)
- */
-
-export function usePublicBranchControllerFind<TData = Awaited<ReturnType<typeof publicBranchControllerFind>>, TError = ErrorType<PublicBranchControllerFind400 | PublicBranchControllerFind422>>(
-  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicBranchControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getPublicBranchControllerFindQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -16917,6 +15940,193 @@ export function usePublicPropertyControllerFind<TData = Awaited<ReturnType<typeo
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getPublicPropertyControllerFindQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Campos do cadastro do imóvel que são exibidos no site
+ */
+export const publicSiteFieldsControllerFind = (
+    
+ options?: SecondParameter<typeof mutator>,signal?: AbortSignal
+) => {
+      
+      
+      return mutator<PublicSiteFieldsControllerFind200Item[]>(
+      {url: `/public/site-fields`, method: 'GET', signal
+    },
+      options);
+    }
+  
+
+
+
+export const getPublicSiteFieldsControllerFindQueryKey = () => {
+    return [
+    `/public/site-fields`
+    ] as const;
+    }
+
+    
+export const getPublicSiteFieldsControllerFindQueryOptions = <TData = Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>, TError = ErrorType<PublicSiteFieldsControllerFind400 | PublicSiteFieldsControllerFind422>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPublicSiteFieldsControllerFindQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>> = ({ signal }) => publicSiteFieldsControllerFind(requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PublicSiteFieldsControllerFindQueryResult = NonNullable<Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>>
+export type PublicSiteFieldsControllerFindQueryError = ErrorType<PublicSiteFieldsControllerFind400 | PublicSiteFieldsControllerFind422>
+
+
+export function usePublicSiteFieldsControllerFind<TData = Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>, TError = ErrorType<PublicSiteFieldsControllerFind400 | PublicSiteFieldsControllerFind422>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>,
+          TError,
+          Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePublicSiteFieldsControllerFind<TData = Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>, TError = ErrorType<PublicSiteFieldsControllerFind400 | PublicSiteFieldsControllerFind422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>,
+          TError,
+          Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePublicSiteFieldsControllerFind<TData = Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>, TError = ErrorType<PublicSiteFieldsControllerFind400 | PublicSiteFieldsControllerFind422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Campos do cadastro do imóvel que são exibidos no site
+ */
+
+export function usePublicSiteFieldsControllerFind<TData = Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>, TError = ErrorType<PublicSiteFieldsControllerFind400 | PublicSiteFieldsControllerFind422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicSiteFieldsControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPublicSiteFieldsControllerFindQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Descadastrar uma richiesta das campanhas (link do e-mail, público)
+ */
+export const publicUnsubscribeControllerUnsubscribe = (
+    params?: PublicUnsubscribeControllerUnsubscribeParams,
+ options?: SecondParameter<typeof mutator>,signal?: AbortSignal
+) => {
+      
+      
+      return mutator<unknown>(
+      {url: `/public/unsubscribe`, method: 'GET',
+        params, signal
+    },
+      options);
+    }
+  
+
+
+
+export const getPublicUnsubscribeControllerUnsubscribeQueryKey = (params?: PublicUnsubscribeControllerUnsubscribeParams,) => {
+    return [
+    `/public/unsubscribe`, ...(params ? [params]: [])
+    ] as const;
+    }
+
+    
+export const getPublicUnsubscribeControllerUnsubscribeQueryOptions = <TData = Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>, TError = ErrorType<PublicUnsubscribeControllerUnsubscribe400 | PublicUnsubscribeControllerUnsubscribe422>>(params?: PublicUnsubscribeControllerUnsubscribeParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPublicUnsubscribeControllerUnsubscribeQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>> = ({ signal }) => publicUnsubscribeControllerUnsubscribe(params, requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PublicUnsubscribeControllerUnsubscribeQueryResult = NonNullable<Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>>
+export type PublicUnsubscribeControllerUnsubscribeQueryError = ErrorType<PublicUnsubscribeControllerUnsubscribe400 | PublicUnsubscribeControllerUnsubscribe422>
+
+
+export function usePublicUnsubscribeControllerUnsubscribe<TData = Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>, TError = ErrorType<PublicUnsubscribeControllerUnsubscribe400 | PublicUnsubscribeControllerUnsubscribe422>>(
+ params: undefined |  PublicUnsubscribeControllerUnsubscribeParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>,
+          TError,
+          Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePublicUnsubscribeControllerUnsubscribe<TData = Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>, TError = ErrorType<PublicUnsubscribeControllerUnsubscribe400 | PublicUnsubscribeControllerUnsubscribe422>>(
+ params?: PublicUnsubscribeControllerUnsubscribeParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>,
+          TError,
+          Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePublicUnsubscribeControllerUnsubscribe<TData = Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>, TError = ErrorType<PublicUnsubscribeControllerUnsubscribe400 | PublicUnsubscribeControllerUnsubscribe422>>(
+ params?: PublicUnsubscribeControllerUnsubscribeParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Descadastrar uma richiesta das campanhas (link do e-mail, público)
+ */
+
+export function usePublicUnsubscribeControllerUnsubscribe<TData = Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>, TError = ErrorType<PublicUnsubscribeControllerUnsubscribe400 | PublicUnsubscribeControllerUnsubscribe422>>(
+ params?: PublicUnsubscribeControllerUnsubscribeParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicUnsubscribeControllerUnsubscribe>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPublicUnsubscribeControllerUnsubscribeQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

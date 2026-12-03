@@ -1,0 +1,809 @@
+{
+  "page": {
+    "title": "Clienti",
+    "description": "Gestisci l'anagrafica di clienti e contatti",
+    "parentLabel": "Clienti"
+  },
+  "anagrafica": {
+    "searchPlaceholder": "Cerca un cliente per nome...",
+    "newLabel": "Nuovo cliente",
+    "roleFilterLabel": "Ruolo",
+    "roleFilterAll": "Tutti i ruoli"
+  },
+  "personRoleOptions": {
+    "owner": "Proprietario",
+    "tenant": "Inquilino",
+    "buyer": "Acquirente",
+    "guarantor": "Garante",
+    "contact": "Contatto",
+    "supplier": "Fornitore"
+  },
+  "personAcquisitionSourceOptions": {
+    "listing": "Tramite uno dei nostri annunci",
+    "social_media": "Tramite i social media",
+    "referral": "Su segnalazione di altre persone",
+    "other": "Altro"
+  },
+  "personSchema": {
+    "nameMin": "Inserisci almeno 2 caratteri",
+    "roleRequired": "Seleziona un ruolo",
+    "emailInvalid": "E-mail non valida",
+    "cityRequired": "Inserisci la città per salvare l'indirizzo",
+    "phoneInvalid": "Numero di telefono non valido",
+    "birthDateFuture": "La data di nascita non può essere nel futuro",
+    "birthDateImplausible": "La data di nascita deve essere dal {{year}} in poi",
+    "postalCodeInvalid": "Il CAP deve contenere solo numeri (4-10 cifre)"
+  },
+  "personFormSections": {
+    "identity": "Identificazione",
+    "contact": "Contatti",
+    "document": "Documento",
+    "origin": "Provenienza e responsabile",
+    "address": "Indirizzo",
+    "extra": "Informazioni aggiuntive"
+  },
+  "personFormFields": {
+    "responsibleBroker": "Agente responsabile",
+    "name": "Nome",
+    "namePlaceholder": "Mario Rossi",
+    "role": "Ruolo",
+    "email": "E-mail",
+    "emailPlaceholder": "mario@devit.it",
+    "birthDate": "Data di nascita",
+    "phone": "Telefono",
+    "phonePlaceholder": "+39 333 1234567",
+    "secondaryPhone": "Telefono secondario",
+    "acquisitionSource": "Come ci ha conosciuto",
+    "acquisitionSourceHint": "Indica come il cliente è venuto a conoscenza dell'agenzia: tramite un nostro annuncio, i social media, la segnalazione di altre persone o altro.",
+    "acquisitionSourceOther": "Come è stato?",
+    "acquisitionSourceOtherPlaceholder": "Descrivi come ci ha conosciuto",
+    "documentType": "Tipo documento",
+    "documentTypePlaceholder": "Carta d'identità",
+    "documentNumber": "Numero documento",
+    "notes": "Note",
+    "active": "Attivo",
+    "country": "Paese",
+    "countryPlaceholder": "Italia",
+    "city": "Città",
+    "cityPlaceholder": "Milano",
+    "region": "Regione",
+    "regionPlaceholder": "Lombardia",
+    "postalCode": "CAP",
+    "postalCodePlaceholder": "20121",
+    "street": "Via",
+    "streetPlaceholder": "Via Roma",
+    "number": "Numero civico",
+    "numberPlaceholder": "12",
+    "neighborhood": "Quartiere",
+    "neighborhoodPlaceholder": "Seleziona un quartiere",
+    "neighborhoodSearchPlaceholder": "Cerca quartiere",
+    "complement": "Scala / interno",
+    "complementPlaceholder": "Piano 3, interno 2"
+  },
+  "personFormModal": {
+    "editTitle": "Modifica cliente",
+    "newTitle": "Nuovo cliente",
+    "description": "Dati anagrafici del cliente"
+  },
+  "personTable": {
+    "emptyMessage": "Nessun cliente trovato.",
+    "deleteTitle": "Eliminare il cliente?",
+    "deleteDescription": "Questa azione eliminerà definitivamente \"{{name}}\".",
+    "deleteConfirm": "Elimina"
+  },
+  "personPropertiesModal": {
+    "title": "Immobili di {{name}}"
+  },
+  "personFeedbackModal": {
+    "title": "Feedback di {{name}}"
+  },
+  "personTableColumns": {
+    "responsibleBroker": "Agente responsabile",
+    "name": "Nome",
+    "role": "Ruolo",
+    "email": "E-mail",
+    "phone": "Telefono",
+    "actions": "Azioni",
+    "properties": "Immobili",
+    "feedback": "Vedi feedback",
+    "view": "Vedi dettagli",
+    "edit": "Modifica",
+    "delete": "Elimina"
+  },
+  "usePersonForm": {
+    "pendingUpdate": "Salvataggio cliente...",
+    "pendingCreate": "Creazione cliente...",
+    "successUpdate": "Cliente aggiornato con successo!",
+    "successCreate": "Cliente creato con successo!",
+    "error": "Errore durante il salvataggio del cliente"
+  },
+  "useDeletePerson": {
+    "pending": "Eliminazione cliente...",
+    "success": "Cliente eliminato con successo!",
+    "error": "Errore durante l'eliminazione del cliente"
+  },
+  "leadsPage": {
+    "title": "Richieste",
+    "description": "Funnel di captazione dei contatti",
+    "parentLabel": "Clienti"
+  },
+  "leads": {
+    "newButton": "Nuova richiesta",
+    "deleteTitle": "Eliminare la richiesta?",
+    "deleteDescription": "Questa azione eliminerà definitivamente \"{{name}}\".",
+    "deleteConfirm": "Elimina",
+    "filters": {
+      "searchPlaceholder": "Cerca per nome o oggetto",
+      "sourcePlaceholder": "Provenienza",
+      "requestTypePlaceholder": "Tipo richiesta",
+      "propertyInterested_zero": "{{title}} (0 interessati)",
+      "propertyInterested_one": "{{title}} ({{count}} interessato)",
+      "propertyInterested_other": "{{title}} ({{count}} interessati)",
+      "propertyPlaceholder": "Immobile di interesse",
+      "assignedToPlaceholder": "Assegnatario",
+      "assignedToDisabledReason": "Questa opzione non è disponibile perché il filtro \"Solo le mie\" è selezionato.",
+      "onlyMine": "Solo le mie"
+    }
+  },
+  "leadStatusOptions": {
+    "new": "Nuovo",
+    "contacted": "Contattato",
+    "negotiating": "In trattativa",
+    "converted": "Convertito",
+    "lost": "Perso"
+  },
+  "leadSourceOptions": {
+    "portal": "Portale",
+    "site": "Sito",
+    "phone": "Telefono",
+    "referral": "Passaparola",
+    "socialMedia": "Social media",
+    "walkIn": "Visita spontanea",
+    "whatsappChatbot": "Chatbot WhatsApp",
+    "other": "Altro",
+    "showcase": "Vetrina",
+    "internet": "Internet"
+  },
+  "leadSchema": {
+    "nameMin": "Inserisci almeno 2 caratteri",
+    "emailInvalid": "E-mail non valida",
+    "statusRequired": "Seleziona uno stato",
+    "minGreaterThanMax": "Il valore minimo non può essere maggiore del massimo",
+    "negativeValue": "Il valore non può essere negativo",
+    "phoneInvalid": "Numero di telefono non valido",
+    "firstContactFuture": "La data del primo contatto non può essere nel futuro",
+    "integerValue": "Inserisci un numero intero"
+  },
+  "leadFormFields": {
+    "name": "Nome",
+    "namePlaceholder": "Mario Rossi",
+    "phone": "Telefono",
+    "phonePlaceholder": "+39 333 1234567",
+    "email": "E-mail",
+    "firstContactAt": "Primo contatto",
+    "status": "Stato",
+    "source": "Origine",
+    "sourcePlaceholder": "Nessuna",
+    "assignedTo": "Responsabile",
+    "assignedToPlaceholder": "Nessuno",
+    "lossReason": "Motivo di perdita",
+    "notes": "Note",
+    "requestType": "Tipo di richiesta",
+    "requestTypePlaceholder": "Nessuno",
+    "desiredCity": "Città desiderata",
+    "maxBudget": "Budget massimo",
+    "subject": "Oggetto",
+    "purpose": "Motivo",
+    "purposePlaceholder": "Seleziona il motivo",
+    "category": "Tipologia",
+    "categoryPlaceholder": "Seleziona la tipologia",
+    "expiresAt": "Scadenza",
+    "zones": "Zone di interesse",
+    "zonesPlaceholder": "Aggiungi una zona",
+    "zonesSearchPlaceholder": "Cerca una zona...",
+    "priceRange": "Prezzo richiesto (€)",
+    "areaRange": "Superficie (mq)",
+    "roomsRange": "Locali",
+    "bedroomsRange": "Camere",
+    "bathroomsRange": "Bagni",
+    "rangeFrom": "da",
+    "rangeTo": "a",
+    "floorRange": "Piano",
+    "features": "Caratteristiche richieste",
+    "wantsElevator": "Ascensore",
+    "wantsParking": "Posto auto",
+    "wantsTerrace": "Terrazzo",
+    "wantsBalcony": "Balcone",
+    "wantsGarden": "Giardino",
+    "wantsCondominium": "Condominio o complesso residenziale",
+    "wantsLowFloor": "Piano basso",
+    "wantsMidFloor": "Piano intermedio",
+    "wantsHighFloor": "Piano alto",
+    "wantsTopFloor": "Ultimo piano",
+    "wantsBarrierFree": "Assenza di barriere architettoniche"
+  },
+  "leadFormModal": {
+    "editTitle": "Modifica richiesta",
+    "newTitle": "Nuova richiesta",
+    "criteriaTitle": "Criteri di ricerca"
+  },
+  "useLeadForm": {
+    "pendingUpdate": "Salvataggio richiesta...",
+    "pendingCreate": "Creazione richiesta...",
+    "successUpdate": "Richiesta aggiornata con successo!",
+    "successCreate": "Richiesta creata con successo!",
+    "error": "Errore durante il salvataggio della richiesta"
+  },
+  "useDeleteLead": {
+    "pending": "Eliminazione richiesta...",
+    "success": "Richiesta eliminata con successo!",
+    "error": "Errore durante l'eliminazione della richiesta"
+  },
+  "useMoveLead": {
+    "pending": "Spostamento richiesta...",
+    "success": "Richiesta spostata con successo!",
+    "error": "Errore durante lo spostamento della richiesta"
+  },
+  "scheda": {
+    "defaultTitle": "Scheda cliente",
+    "notFound": "Cliente non trovato.",
+    "description": "Anagrafica completa del cliente",
+    "breadcrumbClients": "Clienti",
+    "tabDati": "Dati",
+    "tabAllegati": "Allegati",
+    "tabImmobili": "Immobili",
+    "tabAgenda": "Agenda",
+    "tabComunicazioni": "Comunicazioni",
+    "tabFeedback": "Feedback"
+  },
+  "schedaAgenda": {
+    "empty": "Nessun impegno collegato."
+  },
+  "schedaAllegati": {
+    "uploadLabel": "Carica documento",
+    "empty": "Nessun allegato."
+  },
+  "schedaComunicazioni": {
+    "empty": "Nessuna comunicazione registrata."
+  },
+  "schedaDati": {
+    "saveButton": "Salva modifiche"
+  },
+  "propertyCodeLink": {
+    "code": "Codice: {{value}}",
+    "type": "Tipologia: {{value}}",
+    "region": "Zona: {{value}}"
+  },
+  "schedaImmobili": {
+    "empty": "Nessun immobile collegato.",
+    "owner": "Proprietario",
+    "tenant": "Inquilino",
+    "buyer": "Acquirente",
+    "proposal": "Proposta",
+    "contractPrefix": "Contratto {{number}}",
+    "salePrefix": "Vendita {{number}}",
+    "seller": "Venditore",
+    "landlord": "Locatore"
+  },
+  "usePersonAttachments": {
+    "pendingUpload": "Caricamento allegati...",
+    "successUpload": "Allegati caricati con successo!",
+    "errorUpload": "Errore durante il caricamento degli allegati",
+    "pendingDelete": "Eliminazione allegato...",
+    "successDelete": "Allegato eliminato con successo!",
+    "errorDelete": "Errore durante l'eliminazione dell'allegato"
+  },
+  "leadRequestTypeOptions": {
+    "search": "Ricerca",
+    "valuation": "Valutazione",
+    "contact": "Contatto"
+  },
+  "leadPurposeOptions": {
+    "rent": "Affitto",
+    "sale": "Acquisto",
+    "rentOrSale": "Affitto o acquisto"
+  },
+  "tour": {
+    "scheda": {
+      "title": {
+        "title": "Scheda cliente",
+        "content": "Qui vedi e modifichi tutti i dati di questo cliente, organizzati in schede."
+      },
+      "tabDati": {
+        "title": "Scheda dati",
+        "content": "Dati anagrafici del cliente, identici al modulo di registrazione."
+      },
+      "dati": {
+        "name": {
+          "title": "Nome",
+          "content": "Nome e cognome del cliente."
+        },
+        "role": {
+          "title": "Ruolo",
+          "content": "Ruolo del cliente: proprietario, inquilino, acquirente, garante, contatto o fornitore."
+        },
+        "email": {
+          "title": "E-mail",
+          "content": "E-mail di contatto."
+        },
+        "birthDate": {
+          "title": "Data di nascita",
+          "content": "Data di nascita del cliente."
+        },
+        "phone": {
+          "title": "Telefono",
+          "content": "Telefono principale."
+        },
+        "secondaryPhone": {
+          "title": "Telefono secondario",
+          "content": "Un secondo telefono, se presente."
+        },
+        "documentType": {
+          "title": "Tipo documento",
+          "content": "Tipo di documento d'identità."
+        },
+        "documentNumber": {
+          "title": "Numero documento",
+          "content": "Numero del documento indicato."
+        },
+        "notes": {
+          "title": "Note",
+          "content": "Annotazioni libere sul cliente."
+        },
+        "active": {
+          "title": "Cliente attivo",
+          "content": "Disattiva per archiviare il cliente."
+        },
+        "country": {
+          "title": "Paese",
+          "content": "Paese dell'indirizzo."
+        },
+        "city": {
+          "title": "Città",
+          "content": "Città dell'indirizzo."
+        },
+        "region": {
+          "title": "Regione",
+          "content": "Regione o provincia dell'indirizzo."
+        },
+        "postalCode": {
+          "title": "CAP",
+          "content": "Codice postale dell'indirizzo."
+        },
+        "street": {
+          "title": "Via",
+          "content": "Nome della via."
+        },
+        "number": {
+          "title": "Numero civico",
+          "content": "Numero civico dell'indirizzo."
+        },
+        "neighborhoodId": {
+          "title": "Quartiere",
+          "content": "Quartiere dell'indirizzo."
+        },
+        "complement": {
+          "title": "Complemento",
+          "content": "Complemento dell'indirizzo."
+        }
+      },
+      "tabAllegati": {
+        "title": "Scheda allegati",
+        "content": "Documenti e file allegati a questo cliente."
+      },
+      "allegati": {
+        "title": "Allegati",
+        "content": "Carica nuovi file o rimuovi allegati esistenti del cliente."
+      },
+      "tabImmobili": {
+        "title": "Scheda immobili",
+        "content": "Immobili collegati a questo cliente, come proprietà, locazione o acquisto."
+      },
+      "immobili": {
+        "title": "Immobili collegati",
+        "content": "Elenco degli immobili dove questo cliente è proprietario, inquilino, acquirente o ha fatto una proposta."
+      },
+      "tabAgenda": {
+        "title": "Scheda agenda",
+        "content": "Eventi in agenda a cui partecipa questo cliente."
+      },
+      "agenda": {
+        "title": "Eventi",
+        "content": "Appuntamenti e visite programmate con questo cliente."
+      },
+      "tabComunicazioni": {
+        "title": "Scheda comunicazioni",
+        "content": "Storico di e-mail, messaggi e chiamate con questo cliente."
+      },
+      "comunicazioni": {
+        "title": "Storico comunicazioni",
+        "content": "Registro di tutte le comunicazioni inviate a questo cliente."
+      }
+    },
+    "leads": {
+      "page": {
+        "title": {
+          "title": "Imbuto contatti",
+          "content": "Qui gestisci le richieste (lead) ricevute e segui l'imbuto di vendita."
+        },
+        "search": {
+          "title": "Cerca contatto",
+          "content": "Digita il nome per filtrare le schede dell'imbuto."
+        },
+        "source": {
+          "title": "Origine",
+          "content": "Filtra per origine del contatto: sito, passaparola, social, ecc."
+        },
+        "requestType": {
+          "title": "Tipo di richiesta",
+          "content": "Filtra per ricerca, valutazione o contatto."
+        },
+        "property": {
+          "title": "Immobile di interesse",
+          "content": "Mostra solo le richieste collegate a un immobile, suggerito dal sistema o aggiunto manualmente."
+        },
+        "assignedTo": {
+          "title": "Responsabile",
+          "content": "Filtra i contatti assegnati a un agente specifico."
+        },
+        "onlyMine": {
+          "title": "Solo i miei",
+          "content": "Seleziona per vedere solo i contatti assegnati a te."
+        },
+        "board": {
+          "title": "Imbuto kanban",
+          "content": "Trascina le schede tra le colonne per aggiornare lo stato del contatto."
+        },
+        "columnNew": {
+          "title": "Nuovo",
+          "content": "Contatti appena ricevuti, non ancora lavorati."
+        },
+        "columnContacted": {
+          "title": "Contattato",
+          "content": "Contatti che hanno già ricevuto il primo riscontro."
+        },
+        "columnNegotiating": {
+          "title": "In trattativa",
+          "content": "Contatti in corso, in negoziazione."
+        },
+        "columnConverted": {
+          "title": "Convertito",
+          "content": "Contatti diventati una vendita o un affitto."
+        },
+        "columnLost": {
+          "title": "Perso",
+          "content": "Contatti che non sono andati avanti e sono stati chiusi."
+        },
+        "newBtn": {
+          "title": "Nuovo contatto",
+          "content": "Clicca per registrare manualmente un nuovo contatto nell'imbuto."
+        }
+      },
+      "modal": {
+        "intro": {
+          "title": "Registrazione contatto",
+          "content": "Compila i dati del contatto e i criteri di ricerca."
+        },
+        "fields": {
+          "name": {
+            "title": "Nome",
+            "content": "Nome del contatto. Campo obbligatorio."
+          },
+          "phone": {
+            "title": "Telefono",
+            "content": "Telefono di contatto."
+          },
+          "email": {
+            "title": "E-mail",
+            "content": "E-mail di contatto."
+          },
+          "firstContactAt": {
+            "title": "Primo contatto",
+            "content": "Data del primo contatto con questo lead."
+          },
+          "status": {
+            "title": "Stato",
+            "content": "Fase attuale dell'imbuto. Campo obbligatorio."
+          },
+          "source": {
+            "title": "Origine",
+            "content": "Da dove proviene questo contatto."
+          },
+          "requestType": {
+            "title": "Tipo di richiesta",
+            "content": "Ricerca, valutazione o contatto generico."
+          },
+          "desiredCity": {
+            "title": "Città desiderata",
+            "content": "Città di interesse del contatto."
+          },
+          "maxBudget": {
+            "title": "Budget massimo",
+            "content": "Valore massimo che il contatto intende investire."
+          },
+          "subject": {
+            "title": "Oggetto",
+            "content": "Riassunto di cosa cerca il contatto."
+          },
+          "assignedTo": {
+            "title": "Responsabile",
+            "content": "Agente responsabile di questo contatto."
+          },
+          "lossReason": {
+            "title": "Motivo della perdita",
+            "content": "Compila quando il contatto viene segnato come perso."
+          },
+          "notes": {
+            "title": "Note",
+            "content": "Annotazioni libere sul contatto."
+          }
+        },
+        "criteriaIntro": {
+          "title": "Criteri di ricerca",
+          "content": "Definisci cosa cerca questo contatto, per facilitare l'incrocio con gli immobili."
+        },
+        "criteria": {
+          "purpose": {
+            "title": "Finalità",
+            "content": "Affitto, acquisto o entrambi."
+          },
+          "category": {
+            "title": "Categoria",
+            "content": "Tipo di immobile desiderato."
+          },
+          "expiresAt": {
+            "title": "Scadenza",
+            "content": "Data limite della richiesta."
+          },
+          "zones": {
+            "title": "Zone",
+            "content": "Quartieri di interesse del contatto."
+          },
+          "priceRange": {
+            "title": "Fascia di prezzo",
+            "content": "Valore minimo e massimo che il contatto è disposto a pagare."
+          },
+          "areaRange": {
+            "title": "Fascia di superficie",
+            "content": "Metratura minima e massima desiderata."
+          },
+          "roomsRange": {
+            "title": "Fascia di locali",
+            "content": "Numero minimo e massimo di locali."
+          },
+          "bedroomsRange": {
+            "title": "Fascia di camere",
+            "content": "Numero minimo e massimo di camere da letto."
+          },
+          "bathroomsRange": {
+            "title": "Fascia di bagni",
+            "content": "Numero minimo e massimo di bagni."
+          }
+        },
+        "actions": {
+          "title": "Salva o annulla",
+          "content": "Clicca su Salva per registrare il contatto o su Annulla per chiudere senza salvare."
+        }
+      }
+    },
+    "page": {
+      "title": {
+        "title": "Clienti",
+        "content": "Qui gestisci l'anagrafica di clienti e contatti del sistema."
+      },
+      "search": {
+        "title": "Cerca cliente",
+        "content": "Digita il nome per filtrare l'elenco clienti in tempo reale."
+      },
+      "roleFilter": {
+        "title": "Filtro per ruolo",
+        "content": "Filtra l'elenco per ruolo del cliente: proprietario, inquilino, acquirente, garante, contatto o fornitore."
+      },
+      "table": {
+        "title": "Elenco clienti",
+        "content": "Ogni riga mostra un cliente registrato. Clicca su un record per modificarlo o usa il menu azioni per eliminarlo."
+      },
+      "newBtn": {
+        "title": "Nuovo cliente",
+        "content": "Clicca qui per aprire il modulo di registrazione di un nuovo cliente."
+      }
+    },
+    "modal": {
+      "intro": {
+        "title": "Registrazione cliente",
+        "content": "Compila i dati del cliente. Vedremo insieme ogni campo del modulo."
+      },
+      "fields": {
+        "name": {
+          "title": "Nome",
+          "content": "Nome e cognome del cliente. Campo obbligatorio."
+        },
+        "role": {
+          "title": "Ruolo",
+          "content": "Definisce il ruolo del cliente nell'agenzia: proprietario, inquilino, acquirente, garante, contatto o fornitore. Campo obbligatorio."
+        },
+        "email": {
+          "title": "E-mail",
+          "content": "E-mail di contatto del cliente."
+        },
+        "birthDate": {
+          "title": "Data di nascita",
+          "content": "Data di nascita del cliente."
+        },
+        "phone": {
+          "title": "Telefono",
+          "content": "Telefono principale di contatto."
+        },
+        "secondaryPhone": {
+          "title": "Telefono secondario",
+          "content": "Un secondo telefono di contatto, se presente."
+        },
+        "documentType": {
+          "title": "Tipo documento",
+          "content": "Tipo di documento d'identità, ad esempio carta d'identità o passaporto."
+        },
+        "documentNumber": {
+          "title": "Numero documento",
+          "content": "Numero del documento indicato nel campo precedente."
+        },
+        "notes": {
+          "title": "Note",
+          "content": "Annotazioni libere sul cliente, visibili solo al team."
+        },
+        "active": {
+          "title": "Cliente attivo",
+          "content": "Disattiva per archiviare il cliente senza eliminarlo dal sistema."
+        },
+        "country": {
+          "title": "Paese",
+          "content": "Paese dell'indirizzo del cliente."
+        },
+        "city": {
+          "title": "Città",
+          "content": "Città dell'indirizzo. Obbligatoria per salvare l'indirizzo completo."
+        },
+        "region": {
+          "title": "Regione",
+          "content": "Regione o provincia dell'indirizzo."
+        },
+        "postalCode": {
+          "title": "CAP",
+          "content": "Codice postale dell'indirizzo."
+        },
+        "street": {
+          "title": "Via",
+          "content": "Nome della via dell'indirizzo."
+        },
+        "number": {
+          "title": "Numero civico",
+          "content": "Numero civico dell'indirizzo."
+        },
+        "neighborhoodId": {
+          "title": "Quartiere",
+          "content": "Quartiere dell'indirizzo."
+        },
+        "complement": {
+          "title": "Complemento",
+          "content": "Complemento dell'indirizzo, ad esempio interno o scala."
+        }
+      },
+      "actions": {
+        "title": "Salva o annulla",
+        "content": "Clicca su Salva per registrare il cliente o su Annulla per chiudere senza salvare."
+      }
+    }
+  },
+  "hints": {
+    "leadConverted": "La data di conversione viene registrata automaticamente."
+  },
+  "leadContactStatusOptions": {
+    "to_contact": "Da contattare",
+    "contacted": "Contatto effettuato",
+    "not_interested": "Non interessato",
+    "visit_scheduled": "Visita programmata"
+  },
+  "leadMatchCriteria": {
+    "category": "Tipologia",
+    "city": "Città",
+    "zones": "Zona",
+    "budget": "Prezzo",
+    "area": "Superficie",
+    "rooms": "Locali",
+    "bedrooms": "Camere",
+    "bathrooms": "Bagni",
+    "floor": "Piano",
+    "elevator": "Ascensore",
+    "parking": "Posto auto",
+    "terrace": "Terrazzo",
+    "balcony": "Balcone"
+  },
+  "leadMatches": {
+    "title": "Immobili compatibili",
+    "description": "Immobili disponibili o in trattativa che soddisfano almeno il 60% dei criteri della richiesta. Si aggiornano da soli quando viene inserito o modificato un immobile.",
+    "empty": "Nessun immobile compatibile al momento.",
+    "score_one": "{{score}} criterio su {{total}}",
+    "score_other": "{{score}} criteri su {{total}}",
+    "statusPlaceholder": "Stato del contatto",
+    "updatedBy": "Aggiornato da {{name}} il {{date}}",
+    "pendingStatus": "Aggiornamento dello stato...",
+    "successStatus": "Stato aggiornato.",
+    "errorStatus": "Impossibile aggiornare lo stato.",
+    "sendToClient": "Invia al cliente",
+    "statusLabel": "Stato del contatto"
+  },
+  "leadReceptionOptions": {
+    "naples": "Reception Napoli",
+    "portici": "Reception Portici"
+  },
+  "feedbackPage": {
+    "title": "Feedback e richieste",
+    "description": "Preferenze, richieste, feedback dalle visite e passaggi in ufficio dei clienti",
+    "parentLabel": "Clienti"
+  },
+  "feedback": {
+    "searchPlaceholder": "Cerca nel contenuto...",
+    "newLabel": "Nuovo feedback"
+  },
+  "feedbackTypeOptions": {
+    "preference": "Preferenza",
+    "request": "Richiesta",
+    "visit_feedback": "Feedback dalla visita",
+    "office_visit": "Passaggio in ufficio"
+  },
+  "feedbackSchema": {
+    "typeRequired": "Seleziona il tipo",
+    "contentRequired": "Il contenuto è obbligatorio",
+    "personRequired": "Seleziona il cliente"
+  },
+  "feedbackFilters": {
+    "type": "Tipo",
+    "typeAll": "Tutti i tipi",
+    "property": "Immobile",
+    "propertyAll": "Tutti gli immobili",
+    "lead": "Richiesta",
+    "leadAll": "Tutte le richieste"
+  },
+  "feedbackFormModal": {
+    "newTitle": "Nuovo feedback",
+    "editTitle": "Modifica feedback",
+    "description": "Registra preferenze, richieste e feedback del cliente",
+    "type": "Tipo",
+    "person": "Cliente",
+    "personPlaceholder": "Seleziona il cliente",
+    "personSearch": "Cerca cliente...",
+    "property": "Immobile",
+    "propertyPlaceholder": "Nessun immobile",
+    "propertySearch": "Cerca per codice o titolo...",
+    "lead": "Richiesta",
+    "leadPlaceholder": "Nessuna richiesta",
+    "leadSearch": "Cerca richiesta...",
+    "content": "Contenuto"
+  },
+  "feedbackTable": {
+    "emptyMessage": "Nessun feedback trovato.",
+    "deleteTitle": "Elimina feedback",
+    "deleteDescription": "Vuoi davvero eliminare questo feedback? L'operazione non può essere annullata.",
+    "deleteConfirm": "Elimina"
+  },
+  "feedbackTableColumns": {
+    "date": "Data",
+    "person": "Cliente",
+    "type": "Tipo",
+    "property": "Immobile",
+    "content": "Contenuto",
+    "createdBy": "Registrato da",
+    "actions": "Azioni"
+  },
+  "useFeedbackForm": {
+    "pendingCreate": "Registrazione del feedback...",
+    "pendingUpdate": "Aggiornamento del feedback...",
+    "successCreate": "Feedback registrato",
+    "successUpdate": "Feedback aggiornato",
+    "error": "Impossibile salvare il feedback"
+  },
+  "useDeleteFeedback": {
+    "pending": "Eliminazione del feedback...",
+    "success": "Feedback eliminato",
+    "error": "Impossibile eliminare il feedback"
+  }
+}

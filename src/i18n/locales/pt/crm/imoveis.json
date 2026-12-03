@@ -1,0 +1,1228 @@
+{
+  "list": {
+    "pageTitle": "Imóveis",
+    "pageDescription": "Gerencie o portfólio de imóveis da agência",
+    "breadcrumb": "Imóveis",
+    "searchPlaceholder": "Buscar por código, título ou descrição...",
+    "newLabel": "Novo imóvel",
+    "emptyCards": "Nenhum imóvel encontrado.",
+    "emptyMap": "Nenhum imóvel com coordenadas definidas.",
+    "viewTable": "Ver em tabela",
+    "viewCards": "Ver em cards",
+    "viewMap": "Ver no mapa"
+  },
+  "filters": {
+    "categoryLabel": "Categoria",
+    "categoryPlaceholder": "Categoria",
+    "purposeLabel": "Finalidade",
+    "purposePlaceholder": "Finalidade",
+    "statusLabel": "Status",
+    "statusPlaceholder": "Status",
+    "priceFromLabel": "Preço de",
+    "priceFromPlaceholder": "Preço de",
+    "priceToLabel": "Preço até",
+    "priceToPlaceholder": "Preço até",
+    "advancedFilters": "Filtros avançados",
+    "ownerLabel": "Proprietário",
+    "ownerPlaceholder": "Proprietário",
+    "searchClientPlaceholder": "Buscar um cliente...",
+    "orderByLabel": "Ordenar por",
+    "orderByPlaceholder": "Ordenar por",
+    "bedroomsFromLabel": "Quartos de",
+    "bedroomsFromPlaceholder": "Quartos de",
+    "bedroomsToLabel": "Quartos até",
+    "bedroomsToPlaceholder": "Quartos até",
+    "bathroomsFromLabel": "Banheiros de",
+    "bathroomsFromPlaceholder": "Banheiros de",
+    "bathroomsToLabel": "Banheiros até",
+    "bathroomsToPlaceholder": "Banheiros até",
+    "areaFromLabel": "m² de",
+    "areaFromPlaceholder": "m² de",
+    "areaToLabel": "m² até",
+    "areaToPlaceholder": "m² até",
+    "orderBy": {
+      "createdAtDesc": "Mais recentes",
+      "createdAtAsc": "Menos recentes",
+      "codeAsc": "Código crescente",
+      "codeDesc": "Código decrescente",
+      "salePriceAsc": "Preço crescente",
+      "salePriceDesc": "Preço decrescente"
+    },
+    "onlyMine": "Somente os meus",
+    "cityLabel": "Cidade",
+    "cityPlaceholder": "Todas as cidades",
+    "onlyPrestige": "Só prestígio",
+    "onlyAuction": "Só leilão",
+    "brokerLabel": "Corretor responsável",
+    "brokerPlaceholder": "Todos os corretores"
+  },
+  "card": {
+    "new": "Novo",
+    "modifiedOn": "Modificado em: {{date}}",
+    "deleteTitle": "Excluir o imóvel?",
+    "deleteDescription": "Esta ação excluirá definitivamente \"{{title}}\".",
+    "deleteConfirm": "Excluir",
+    "history": "Histórico do cadastro",
+    "reference": "Ref. {{code}}",
+    "quality": "Qualidade do anúncio",
+    "edit": "Editar",
+    "share": {
+      "title": "Copiar link do imóvel",
+      "pending": "Copiando link...",
+      "success": "Link copiado",
+      "notPublished": "Não é possível compartilhar: o imóvel não está publicado no site",
+      "hiddenStatus": "Não é possível compartilhar: o imóvel está suspenso ou para republicar",
+      "error": "Não foi possível copiar o link"
+    },
+    "duplicate": "Duplicar",
+    "area": "M²",
+    "bedrooms": "Quartos",
+    "bathrooms": "Banheiros",
+    "parkingSpots": "Vagas",
+    "condoFee": "Condomínio: {{value}}"
+  },
+  "table": {
+    "emptyMessage": "Nenhum imóvel encontrado.",
+    "deleteTitle": "Excluir o imóvel?",
+    "deleteDescription": "Esta ação excluirá definitivamente \"{{title}}\".",
+    "deleteConfirm": "Excluir",
+    "columns": {
+      "code": "Código",
+      "title": "Título",
+      "city": "Cidade",
+      "owner": "Proprietário",
+      "price": "Preço",
+      "status": "Status",
+      "actions": "Ações",
+      "category": "Tipologia",
+      "size": "Metragem",
+      "updatedAt": "Última alteração",
+      "registeredAt": "Cadastro",
+      "broker": "Responsável"
+    },
+    "size": {
+      "area": "{{value, number}} m²",
+      "bedrooms": "{{count}} quartos",
+      "bathrooms": "{{count}} banh."
+    },
+    "mediationExpiring": "Contrato vence em {{count}} dia(s)"
+  },
+  "categoryOwnerFields": {
+    "categoryLabel": "Categoria",
+    "ownerLabel": "Proprietário",
+    "ownerPlaceholder": "Selecione um proprietário",
+    "searchClientPlaceholder": "Buscar um cliente..."
+  },
+  "sitePreview": {
+    "button": "Pré-visualizar no site",
+    "title": "Pré-visualização no site",
+    "description": "Assim ficaria o anúncio no site público, com os dados do formulário mesmo que ainda não salvos. Só aparecem os campos públicos: descrição interna, proprietário e telefones não são mostrados.",
+    "visibility": {
+      "visible": "Com estes dados o imóvel fica visível no site.",
+      "notPublished": "Ainda não está publicado no site: ative «Publicado no site» para mostrá-lo.",
+      "hiddenStatus": "Com a situação atual o imóvel não é mostrado no site."
+    }
+  },
+  "descriptionTab": {
+    "areaLabel": "M² totais",
+    "bedroomsLabel": "Quartos",
+    "bathroomsLabel": "Banheiros",
+    "parkingLabel": "Vagas de garagem",
+    "descriptionLabel": "Descrição para publicação",
+    "internalTitle": "Descrição interna",
+    "internalWarning": "Uso exclusivo da equipe. Nunca é enviada ao site, ao chatbot nem ao portal do proprietário.",
+    "internalLabel": "Descrição interna (informações confidenciais e operacionais)",
+    "publicTitle": "Descrição para publicação",
+    "publicHint": "Texto curto que aparece no site. Não coloque aqui dados privados (telefone do proprietário, visitas, energia elétrica etc.): use a descrição interna.",
+    "instagramLabel": "Link Instagram",
+    "tiktokLabel": "Link TikTok",
+    "socialPlaceholder": "https://",
+    "save": "Salvar descrição"
+  },
+  "flagsRow": {
+    "featured": "Em destaque",
+    "featuredOrderPlaceholder": "Ordem de destaque",
+    "publishedOnSite": "Publicado no site",
+    "active": "Ativo",
+    "useInChatbot": "Usar no ChatBot WhatsApp",
+    "featuredOrderLabel": "Ordem de destaque"
+  },
+  "generalTab": {
+    "codeExists": "Já existe um imóvel com este código.",
+    "codeLabel": "Código",
+    "codePlaceholder": "AP001",
+    "generateCode": "Gerar código",
+    "titleLabel": "Título",
+    "titlePlaceholder": "Apartamento no centro",
+    "purposeLabel": "Finalidade",
+    "statusLabel": "Status",
+    "save": "Salvar dados gerais"
+  },
+  "locationTab": {
+    "countryLabel": "País",
+    "countryPlaceholder": "Itália",
+    "cityLabel": "Cidade",
+    "cityPlaceholder": "Selecione uma cidade",
+    "regionLabel": "Região",
+    "regionPlaceholder": "Lombardia",
+    "postalCodeLabel": "CEP",
+    "postalCodePlaceholder": "20121",
+    "streetLabel": "Rua",
+    "streetPlaceholder": "Via Roma",
+    "numberLabel": "Número",
+    "numberPlaceholder": "12",
+    "neighborhoodLabel": "Bairro",
+    "neighborhoodPlaceholder": "Selecione um bairro",
+    "complementLabel": "Complemento",
+    "complementPlaceholder": "Andar 3, apto 2",
+    "save": "Salvar localização",
+    "neighborhoodSearchPlaceholder": "Buscar bairro"
+  },
+  "priceTab": {
+    "salePriceLabel": "Preço de venda",
+    "rentPriceLabel": "Preço de aluguel",
+    "condoFeeLabel": "Taxa de condomínio mensal",
+    "save": "Salvar preço"
+  },
+  "formFields": {
+    "sectionsHint": "Clique na seção que quer abrir para continuar.",
+    "sectionsTitle": "Seções",
+    "sectionComplete": "Completa",
+    "requiredFields": "Campos obrigatórios",
+    "sectionProgress": "{{done}}/{{total}} obrigatórios",
+    "cancel": "Cancelar",
+    "back": "Voltar",
+    "next": "Próximo",
+    "finish": "Salvar",
+    "close": "Fechar",
+    "saved": "Dados salvos com sucesso!",
+    "steps": {
+      "general": "Geral",
+      "price": "Preço",
+      "location": "Localização",
+      "description": "Descrição",
+      "details": "Detalhes",
+      "commercial": "Comercial",
+      "industrial": "Industrial",
+      "land": "Terreno",
+      "taxes": "Taxas",
+      "transfer": "Transferir",
+      "history": "Histórico",
+      "photos": "Fotos",
+      "documents": "Documentos"
+    }
+  },
+  "scheda": {
+    "registryNote": "Informação de registro interno: fica guardada no imóvel, mas não altera o site nem os relatórios.",
+    "pageTitle": "Novo imóvel",
+    "pageDescription": "Gerencie todos os dados do imóvel",
+    "breadcrumbList": "Propriedades",
+    "notFound": "Imóvel não encontrado.",
+    "commercialActivityFields": {
+      "scopeLabel": "Âmbito",
+      "scopePlaceholder": "Nenhum",
+      "scopeOptions": {
+        "property": "Somente imóvel",
+        "activity": "Somente atividade",
+        "propertyAndActivity": "Imóvel e atividade"
+      },
+      "mainActivityLabel": "Atividade principal",
+      "alternativeActivitiesLabel": "Atividades alternativas",
+      "alternativeActivitiesPlaceholder": "separadas por vírgula",
+      "activityValueLabel": "Valor da atividade",
+      "averageRevenueFromLabel": "Faturamento médio de",
+      "averageRevenueToLabel": "Faturamento médio até",
+      "monthlyRentLabel": "Aluguel pago pela atividade",
+      "monthlyRentHint": "Aluguel mensal que o negócio instalado no imóvel paga hoje ao proprietário. Não é o preço de aluguel do imóvel, que fica na aba Preço.",
+      "weeklyRestDayLabel": "Dia de descanso semanal"
+    },
+    "commercialAreaFields": {
+      "showcaseCountLabel": "Número de vitrines",
+      "showcaseExposureLabel": "Exposição das vitrines",
+      "coveredAreaLabel": "M² cobertos",
+      "uncoveredAreaLabel": "M² descobertos",
+      "coverableAreaLabel": "M² cobríveis",
+      "roomSeparationLabel": "Separação de ambientes",
+      "contextLabel": "Contexto",
+      "manageable": "Administrável para aluguel"
+    },
+    "dettagliMainFields": {
+      "acquisitionDateLabel": "Data de aquisição",
+      "ratingLabel": "Classificação",
+      "agentLabel": "Agente responsável",
+      "agentPlaceholder": "Nenhum",
+      "mediationTypeLabel": "Tipo de mediação",
+      "mediationTypeHint": "Indica o tipo de acordo com o proprietário para a venda ou o aluguel. Exclusiva: só esta imobiliária pode oferecer o imóvel. Não exclusiva: outras imobiliárias ou o proprietário também podem. Verbal: acordo não escrito. Informação: imóvel apenas indicado, sem um mandato formal. Parceria: o trabalho é feito junto com outra imobiliária.",
+      "mediationTypePlaceholder": "Nenhum",
+      "subtypeSelectPlaceholder": "Selecione a tipologia",
+      "subtypeLabel": "Tipologia",
+      "subtypePlaceholder": "Dois cômodos",
+      "mediationFeeClientLabel": "% mediação cliente",
+      "mediationFeeOwnerLabel": "% mediação proprietário",
+      "mediationExpiresAtLabel": "Vencimento do contrato",
+      "mediationRenewableLabel": "Renovável",
+      "mediationRenewalMonthsLabel": "Prazo da renovação (meses)",
+      "yes": "Sim",
+      "no": "Não"
+    },
+    "dettagliStatoFields": {
+      "availabilityLabel": "Disponibilidade",
+      "availabilityPlaceholder": "Nenhuma",
+      "conditionLabel": "Estado de conservação",
+      "conditionHint": "Condição geral do imóvel. Novo: nunca habitado. Bom/Habitável: pode ser usado de imediato. Reformado: já renovado. Razoável: condições aceitáveis. Em estado bruto: sem acabamento. A reformar: precisa de obras.",
+      "conditionPlaceholder": "Nenhum",
+      "furnishedLabel": "Mobiliado",
+      "furnishedPlaceholder": "Nenhum",
+      "exposureLabel": "Exposição",
+      "exposurePlaceholder": "Sul",
+      "bareOwnership": "Nua-propriedade (usufruto de terceiro)",
+      "prestige": "Imóvel de prestígio",
+      "newConstruction": "Construção nova",
+      "availableImmediately": "Disponível imediatamente",
+      "internalNoteLabel": "Nota interna",
+      "internalNoteHint": "Recado só para a administração e para o corretor responsável por este imóvel. Os outros corretores não veem esta nota.",
+      "sharedNoteLabel": "Nota compartilhada com colegas",
+      "sharedNoteHint": "Recado visível para todos os corretores da agência. Não aparece no site nem para clientes."
+    },
+    "industrialDetailFields": {
+      "heightLabel": "Altura (m)",
+      "heightUnderBeamLabel": "Altura sob a viga (m)",
+      "floorsCountLabel": "Número de andares",
+      "entrancesCountLabel": "Número de entradas",
+      "loadingBaysCountLabel": "Número de docas de carga",
+      "allowedActivitiesLabel": "Atividades permitidas",
+      "hasOverheadCrane": "Ponte rolante",
+      "hasAlarm": "Alarme"
+    },
+    "landDetailFields": {
+      "terrainTypeLabel": "Tipo de terreno",
+      "terrainTypePlaceholder": "Nenhum",
+      "terrainTypeOptions": {
+        "flat": "Plano",
+        "sloped": "Em declive"
+      },
+      "buildabilityIndexLabel": "Índice de construtibilidade",
+      "buildableAreaLabel": "M² edificáveis",
+      "agriculturalAreaLabel": "M² agrícolas",
+      "possibleConstructionLabel": "Possibilidade de construção",
+      "rightOfWayLabel": "Servidão de passagem",
+      "preemptionRightsLabel": "Direito de preferência",
+      "plantationsLabel": "Plantações",
+      "hasExistingConstruction": "Construção existente",
+      "projectApproved": "Projeto aprovado"
+    },
+    "additionalSection": {
+      "title": "Características adicionais",
+      "roomsCountLabel": "Número de cômodos",
+      "qualityLabel": "Qualidade",
+      "habitabilityLabel": "Habitabilidade",
+      "windowFramesLabel": "Esquadrias",
+      "save": "Salvar características"
+    },
+    "cadastralSection": {
+      "title": "Dados cadastrais",
+      "registeredAtLabel": "Registrado em",
+      "partitaLabel": "Matrícula",
+      "mappaliLabel": "Lotes",
+      "categoryLabel": "Categoria",
+      "foglioLabel": "Folha",
+      "particellaLabel": "Parcela",
+      "subalternoLabel": "Subalterno",
+      "renditaLabel": "Renda cadastral",
+      "save": "Salvar dados cadastrais"
+    },
+    "commercialeTab": {
+      "save": "Salvar dados comerciais",
+      "otherDataTitle": "Outros dados",
+      "systemsTitle": "Instalações"
+    },
+    "descrizioneTab": {
+      "otherDataTitle": "Outros dados",
+      "neighborhoodTitle": "Características da região"
+    },
+    "dettagliTab": {
+      "save": "Salvar detalhes"
+    },
+    "feesManager": {
+      "missingFields": "Preencha nome, valor e frequência.",
+      "title": "Taxas e despesas",
+      "namePlaceholder": "Nome da taxa",
+      "frequencyPlaceholder": "Frequência",
+      "notePlaceholder": "Notas",
+      "add": "Adicionar",
+      "nameLabel": "Nome da taxa",
+      "amountLabel": "Valor",
+      "frequencyLabel": "Frequência",
+      "noteLabel": "Notas"
+    },
+    "heatingSection": {
+      "title": "Aquecimento",
+      "typeLabel": "Tipo",
+      "typePlaceholder": "Nenhum",
+      "typeOptions": {
+        "autonomous": "Autônomo",
+        "centralized": "Centralizado",
+        "none": "Nenhum"
+      },
+      "fuelLabel": "Combustível",
+      "fuelPlaceholder": "Gás natural",
+      "systemLabel": "Sistema",
+      "systemPlaceholder": "Piso radiante",
+      "monthlyCostLabel": "Custo mensal",
+      "hasRadiators": "Com radiadores",
+      "save": "Salvar aquecimento"
+    },
+    "industrialAreasManager": {
+      "title": "Superfícies e alturas por ambiente",
+      "areaTypePlaceholder": "Tipo de área",
+      "areaPlaceholder": "M²",
+      "heightPlaceholder": "Altura (m)",
+      "add": "Adicionar",
+      "areaTypeLabel": "Tipo de área",
+      "areaLabel": "Área (m²)",
+      "heightLabel": "Altura (m)"
+    },
+    "industrialeTab": {
+      "save": "Salvar dados industriais",
+      "otherDataTitle": "Outros dados"
+    },
+    "locationDetailSection": {
+      "title": "Detalhes adicionais",
+      "latitudeLabel": "Latitude",
+      "longitudeLabel": "Longitude",
+      "positionLabel": "Posição",
+      "positionPlaceholder": "Central",
+      "distanceToWaterLabel": "Distância do mar/lago (m)",
+      "floorLabel": "Andar",
+      "totalFloorsLabel": "Total de andares",
+      "builtYearLabel": "Ano de construção",
+      "totalUnitsLabel": "Total de unidades no prédio",
+      "usableAreaLabel": "M² úteis",
+      "hasElevator": "Elevador",
+      "hasArchitecturalBarriers": "Barreiras arquitetônicas",
+      "save": "Salvar localização",
+      "mapHint": "Clique no mapa (ou arraste o marcador) para definir latitude e longitude.",
+      "latitudeInvalid": "A latitude deve estar entre -90 e 90",
+      "longitudeInvalid": "A longitude deve estar entre -180 e 180",
+      "nonNegative": "O valor não pode ser negativo"
+    },
+    "ownersManager": {
+      "title": "Proprietários adicionais",
+      "ownerPlaceholder": "Selecione um proprietário",
+      "searchClientPlaceholder": "Buscar um cliente...",
+      "percentPlaceholder": "% cota",
+      "add": "Adicionar",
+      "ownerLabel": "Proprietário",
+      "percentLabel": "Quota (%)"
+    },
+    "priceDetailSection": {
+      "title": "Opções de preço",
+      "estimatedValueLabel": "Valor estimado",
+      "flags": {
+        "negotiable": "Preço negociável",
+        "priceFrom": "Preço \"a partir de\"",
+        "hiddenOnPrint": "Oculto em impressos",
+        "hiddenOnInternet": "Oculto na internet",
+        "boxIncludedInPrice": "Vaga inclusa no preço",
+        "auction": "Imóvel em leilão",
+        "negotiableHint": "O proprietário aceita negociar o valor. O site mostra \"Preço negociável\" abaixo do preço, nos cards e na ficha do imóvel.",
+        "priceFromHint": "O valor informado é um preço mínimo. O site mostra \"A partir de\" antes do valor, nos cards, na ficha e no mapa.",
+        "hiddenOnPrintHint": "O preço sai em branco nas exportações da lista de imóveis (Excel e PDF). Não altera o que aparece no site.",
+        "hiddenOnInternetHint": "O site, o mapa, o chatbot de WhatsApp e as campanhas de e-mail mostram \"Preço sob consulta\" no lugar do valor. O imóvel continua publicado.",
+        "boxIncludedInPriceHint": "A vaga de garagem (box) já está incluída no preço. O site mostra \"Vaga: inclusa no preço\" na ficha do imóvel.",
+        "auctionHint": "O imóvel está sendo vendido em leilão. Ele passa a aparecer no filtro \"Só leilão\" da lista de imóveis."
+      },
+      "save": "Salvar opções de preço"
+    },
+    "roomsManager": {
+      "title": "Ambientes e pertences",
+      "roomTypePlaceholder": "Tipo de ambiente",
+      "quantityPlaceholder": "Quantidade",
+      "widthPlaceholder": "Largura (m)",
+      "lengthPlaceholder": "Comprimento (m)",
+      "equipmentPlaceholder": "Equipamento",
+      "add": "Adicionar",
+      "roomTypeLabel": "Tipo de ambiente",
+      "quantityLabel": "Quantidade",
+      "widthLabel": "Largura (m)",
+      "lengthLabel": "Comprimento (m)",
+      "equipmentLabel": "Equipamento"
+    },
+    "storicoTab": {
+      "emptyHistory": "Nenhuma alteração registrada.",
+      "filterBroker": "Corretor",
+      "filterType": "Tipo de alteração",
+      "filterFrom": "De (data e hora)",
+      "filterTo": "Até (data e hora)",
+      "filterAll": "Todos",
+      "unknownOrigin": "Origem não informada",
+      "categories": {
+        "data": "Dados",
+        "price": "Preço",
+        "status": "Situação",
+        "activation": "Ativação/desativação",
+        "owner": "Proprietário",
+        "responsible": "Corretor responsável",
+        "photos": "Fotos",
+        "documents": "Documentos",
+        "features": "Características",
+        "rooms": "Ambientes",
+        "fees": "Valores",
+        "details": "Detalhes"
+      },
+      "actions": {
+        "create": "Criado",
+        "update": "Alterado",
+        "delete": "Removido"
+      },
+      "sources": {
+        "management": "Sistema de gestão",
+        "import": "Importação",
+        "chatbot": "Chatbot"
+      },
+      "fields": {
+        "salePrice": "Preço de venda",
+        "rentPrice": "Preço de aluguel",
+        "condoFee": "Condomínio",
+        "slug": "Endereço da página",
+        "instagramUrl": "Link do Instagram",
+        "tiktokUrl": "Link do TikTok",
+        "bedrooms": "Quartos",
+        "bathrooms": "Banheiros",
+        "parkingSpots": "Vagas",
+        "areaSqm": "Área (m²)",
+        "description": "Descrição",
+        "internalDescription": "Descrição interna",
+        "status": "Situação",
+        "purpose": "Finalidade",
+        "featured": "Destaque",
+        "featuredOrder": "Ordem do destaque",
+        "deactivatedAt": "Desativado em",
+        "deactivatedById": "Desativado por",
+        "publishedOnSite": "Publicado no site",
+        "useInChatbot": "Usar no chatbot",
+        "responsibleSince": "Responsável desde",
+        "responsibleBrokerId": "Corretor responsável",
+        "ownerId": "Proprietário",
+        "caption": "Legenda",
+        "displayOrder": "Ordem de exibição",
+        "cover": "Foto de capa",
+        "label": "Nome",
+        "title": "Título",
+        "ownershipPercent": "Participação (%)",
+        "personId": "Pessoa",
+        "featureKey": "Característica",
+        "category": "Categoria",
+        "quantity": "Quantidade",
+        "widthM": "Largura (m)",
+        "lengthM": "Comprimento (m)",
+        "equipment": "Equipamento",
+        "roomType": "Tipo de ambiente",
+        "name": "Nome",
+        "amount": "Valor",
+        "frequency": "Frequência",
+        "note": "Nota",
+        "notes": "Notas",
+        "previousPrice": "Preço anterior",
+        "newPrice": "Novo preço",
+        "changedAt": "Alterado em",
+        "acquisitionDate": "Data de aquisição",
+        "rating": "Classificação",
+        "mediationType": "Tipo de mediação",
+        "mediationFeeClientPct": "% mediação cliente",
+        "mediationFeeOwnerPct": "% mediação proprietário",
+        "subtype": "Tipologia",
+        "bareOwnership": "Nua-propriedade",
+        "prestige": "Imóvel de prestígio",
+        "newConstruction": "Construção nova",
+        "availability": "Disponibilidade",
+        "availableImmediately": "Disponível imediatamente",
+        "internalNote": "Nota interna",
+        "sharedNote": "Nota compartilhada",
+        "estimatedValue": "Valor estimado",
+        "negotiable": "Preço negociável",
+        "priceFrom": "Preço \"a partir de\"",
+        "hiddenOnPrint": "Oculto em impressos",
+        "hiddenOnInternet": "Oculto na internet",
+        "boxIncludedInPrice": "Vaga inclusa no preço",
+        "auction": "Imóvel em leilão",
+        "condition": "Estado de conservação",
+        "furnished": "Mobiliado",
+        "exposure": "Exposição",
+        "roomsCount": "Número de cômodos",
+        "quality": "Qualidade",
+        "habitability": "Habitabilidade",
+        "windowFrames": "Esquadrias",
+        "heatingType": "Tipo de aquecimento",
+        "fuel": "Combustível",
+        "system": "Sistema",
+        "hasRadiators": "Com radiadores",
+        "monthlyCost": "Custo mensal",
+        "scope": "Âmbito",
+        "mainActivity": "Atividade principal",
+        "alternativeActivities": "Atividades alternativas",
+        "activityValue": "Valor da atividade",
+        "averageRevenueFrom": "Faturamento médio de",
+        "averageRevenueTo": "Faturamento médio até",
+        "monthlyRent": "Aluguel pago pela atividade",
+        "manageable": "Administrável para aluguel",
+        "weeklyRestDay": "Dia de descanso semanal",
+        "showcaseCount": "Número de vitrines",
+        "showcaseExposure": "Exposição das vitrines",
+        "coveredAreaSqm": "M² cobertos",
+        "uncoveredAreaSqm": "M² descobertos",
+        "coverableAreaSqm": "M² cobríveis",
+        "roomSeparation": "Separação de ambientes",
+        "context": "Contexto",
+        "heightM": "Altura (m)",
+        "heightUnderBeamM": "Altura sob a viga (m)",
+        "hasOverheadCrane": "Ponte rolante",
+        "floorsCount": "Número de andares",
+        "hasAlarm": "Alarme",
+        "entrancesCount": "Número de entradas",
+        "loadingBaysCount": "Número de docas de carga",
+        "allowedActivities": "Atividades permitidas",
+        "areaType": "Tipo de área",
+        "terrainType": "Tipo de terreno",
+        "buildabilityIndex": "Índice de construtibilidade",
+        "buildableAreaSqm": "M² edificáveis",
+        "agriculturalAreaSqm": "M² agrícolas",
+        "hasExistingConstruction": "Construção existente",
+        "projectApproved": "Projeto aprovado",
+        "possibleConstruction": "Possibilidade de construção",
+        "rightOfWay": "Servidão de passagem",
+        "preemptionRights": "Direito de preferência",
+        "plantations": "Plantações",
+        "registeredAt": "Registrado em",
+        "partita": "Matrícula",
+        "mappali": "Lotes",
+        "foglio": "Folha",
+        "particella": "Parcela",
+        "subalterno": "Subalterno",
+        "rendita": "Renda cadastral",
+        "latitude": "Latitude",
+        "longitude": "Longitude",
+        "position": "Posição",
+        "distanceToWaterM": "Distância do mar/lago (m)",
+        "floorNumber": "Andar",
+        "totalFloors": "Total de andares",
+        "hasElevator": "Elevador",
+        "hasArchitecturalBarriers": "Barreiras arquitetônicas",
+        "builtYear": "Ano de construção",
+        "totalUnitsInBuilding": "Total de unidades no prédio",
+        "usableAreaSqm": "M² úteis",
+        "publicAddressId": "Endereço público",
+        "addressId": "Endereço",
+        "acousticClass": "Classe acústica",
+        "certificationDate": "Data da certificação",
+        "expiryDate": "Data de validade",
+        "hasMortgage": "Possui hipoteca",
+        "creditor": "Credor",
+        "mortgageAmount": "Valor da hipoteca",
+        "hasLien": "Possui gravame",
+        "lienDescription": "Descrição do gravame",
+        "isCompliant": "Regular",
+        "buildingPermitNumber": "Número do alvará",
+        "buildingPermitDate": "Data do alvará",
+        "hasAmnesty": "Possui anistia",
+        "amnestyProtocolNumber": "Protocolo da anistia"
+      },
+      "yes": "Sim",
+      "no": "Não",
+      "featureCategories": {
+        "amenity": "Comodidades",
+        "neighborhood": "Região",
+        "industrial": "Industrial",
+        "land": "Terreno",
+        "lifestyle": "Estilo de vida"
+      }
+    },
+    "terrenoTab": {
+      "save": "Salvar dados do terreno",
+      "otherDataTitle": "Outros dados"
+    },
+    "fotoTab": {
+      "siteHint": "As fotos são exibidas no site.",
+      "uploadLabel": "Enviar fotos",
+      "empty": "Nenhuma foto enviada",
+      "setCover": "Definir como capa",
+      "remove": "Remover",
+      "pendingUpload": "Enviando fotos...",
+      "successUpload": "Fotos enviadas",
+      "errorUpload": "Erro ao enviar as fotos",
+      "pendingDelete": "Removendo foto...",
+      "successDelete": "Foto removida",
+      "errorDelete": "Erro ao remover a foto",
+      "pendingCover": "Atualizando capa...",
+      "successCover": "Capa atualizada",
+      "errorCover": "Erro ao atualizar a capa"
+    },
+    "floorPlans": {
+      "title": "Plantas",
+      "uploadLabel": "Enviar plantas",
+      "empty": "Nenhuma planta enviada",
+      "saveFirst": "Salve o imóvel para poder enviar as plantas",
+      "pendingUpload": "Enviando plantas...",
+      "successUpload": "Plantas enviadas",
+      "errorUpload": "Erro ao enviar as plantas",
+      "pendingDelete": "Removendo planta...",
+      "successDelete": "Planta removida",
+      "errorDelete": "Erro ao remover a planta"
+    },
+    "documentiTab": {
+      "uploadLabel": "Enviar documentos",
+      "empty": "Nenhum documento enviado",
+      "pendingUpload": "Enviando documentos...",
+      "successUpload": "Documentos enviados",
+      "errorUpload": "Erro ao enviar os documentos",
+      "pendingDelete": "Removendo documento...",
+      "successDelete": "Documento removido",
+      "errorDelete": "Erro ao remover o documento"
+    }
+  },
+  "toasts": {
+    "deleteProperty": {
+      "pending": "Excluindo imóvel...",
+      "success": "Imóvel excluído com sucesso!",
+      "error": "Erro ao excluir o imóvel"
+    },
+    "duplicateProperty": {
+      "pending": "Duplicando imóvel...",
+      "success": "Imóvel duplicado com sucesso!",
+      "error": "Erro ao duplicar o imóvel"
+    },
+    "saveProperty": {
+      "pendingUpdate": "Salvando imóvel...",
+      "pendingCreate": "Criando imóvel...",
+      "successUpdate": "Imóvel atualizado com sucesso!",
+      "successCreate": "Imóvel criado com sucesso!",
+      "error": "Erro ao salvar o imóvel"
+    },
+    "additionalForm": {
+      "pending": "Salvando características...",
+      "success": "Características atualizadas com sucesso!",
+      "error": "Erro ao salvar as características"
+    },
+    "cadastralForm": {
+      "pending": "Salvando dados cadastrais...",
+      "success": "Dados cadastrais atualizados com sucesso!",
+      "error": "Erro ao salvar os dados cadastrais"
+    },
+    "commercialForm": {
+      "pending": "Salvando dados comerciais...",
+      "success": "Dados comerciais atualizados com sucesso!",
+      "error": "Erro ao salvar os dados comerciais"
+    },
+    "detailForm": {
+      "pending": "Salvando detalhes...",
+      "success": "Detalhes atualizados com sucesso!",
+      "error": "Erro ao salvar os detalhes"
+    },
+    "features": {
+      "pending": "Atualizando características...",
+      "error": "Erro ao atualizar as características"
+    },
+    "fees": {
+      "addPending": "Adicionando taxa...",
+      "addSuccess": "Taxa adicionada com sucesso!",
+      "addError": "Erro ao adicionar a taxa",
+      "removePending": "Removendo taxa...",
+      "removeSuccess": "Taxa removida com sucesso!",
+      "removeError": "Erro ao remover a taxa"
+    },
+    "heatingForm": {
+      "pending": "Salvando aquecimento...",
+      "success": "Dados de aquecimento atualizados com sucesso!",
+      "error": "Erro ao salvar o aquecimento"
+    },
+    "industrialAreas": {
+      "addPending": "Adicionando área...",
+      "addSuccess": "Área adicionada com sucesso!",
+      "addError": "Erro ao adicionar a área",
+      "removePending": "Removendo área...",
+      "removeSuccess": "Área removida com sucesso!",
+      "removeError": "Erro ao remover a área"
+    },
+    "industrialForm": {
+      "pending": "Salvando dados industriais...",
+      "success": "Dados industriais atualizados com sucesso!",
+      "error": "Erro ao salvar os dados industriais"
+    },
+    "landForm": {
+      "pending": "Salvando dados do terreno...",
+      "success": "Dados do terreno atualizados com sucesso!",
+      "error": "Erro ao salvar os dados do terreno"
+    },
+    "locationDetailForm": {
+      "pending": "Salvando localização...",
+      "success": "Dados de localização atualizados com sucesso!",
+      "error": "Erro ao salvar a localização"
+    },
+    "owners": {
+      "addPending": "Adicionando proprietário...",
+      "addSuccess": "Proprietário adicionado com sucesso!",
+      "addError": "Erro ao adicionar o proprietário",
+      "removePending": "Removendo proprietário...",
+      "removeSuccess": "Proprietário removido com sucesso!",
+      "removeError": "Erro ao remover o proprietário"
+    },
+    "priceDetailForm": {
+      "pending": "Salvando opções de preço...",
+      "success": "Opções de preço atualizadas com sucesso!",
+      "error": "Erro ao salvar as opções de preço"
+    },
+    "rooms": {
+      "addPending": "Adicionando ambiente...",
+      "addSuccess": "Ambiente adicionado com sucesso!",
+      "addError": "Erro ao adicionar o ambiente",
+      "removePending": "Removendo ambiente...",
+      "removeSuccess": "Ambiente removido com sucesso!",
+      "removeError": "Erro ao remover o ambiente"
+    }
+  },
+  "options": {
+    "purpose": {
+      "sale": "Venda",
+      "rent": "Aluguel",
+      "rentOrSale": "Venda e aluguel"
+    },
+    "status": {
+      "available": "Disponível",
+      "simulatedNegotiation": "Negociação simulada (só interno)",
+      "reserved": "Em negociação",
+      "rented": "Alugado",
+      "sold": "Vendido",
+      "unavailable": "Suspenso",
+      "expired": "Vencido"
+    },
+    "statusShort": {
+      "available": "Disp.",
+      "simulatedNegotiation": "Neg. sim.",
+      "reserved": "Negoc.",
+      "rented": "Alug.",
+      "sold": "Vend.",
+      "unavailable": "Susp.",
+      "expired": "Venc."
+    },
+    "validation": {
+      "salePriceRequired": "Informe o preço de venda",
+      "salePriceNotAllowed": "Um imóvel somente para aluguel não pode ter preço de venda.",
+      "rentPriceNotAllowed": "Um imóvel somente para venda não pode ter preço de aluguel.",
+      "code": "Informe o código",
+      "title": "Informe pelo menos 3 caracteres",
+      "category": "Selecione uma categoria",
+      "owner": "Selecione um proprietário",
+      "purpose": "Selecione uma finalidade",
+      "status": "Selecione um status",
+      "city": "Informe a cidade",
+      "postalCode": "O CEP deve conter apenas números (4 a 10 dígitos)",
+      "instagramUrl": "Informe um link válido do Instagram",
+      "tiktokUrl": "Informe um link válido do TikTok",
+      "maxCount": "O valor máximo é {{max}}",
+      "nonNegativeNumber": "Informe um número maior ou igual a zero",
+      "maxSmallint": "O valor máximo permitido é 32767",
+      "percentRange": "Informe um valor entre 0 e 100",
+      "minMaxRange": "O valor mínimo não pode ser maior que o máximo"
+    },
+    "feeFrequency": {
+      "once": "Única",
+      "monthly": "Mensal",
+      "yearly": "Anual"
+    },
+    "industrialAreaType": {
+      "workArea": "Áreas de trabalho",
+      "warehouse": "Depósito",
+      "office": "Escritórios",
+      "mezzanine": "Mezanino",
+      "service": "Serviços",
+      "shed": "Galpão",
+      "courtyard": "Pátio",
+      "coveredArea": "Área coberta",
+      "uncoveredArea": "Área descoberta"
+    },
+    "rating": {
+      "standard": "Padrão",
+      "gold": "Gold"
+    },
+    "mediation": {
+      "exclusive": "Exclusiva",
+      "verbal": "Verbal",
+      "information": "Informação",
+      "partnership": "Parceria",
+      "open": "Não exclusiva"
+    },
+    "availability": {
+      "available": "Livre",
+      "occupied": "Ocupado",
+      "underRenovation": "Em reforma"
+    },
+    "condition": {
+      "new": "Novo",
+      "good": "Bom/Habitável",
+      "renovated": "Reformado",
+      "fair": "Razoável",
+      "raw": "Em estado bruto",
+      "toRenovate": "A reformar"
+    },
+    "furnished": {
+      "yes": "Sim",
+      "partial": "Parcial",
+      "no": "Não"
+    },
+    "roomType": {
+      "kitchen": "Cozinha",
+      "balcony": "Varanda",
+      "terrace": "Terraço",
+      "garden": "Jardim",
+      "land": "Terreno",
+      "garage": "Garagem",
+      "coveredParking": "Vaga coberta",
+      "uncoveredParking": "Vaga descoberta",
+      "motorcycleSpot": "Vaga de moto",
+      "camperSpot": "Vaga de motorhome",
+      "boatSpot": "Vaga de barco",
+      "cellar": "Adega",
+      "warehouse": "Depósito",
+      "storage": "Despensa",
+      "attic": "Sótão",
+      "loft": "Loft",
+      "carriageHouse": "Cocheira",
+      "stable": "Estábulo",
+      "veranda": "Varanda"
+    },
+    "features": {
+      "lifestyle": {
+        "studentFriendly": "Adequado para estudantes",
+        "petsAllowed": "Aceita animais",
+        "luxury": "Luxo",
+        "panoramic": "Vista panorâmica",
+        "quietArea": "Área tranquila",
+        "cityCenter": "Centro da cidade"
+      },
+      "amenity": {
+        "airConditioning": "Ar-condicionado",
+        "fireplace": "Lareira",
+        "safe": "Cofre",
+        "adslFastweb": "Cobertura ADSL/Fastweb",
+        "shower": "Chuveiro",
+        "videoIntercom": "Interfone com vídeo",
+        "aluminumFrames": "Esquadrias de alumínio",
+        "woodFrames": "Esquadrias de madeira",
+        "parquet": "Parquet",
+        "blinds": "Persianas",
+        "alarm": "Alarme",
+        "suspendedToilets": "Vasos sanitários suspensos",
+        "hydroTub": "Banheira de hidromassagem",
+        "tvAntenna": "Antena de TV",
+        "cableTv": "TV a cabo"
+      },
+      "neighborhood": {
+        "kindergarten": "Creche",
+        "bar": "Bar",
+        "sportsField": "Campo esportivo",
+        "wellnessCenter": "Centro de bem-estar",
+        "shoppingCenter": "Shopping center",
+        "gym": "Academia",
+        "playground": "Playground",
+        "bikePath": "Ciclovia",
+        "schools": "Escolas",
+        "trainStation": "Estação ferroviária",
+        "publicTransport": "Transporte público",
+        "townHall": "Prefeitura",
+        "postOffice": "Agência dos correios"
+      },
+      "industrial": {
+        "industrialWater": "Água para uso industrial",
+        "fireAlarm": "Antincêndio",
+        "transformerCabin": "Cabine de transformação",
+        "loadingDocks": "Docas de carga",
+        "freightElevator": "Monta-cargas",
+        "fence": "Cercamento",
+        "ramps": "Rampas"
+      },
+      "land": {
+        "waterConduits": "Tubulações de água",
+        "streetFrontage": "Frente para a rua",
+        "phoneLines": "Linhas telefônicas",
+        "subdividable": "Lote divisível",
+        "electricity": "Energia elétrica",
+        "gas": "Gás"
+      }
+    }
+  },
+  "categoryKind": {
+    "residential": "Residencial",
+    "commercial": "Comercial",
+    "industrial": "Industrial",
+    "land": "Terreno",
+    "attachment": "Pertinência",
+    "constructionSite": "Canteiro de obras"
+  },
+  "kindPicker": {
+    "title": "Que tipo de imóvel você quer adicionar?",
+    "noCategory": "Nenhuma categoria cadastrada"
+  },
+  "kindTabs": {
+    "all": "Todos"
+  },
+  "neighborhoodCreateModal": {
+    "title": "Novo bairro",
+    "nameLabel": "Nome",
+    "namePlaceholder": "Chiaia",
+    "zoneLabel": "Zona",
+    "zonePlaceholder": "Selecione uma zona",
+    "pending": "Criando bairro...",
+    "success": "Bairro criado"
+  },
+  "tour": {
+    "list": {
+      "title": {
+        "title": "Imóveis",
+        "content": "Aqui você gerencia o cadastro de imóveis: busca, filtros e cadastro de um novo imóvel."
+      },
+      "search": {
+        "title": "Buscar imóvel",
+        "content": "Digite código, título ou endereço para filtrar a lista."
+      },
+      "newBtn": {
+        "title": "Novo imóvel",
+        "content": "Clique aqui para escolher o tipo de imóvel e iniciar o cadastro."
+      },
+      "kindTabs": {
+        "title": "Tipo de imóvel",
+        "content": "Filtre a lista pelo tipo de imóvel (residencial, comercial, industrial, terreno etc.), conforme as categorias cadastradas."
+      },
+      "category": {
+        "title": "Categoria",
+        "content": "Filtra pela categoria específica do imóvel."
+      },
+      "purpose": {
+        "title": "Finalidade",
+        "content": "Filtra por finalidade: venda, aluguel ou ambos."
+      },
+      "status": {
+        "title": "Status",
+        "content": "Filtra pelo status atual do imóvel (disponível, reservado, vendido etc.)."
+      },
+      "priceMin": {
+        "title": "Preço mínimo",
+        "content": "Define o valor mínimo do intervalo de preço."
+      },
+      "priceMax": {
+        "title": "Preço máximo",
+        "content": "Define o valor máximo do intervalo de preço."
+      },
+      "advancedFilters": {
+        "title": "Filtros avançados",
+        "content": "Clique para revelar filtros adicionais: proprietário, ordenação, cômodos, área, cidade e outras opções."
+      },
+      "viewToggle": {
+        "title": "Modo de exibição",
+        "content": "Alterne entre visualização em tabela, cartões ou mapa."
+      },
+      "table": {
+        "title": "Lista de imóveis",
+        "content": "Cada linha mostra um imóvel cadastrado. Clique em um registro para abrir a ficha completa."
+      }
+    },
+    "scheda": {
+      "tabGenerale": {
+        "title": "Aba Geral",
+        "content": "Dados principais do imóvel: código, título, categoria, proprietário, finalidade e status."
+      },
+      "tabPrezzo": {
+        "title": "Aba Preço",
+        "content": "Valores de venda, aluguel e condomínio do imóvel."
+      },
+      "tabLocalizzazione": {
+        "title": "Aba Localização",
+        "content": "Endereço completo do imóvel."
+      },
+      "tabDescrizione": {
+        "title": "Aba Descrição",
+        "content": "Área, quartos, banheiros, vagas e descrição textual do imóvel."
+      },
+      "tabDettagli": {
+        "title": "Aba Detalhes",
+        "content": "Características adicionais do imóvel."
+      },
+      "tabFoto": {
+        "title": "Aba Fotos",
+        "content": "Envie e organize as fotos do imóvel."
+      },
+      "tabDocumenti": {
+        "title": "Aba Documentos",
+        "content": "Anexe os documentos do imóvel."
+      },
+      "tabCommerciale": {
+        "title": "Aba Comercial",
+        "content": "Informações comerciais específicas do imóvel."
+      },
+      "tabIndustriale": {
+        "title": "Aba Industrial",
+        "content": "Informações específicas de imóveis industriais."
+      },
+      "tabTerreno": {
+        "title": "Aba Terreno",
+        "content": "Informações específicas de terrenos."
+      },
+      "tabTasse": {
+        "title": "Aba Impostos",
+        "content": "Dados fiscais e tributários do imóvel."
+      },
+      "tabStorico": {
+        "title": "Aba Histórico",
+        "content": "Histórico de alterações do imóvel. Disponível após salvar o cadastro."
+      },
+      "field": {
+        "code": {
+          "title": "Código",
+          "content": "Código único de identificação do imóvel. Pode ser gerado automaticamente com o botão ao lado."
+        },
+        "title": {
+          "title": "Título",
+          "content": "Título descritivo do imóvel, usado nas listagens."
+        },
+        "categoryId": {
+          "title": "Categoria",
+          "content": "Categoria do imóvel dentro do tipo escolhido. Campo obrigatório."
+        },
+        "ownerId": {
+          "title": "Proprietário",
+          "content": "Cliente proprietário do imóvel. Campo obrigatório."
+        },
+        "purpose": {
+          "title": "Finalidade",
+          "content": "Define se o imóvel é para venda, aluguel ou ambos. Campo obrigatório."
+        },
+        "status": {
+          "title": "Status",
+          "content": "Situação atual do imóvel no processo comercial. Campo obrigatório."
+        },
+        "flags": {
+          "title": "Opções",
+          "content": "Destaque na home, publicação no site, imóvel ativo e uso no chatbot."
+        },
+        "salePrice": {
+          "title": "Preço de venda",
+          "content": "Valor de venda do imóvel."
+        },
+        "rentPrice": {
+          "title": "Preço de aluguel",
+          "content": "Valor de aluguel do imóvel."
+        },
+        "condoFee": {
+          "title": "Condomínio",
+          "content": "Valor do condomínio mensal."
+        },
+        "country": {
+          "title": "País",
+          "content": "País do endereço do imóvel."
+        },
+        "city": {
+          "title": "Cidade",
+          "content": "Cidade do endereço. Campo obrigatório."
+        },
+        "region": {
+          "title": "Região",
+          "content": "Região ou estado do endereço."
+        },
+        "postalCode": {
+          "title": "CEP",
+          "content": "Código postal do endereço."
+        },
+        "street": {
+          "title": "Rua",
+          "content": "Nome da rua do endereço."
+        },
+        "number": {
+          "title": "Número",
+          "content": "Número do imóvel no endereço."
+        },
+        "neighborhoodId": {
+          "title": "Bairro",
+          "content": "Bairro do imóvel, filtrado pela cidade escolhida. Pode criar um novo bairro se necessário."
+        },
+        "complement": {
+          "title": "Complemento",
+          "content": "Complemento do endereço."
+        },
+        "areaSqm": {
+          "title": "Área (m²)",
+          "content": "Área do imóvel em metros quadrados."
+        },
+        "bedrooms": {
+          "title": "Quartos",
+          "content": "Número de quartos."
+        },
+        "bathrooms": {
+          "title": "Banheiros",
+          "content": "Número de banheiros."
+        },
+        "parkingSpots": {
+          "title": "Vagas",
+          "content": "Número de vagas de garagem."
+        },
+        "description": {
+          "title": "Descrição",
+          "content": "Texto livre descrevendo o imóvel."
+        }
+      },
+      "actions": {
+        "title": "Salvar e avançar",
+        "content": "Salva os dados da aba atual e avança para a próxima etapa, ou cancela e volta para a lista."
+      },
+      "intro": {
+        "title": "Ficha do imóvel",
+        "content": "Aqui você cadastra e edita todos os dados do imóvel, organizados em abas."
+      }
+    }
+  },
+  "hints": {
+    "chatbotHidden": "Com esta situação o imóvel deixa de aparecer no chatbot até voltar a «disponível».",
+    "siteStillVisible": "Continua visível no site enquanto estiver publicado."
+  },
+  "registration": {
+    "registeredBy": "Cadastrado em {{date}} por {{author}}",
+    "unknownOrigin": "Origem não informada",
+    "lastChange": "Última alteração por {{author}} em {{date}}"
+  },
+  "broker": {
+    "label": "Corretor responsável",
+    "since": "Responsável desde {{date}}",
+    "transfer": {
+      "button": "Transferir responsável",
+      "title": "Transferir o corretor responsável",
+      "description": "Só a gestão pode transferir um imóvel. A transferência fica registrada.",
+      "newBroker": "Novo corretor responsável",
+      "newBrokerPlaceholder": "Selecione um corretor",
+      "reason": "Motivo da transferência",
+      "reasonPlaceholder": "Explique por que o imóvel muda de corretor",
+      "confirm": "Transferir",
+      "success": "Corretor responsável atualizado.",
+      "pending": "Transferindo...",
+      "newBrokerRequired": "Selecione o novo corretor responsável.",
+      "reasonRequired": "O motivo da transferência é obrigatório (mínimo 3 caracteres)."
+    },
+    "duplicate": {
+      "title": "Imóvel já existente",
+      "registeredAt": "Cadastrado em {{date}}",
+      "rule": {
+        "same_code": "Já existe um imóvel com o mesmo código",
+        "same_address": "Já existe um imóvel com o mesmo endereço"
+      },
+      "status": {
+        "active": "Ativo",
+        "inactive": "Inativo"
+      },
+      "matched": "Valor coincidente",
+      "existing": "Imóvel existente",
+      "responsible": "Corretor responsável",
+      "phone": "Tel. {{phone}}",
+      "since": "Responsável desde {{date}}",
+      "close": "Fechar",
+      "transferHint": "O imóvel já pertence a outro corretor: só a gestão pode transferir."
+    },
+    "createPlaceholder": "Quem está cadastrando"
+  }
+}

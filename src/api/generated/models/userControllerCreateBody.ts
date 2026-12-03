@@ -20,6 +20,12 @@ export type UserControllerCreateBody = {
   /** @maxLength 20 */
   brokerCode?: string;
   /**
+   * @maxLength 7
+   * @nullable
+   * @pattern ^#[0-9A-Fa-f]{6}$
+   */
+  calendarColor?: string | null;
+  /**
    * @minLength 8
    * @pattern ^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$
    */

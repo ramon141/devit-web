@@ -134,67 +134,6 @@ export const authControllerResetPasswordBody = zod.strictObject({
 
 
 /**
- * @summary Update a Branch by id
- */
-export const branchControllerUpdateByIdBodyNameMax = 150;
-
-
-export const branchControllerUpdateByIdBodyNameRegExp = new RegExp('\\S');
-export const branchControllerUpdateByIdBodyPhoneMax = 30;
-
-export const branchControllerUpdateByIdBodyEmailMax = 255;
-
-export const branchControllerUpdateByIdBodyLatitudeMin = -90;
-export const branchControllerUpdateByIdBodyLatitudeMax = 90;
-
-export const branchControllerUpdateByIdBodyLongitudeMin = -180;
-export const branchControllerUpdateByIdBodyLongitudeMax = 180;
-
-
-
-export const branchControllerUpdateByIdBody = zod.strictObject({
-  "id": zod.string().optional(),
-  "name": zod.string().min(1).max(branchControllerUpdateByIdBodyNameMax).regex(branchControllerUpdateByIdBodyNameRegExp).optional(),
-  "phone": zod.string().max(branchControllerUpdateByIdBodyPhoneMax).nullish(),
-  "email": zod.email().max(branchControllerUpdateByIdBodyEmailMax).nullish(),
-  "latitude": zod.number().min(branchControllerUpdateByIdBodyLatitudeMin).max(branchControllerUpdateByIdBodyLatitudeMax).nullish(),
-  "longitude": zod.number().min(branchControllerUpdateByIdBodyLongitudeMin).max(branchControllerUpdateByIdBodyLongitudeMax).nullish(),
-  "active": zod.boolean().nullish(),
-  "addressId": zod.string().nullish()
-}).describe('(tsType: Omit<Partial<Branch>, \'createdAt\' | \'updatedAt\'>, schemaOptions: { partial: true, exclude: [ \'createdAt\', \'updatedAt\' ] })')
-
-
-/**
- * @summary Create a new Branch
- */
-export const branchControllerCreateBodyNameMax = 150;
-
-
-export const branchControllerCreateBodyNameRegExp = new RegExp('\\S');
-export const branchControllerCreateBodyPhoneMax = 30;
-
-export const branchControllerCreateBodyEmailMax = 255;
-
-export const branchControllerCreateBodyLatitudeMin = -90;
-export const branchControllerCreateBodyLatitudeMax = 90;
-
-export const branchControllerCreateBodyLongitudeMin = -180;
-export const branchControllerCreateBodyLongitudeMax = 180;
-
-
-
-export const branchControllerCreateBody = zod.strictObject({
-  "name": zod.string().min(1).max(branchControllerCreateBodyNameMax).regex(branchControllerCreateBodyNameRegExp),
-  "phone": zod.string().max(branchControllerCreateBodyPhoneMax).nullish(),
-  "email": zod.email().max(branchControllerCreateBodyEmailMax).nullish(),
-  "latitude": zod.number().min(branchControllerCreateBodyLatitudeMin).max(branchControllerCreateBodyLatitudeMax).nullish(),
-  "longitude": zod.number().min(branchControllerCreateBodyLongitudeMin).max(branchControllerCreateBodyLongitudeMax).nullish(),
-  "active": zod.boolean().nullish(),
-  "addressId": zod.string().nullish()
-}).describe('(tsType: Omit<Branch, \'id\' | \'createdAt\' | \'updatedAt\'>, schemaOptions: { title: \'NewBranch\', exclude: [ \'id\', \'createdAt\', \'updatedAt\' ] })')
-
-
-/**
  * @summary Create a new Calendar Event Attachment
  */
 export const calendarEventAttachmentControllerCreateBodyDescriptionMax = 120;
@@ -656,7 +595,8 @@ export const leadControllerUpdateByIdBody = zod.strictObject({
   "syncedAt": zod.iso.datetime({}).nullish(),
   "categoryId": zod.string().nullish(),
   "assignedToId": zod.string().nullish(),
-  "assignedReception": zod.union([zod.literal('naples'),zod.literal('portici'),zod.literal(null)]).nullish()
+  "assignedReception": zod.union([zod.literal('naples'),zod.literal('portici'),zod.literal(null)]).nullish(),
+  "marketingOptOutAt": zod.iso.datetime({}).nullish()
 }).describe('(tsType: Omit<Partial<Lead>, \'createdAt\' | \'updatedAt\'>, schemaOptions: { partial: true, exclude: [ \'createdAt\', \'updatedAt\' ] })')
 
 
@@ -761,7 +701,8 @@ export const leadControllerCreateBody = zod.strictObject({
   "syncedAt": zod.iso.datetime({}).nullish(),
   "categoryId": zod.string().nullish(),
   "assignedToId": zod.string().nullish(),
-  "assignedReception": zod.union([zod.literal('naples'),zod.literal('portici'),zod.literal(null)]).nullish()
+  "assignedReception": zod.union([zod.literal('naples'),zod.literal('portici'),zod.literal(null)]).nullish(),
+  "marketingOptOutAt": zod.iso.datetime({}).nullish()
 }).describe('(tsType: Omit<Lead, \'id\' | \'createdAt\' | \'updatedAt\'>, schemaOptions: { title: \'NewLead\', exclude: [ \'id\', \'createdAt\', \'updatedAt\' ] })')
 
 
@@ -776,6 +717,10 @@ export const marketingCampaignControllerSendBodySubjectMax = 255;
 
 export const marketingCampaignControllerSendBodyContentMax = 100000;
 
+export const marketingCampaignControllerSendBodyLeadPropertiesItemPropertyIdsMax = 50;
+
+export const marketingCampaignControllerSendBodyLeadPropertiesMax = 5000;
+
 export const marketingCampaignControllerSendBodyPropertyIdsMax = 50;
 
 
@@ -785,7 +730,12 @@ export const marketingCampaignControllerSendBody = zod.strictObject({
   "personIds": zod.array(zod.uuid()).max(marketingCampaignControllerSendBodyPersonIdsMax),
   "leadIds": zod.array(zod.uuid()).max(marketingCampaignControllerSendBodyLeadIdsMax).nullish(),
   "subject": zod.string().max(marketingCampaignControllerSendBodySubjectMax).nullish(),
-  "content": zod.string().min(1).max(marketingCampaignControllerSendBodyContentMax),
+  "content": zod.string().min(1).max(marketingCampaignControllerSendBodyContentMax).optional(),
+  "layout": zod.enum(['compatible']).nullish(),
+  "leadProperties": zod.array(zod.strictObject({
+  "leadId": zod.uuid(),
+  "propertyIds": zod.array(zod.uuid()).max(marketingCampaignControllerSendBodyLeadPropertiesItemPropertyIdsMax)
+})).max(marketingCampaignControllerSendBodyLeadPropertiesMax).nullish(),
   "propertyId": zod.uuid().nullish(),
   "propertyIds": zod.array(zod.uuid()).max(marketingCampaignControllerSendBodyPropertyIdsMax).nullish()
 })
@@ -864,37 +814,6 @@ export const notificationControllerUpdateByIdBody = zod.strictObject({
   "readAt": zod.iso.datetime({}).nullish(),
   "userId": zod.string().optional()
 }).describe('(tsType: Omit<Partial<Notification>, \'createdAt\' | \'updatedAt\'>, schemaOptions: { partial: true, exclude: [ \'createdAt\', \'updatedAt\' ] })')
-
-
-/**
- * @summary Login do proprietário (email + PIN)
- */
-export const ownerPortalControllerLoginBody = zod.strictObject({
-  "email": zod.string(),
-  "pin": zod.string()
-})
-
-
-/**
- * @summary Atualiza email/status de um acesso
- */
-export const ownerPortalAccessControllerUpdateByIdBodyEmailMax = 150;
-
-
-
-export const ownerPortalAccessControllerUpdateByIdBody = zod.strictObject({
-  "email": zod.string().min(1).max(ownerPortalAccessControllerUpdateByIdBodyEmailMax).optional(),
-  "active": zod.boolean().nullish()
-}).describe('(tsType: Omit<Partial<OwnerPortalAccess>, \'id\' | \'personId\' | \'pinHash\' | \'createdAt\' | \'updatedAt\' | \'lastAccessAt\' | \'accessCount\'>, schemaOptions: { partial: true, exclude: [ \'id\', \'personId\', \'pinHash\', \'createdAt\', \'updatedAt\', \'lastAccessAt\', \'accessCount\' ] })')
-
-
-/**
- * @summary Cria acesso ao portal para um proprietário
- */
-export const ownerPortalAccessControllerCreateBody = zod.strictObject({
-  "personId": zod.string(),
-  "email": zod.email()
-})
 
 
 /**
@@ -1309,7 +1228,8 @@ export const propertyControllerUpdateByIdBody = zod.strictObject({
   "parkingSpots": zod.number().min(propertyControllerUpdateByIdBodyParkingSpotsMin).max(propertyControllerUpdateByIdBodyParkingSpotsMax).nullish(),
   "areaSqm": zod.number().min(propertyControllerUpdateByIdBodyAreaSqmMin).max(propertyControllerUpdateByIdBodyAreaSqmMax).nullish(),
   "description": zod.string().nullish(),
-  "status": zod.union([zod.literal('available'),zod.literal('rented'),zod.literal('unavailable'),zod.literal('reserved'),zod.literal('sold'),zod.literal('expired'),zod.literal('to_republish'),zod.literal(null)]).nullish(),
+  "internalDescription": zod.string().nullish(),
+  "status": zod.union([zod.literal('available'),zod.literal('rented'),zod.literal('unavailable'),zod.literal('reserved'),zod.literal('simulated_negotiation'),zod.literal('sold'),zod.literal('expired'),zod.literal('to_republish'),zod.literal(null)]).nullish(),
   "featured": zod.boolean().nullish(),
   "featuredOrder": zod.number().min(propertyControllerUpdateByIdBodyFeaturedOrderMin).max(propertyControllerUpdateByIdBodyFeaturedOrderMax).nullish(),
   "deactivatedAt": zod.iso.datetime({}).nullish(),
@@ -1729,7 +1649,8 @@ export const propertyControllerCreateBody = zod.strictObject({
   "parkingSpots": zod.number().min(propertyControllerCreateBodyParkingSpotsMin).max(propertyControllerCreateBodyParkingSpotsMax).nullish(),
   "areaSqm": zod.number().min(propertyControllerCreateBodyAreaSqmMin).max(propertyControllerCreateBodyAreaSqmMax).nullish(),
   "description": zod.string().nullish(),
-  "status": zod.union([zod.literal('available'),zod.literal('rented'),zod.literal('unavailable'),zod.literal('reserved'),zod.literal('sold'),zod.literal('expired'),zod.literal('to_republish'),zod.literal(null)]).nullish(),
+  "internalDescription": zod.string().nullish(),
+  "status": zod.union([zod.literal('available'),zod.literal('rented'),zod.literal('unavailable'),zod.literal('reserved'),zod.literal('simulated_negotiation'),zod.literal('sold'),zod.literal('expired'),zod.literal('to_republish'),zod.literal(null)]).nullish(),
   "featured": zod.boolean().nullish(),
   "featuredOrder": zod.number().min(propertyControllerCreateBodyFeaturedOrderMin).max(propertyControllerCreateBodyFeaturedOrderMax).nullish(),
   "deactivatedAt": zod.iso.datetime({}).nullish(),
@@ -3284,7 +3205,6 @@ export const userControllerUpdateByIdBody = zod.strictObject({
   "brokerCode": zod.string().min(1).max(userControllerUpdateByIdBodyBrokerCodeMax).nullish(),
   "active": zod.boolean().nullish(),
   "avatarId": zod.string().nullish(),
-  "branchId": zod.string().nullish(),
   "calendarColor": zod.string().max(userControllerUpdateByIdBodyCalendarColorMax).regex(userControllerUpdateByIdBodyCalendarColorRegExp).nullish(),
   "password": zod.string().min(userControllerUpdateByIdBodyPasswordMin).regex(userControllerUpdateByIdBodyPasswordRegExp).optional()
 })
@@ -3299,6 +3219,10 @@ export const userControllerCreateBodyEmailMax = 255;
 
 export const userControllerCreateBodyBrokerCodeMax = 20;
 
+export const userControllerCreateBodyCalendarColorMax = 7;
+
+
+export const userControllerCreateBodyCalendarColorRegExp = new RegExp('^#[0-9A-Fa-f]{6}$');
 export const userControllerCreateBodyPasswordMin = 8;
 
 
@@ -3311,6 +3235,7 @@ export const userControllerCreateBody = zod.strictObject({
   "accessLevel": zod.enum(['admin', 'broker']),
   "active": zod.boolean().optional(),
   "brokerCode": zod.string().max(userControllerCreateBodyBrokerCodeMax).optional(),
+  "calendarColor": zod.string().max(userControllerCreateBodyCalendarColorMax).regex(userControllerCreateBodyCalendarColorRegExp).nullish(),
   "password": zod.string().min(userControllerCreateBodyPasswordMin).regex(userControllerCreateBodyPasswordRegExp)
 })
 

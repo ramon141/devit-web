@@ -22,6 +22,5 @@ export type UserFilter1FieldsOneOf = {
   createdAt?: boolean;
   updatedAt?: boolean;
   avatarId?: boolean;
-  branchId?: boolean;
   calendarColor?: boolean;
 };

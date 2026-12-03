@@ -6,6 +6,8 @@
  * OpenAPI spec version: 0.0.1
  */
 import type { MarketingCampaignControllerSendBodyChannel } from './marketingCampaignControllerSendBodyChannel';
+import type { MarketingCampaignControllerSendBodyLayout } from './marketingCampaignControllerSendBodyLayout';
+import type { MarketingCampaignControllerSendBodyLeadPropertiesItem } from './marketingCampaignControllerSendBodyLeadPropertiesItem';
 
 export type MarketingCampaignControllerSendBody = {
   channel: MarketingCampaignControllerSendBodyChannel;
@@ -25,7 +27,14 @@ export type MarketingCampaignControllerSendBody = {
    * @minLength 1
    * @maxLength 100000
    */
-  content: string;
+  content?: string;
+  /** @nullable */
+  layout?: MarketingCampaignControllerSendBodyLayout;
+  /**
+   * @maxItems 5000
+   * @nullable
+   */
+  leadProperties?: MarketingCampaignControllerSendBodyLeadPropertiesItem[] | null;
   /** @nullable */
   propertyId?: string | null;
   /**

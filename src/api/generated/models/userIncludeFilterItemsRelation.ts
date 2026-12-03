@@ -12,5 +12,4 @@ export type UserIncludeFilterItemsRelation = typeof UserIncludeFilterItemsRelati
 // eslint-disable-next-line @typescript-eslint/no-redeclare
 export const UserIncludeFilterItemsRelation = {
   avatar: 'avatar',
-  branch: 'branch',
 } as const;

@@ -180,6 +180,8 @@ export interface LeadWithRelations {
   assignedToId?: string | null;
   /** @nullable */
   assignedReception?: LeadWithRelationsAssignedReception;
+  /** @nullable */
+  marketingOptOutAt?: string | null;
   category?: PropertyCategory;
   foreignKey?: unknown;
   assignedTo?: User;

@@ -8,7 +8,6 @@ const validUser = {
   fullName: 'Mario Rossi',
   email: 'mario@devit.it',
   accessLevel: 'broker',
-  branchId: '',
   active: true,
   password: 'Abc12345!',
 }

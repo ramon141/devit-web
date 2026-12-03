@@ -28,5 +28,4 @@ export interface UserPartialExcludingPasswordHash {
   /** @nullable */
   avatarId?: string | null;
   /** @nullable */
-  branchId?: string | null;
 }

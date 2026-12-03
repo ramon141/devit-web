@@ -11,8 +11,8 @@ import {
   useNeighborhoodControllerUpdateById,
 } from '@/api/generated/api'
 import type { Neighborhood } from '@/api/generated/models'
-import { usePromisePopup } from '@/contexts/PromisePopupContext'
-import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/utils/getErrorMessageFromRequest'
+import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
+import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/utils/errors/getErrorMessageFromRequest'
 import {
   createNeighborhoodSchema,
   type NeighborhoodFormValues,

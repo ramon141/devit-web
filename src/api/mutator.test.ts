@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { api } from '@/api/mutator'
 import { apiError, server } from '@/test'
-import { seedSession, stubLocation } from '@/test/accessHelpers'
-import { UserInfo } from '@/auth'
+import { seedSession, stubLocation } from '@/test/mocks/accessHelpers'
+import { UserInfo } from '@/app/auth'
 
 describe('mutator (sessão expirada)', () => {
   it('T017 resposta 401 em consulta comum apaga a sessão e leva ao login', async () => {

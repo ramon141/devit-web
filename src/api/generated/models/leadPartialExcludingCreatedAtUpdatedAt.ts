@@ -173,4 +173,6 @@ export interface LeadPartialExcludingCreatedAtUpdatedAt {
   assignedToId?: string | null;
   /** @nullable */
   assignedReception?: LeadPartialExcludingCreatedAtUpdatedAtAssignedReception;
+  /** @nullable */
+  marketingOptOutAt?: string | null;
 }

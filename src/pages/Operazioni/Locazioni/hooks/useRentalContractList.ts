@@ -1,12 +1,12 @@
-import { KEEP_PREVIOUS_DATA } from '@/constants/queryOptions'
+import { KEEP_PREVIOUS_DATA } from '@/shared/constants/ui/queryOptions'
 import { useState } from 'react'
 import {
   useRentalContractControllerCount,
   useRentalContractControllerFind,
 } from '@/api/generated/api'
-import { useListPagination } from '@/hooks/useListPagination'
-import { useBrokerListParams } from '@/hooks/useBrokerListParams'
-import { toLikePattern } from '@/utils/toLikePattern'
+import { useListPagination } from '@/shared/hooks/ui/useListPagination'
+import { useBrokerListParams } from '@/shared/hooks/search/useBrokerListParams'
+import { toLikePattern } from '@/shared/utils/text/toLikePattern'
 
 export type RentalContractFiltersValues = {
   situation: string

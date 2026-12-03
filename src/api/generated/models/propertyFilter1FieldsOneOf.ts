@@ -24,6 +24,7 @@ export type PropertyFilter1FieldsOneOf = {
   parkingSpots?: boolean;
   areaSqm?: boolean;
   description?: boolean;
+  internalDescription?: boolean;
   status?: boolean;
   featured?: boolean;
   featuredOrder?: boolean;

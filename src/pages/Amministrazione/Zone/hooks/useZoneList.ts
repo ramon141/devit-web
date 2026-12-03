@@ -1,7 +1,7 @@
-import { KEEP_PREVIOUS_DATA } from '@/constants/queryOptions'
+import { KEEP_PREVIOUS_DATA } from '@/shared/constants/ui/queryOptions'
 import { useZoneControllerCount, useZoneControllerFind } from '@/api/generated/api'
-import { useListPagination } from '@/hooks/useListPagination'
-import { toLikePattern } from '@/utils/toLikePattern'
+import { useListPagination } from '@/shared/hooks/ui/useListPagination'
+import { toLikePattern } from '@/shared/utils/text/toLikePattern'
 
 export function useZoneList() {
   const { search, debouncedSearch, page, setPage, pageSize, skip, onSearchChange } =

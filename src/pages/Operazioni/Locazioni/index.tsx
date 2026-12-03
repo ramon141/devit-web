@@ -1,20 +1,20 @@
 import { useTranslation } from 'react-i18next'
 import { KeyRoundIcon } from 'lucide-react'
-import ListToolbar from '@/components/ListToolbar'
-import ExportMenu from '@/components/ExportMenu'
-import PageHeaderAction from '@/components/layout/PageHeaderAction'
-import TablePagination from '@/components/TablePagination'
-import JoyrideWrapper from '@/components/JoyrideWrapper'
-import TourFab from '@/components/TourFab'
+import ListToolbar from '@/components/list/ListToolbar'
+import ExportMenu from '@/components/list/ExportMenu'
+import PageHeaderAction from '@/components/layout/page/PageHeaderAction'
+import TablePagination from '@/components/list/TablePagination'
+import JoyrideWrapper from '@/components/feedback/JoyrideWrapper'
+import TourFab from '@/components/feedback/TourFab'
 import type { RentalContractWithRelations } from '@/api/generated/models'
 import { useRentalContractList } from '@/pages/Operazioni/Locazioni/hooks/useRentalContractList'
-import { useEditModalState } from '@/hooks/useEditModalState'
+import { useEditModalState } from '@/shared/hooks/ui/useEditModalState'
 import {
   useLocazioniTour,
   MODAL_TOUR_START_STEP,
   getLocazioniTourActiveTab,
 } from '@/pages/Operazioni/Locazioni/hooks/useLocazioniTour'
-import { useTourModalSync } from '@/hooks/useTourModalSync'
+import { useTourModalSync } from '@/shared/hooks/tour/useTourModalSync'
 import RentalTable from '@/pages/Operazioni/Locazioni/components/RentalTable'
 import RentalFormModal from '@/pages/Operazioni/Locazioni/components/RentalFormModal'
 import RentalFilters from '@/pages/Operazioni/Locazioni/components/RentalFilters'

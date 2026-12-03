@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { RotateCcwIcon, UploadIcon } from 'lucide-react'
 import { useState } from 'react'
-import { Button } from '@/components/ui/button'
-import ConfirmPopup from '@/components/ConfirmPopup'
-import FileUpload from '@/components/FileUpload'
-import { useObjectUrl } from '@/hooks/useObjectUrl'
+import { Button } from '@/components/ui/display/button'
+import ConfirmPopup from '@/components/feedback/ConfirmPopup'
+import FileUpload from '@/components/files/FileUpload'
+import { useObjectUrl } from '@/shared/hooks/ui/useObjectUrl'
 import { useHomeVideo } from '@/pages/Amministrazione/VideoHome/hooks/useHomeVideo'
 import {
   HOME_VIDEO_MAX_MB,

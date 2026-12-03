@@ -172,4 +172,6 @@ export interface Lead {
   assignedToId?: string | null;
   /** @nullable */
   assignedReception?: LeadAssignedReception;
+  /** @nullable */
+  marketingOptOutAt?: string | null;
 }

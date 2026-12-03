@@ -112,6 +112,8 @@ export interface NewProperty {
   /** @nullable */
   description?: string | null;
   /** @nullable */
+  internalDescription?: string | null;
+  /** @nullable */
   status?: NewPropertyStatus;
   /** @nullable */
   featured?: boolean | null;

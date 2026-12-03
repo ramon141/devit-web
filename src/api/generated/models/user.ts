@@ -47,8 +47,6 @@ export interface User {
   updatedAt: string;
   /** @nullable */
   avatarId?: string | null;
-  /** @nullable */
-  branchId?: string | null;
   /**
    * @maxLength 7
    * @nullable

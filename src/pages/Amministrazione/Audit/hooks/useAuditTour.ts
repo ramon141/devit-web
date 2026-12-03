@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { Step } from 'react-joyride'
-import { useTour } from '@/hooks/useTour'
+import { useTour } from '@/shared/hooks/tour/useTour'
 
 export function useAuditTour() {
   const { t } = useTranslation('amministrazione')

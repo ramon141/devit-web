@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import type { Step } from 'react-joyride'
-import { useTour } from '@/hooks/useTour'
+import { useTour } from '@/shared/hooks/tour/useTour'
 
 function useSteps(): Step[] {
   const { t } = useTranslation('operazioni')

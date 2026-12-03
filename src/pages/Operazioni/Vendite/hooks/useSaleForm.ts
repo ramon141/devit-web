@@ -11,11 +11,11 @@ import {
   useSaleControllerUpdateById,
 } from '@/api/generated/api'
 import type { SaleWithRelations } from '@/api/generated/models'
-import { usePromisePopup } from '@/contexts/PromisePopupContext'
-import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/utils/getErrorMessageFromRequest'
-import { emptyStringsToNull } from '@/utils/emptyStringsToNull'
-import { toNumberOrNull } from '@/utils/toNumberOrNull'
-import { toISODateOrNull } from '@/utils/toISODateOrNull'
+import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
+import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/utils/errors/getErrorMessageFromRequest'
+import { emptyStringsToNull } from '@/shared/utils/convert/emptyStringsToNull'
+import { toNumberOrNull } from '@/shared/utils/convert/toNumberOrNull'
+import { toISODateOrNull } from '@/shared/utils/convert/toISODateOrNull'
 import { findSaleConflict } from '@/pages/Operazioni/Vendite/utils/findSaleConflict'
 import { createSaleSchema, type SaleFormValues } from '@/pages/Operazioni/Vendite/schemas/saleSchema'
 

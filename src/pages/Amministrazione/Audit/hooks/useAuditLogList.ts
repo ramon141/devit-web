@@ -1,7 +1,7 @@
-import { KEEP_PREVIOUS_DATA } from '@/constants/queryOptions'
+import { KEEP_PREVIOUS_DATA } from '@/shared/constants/ui/queryOptions'
 import { useState } from 'react'
 import { useAuditLogControllerCount, useAuditLogControllerFind } from '@/api/generated/api'
-import { AUDIT_PAGE_SIZE as PAGE_SIZE } from '@/constants/pagination'
+import { AUDIT_PAGE_SIZE as PAGE_SIZE } from '@/shared/constants/ui/pagination'
 
 export function useAuditLogList() {
   const [page, setPage] = useState(1)

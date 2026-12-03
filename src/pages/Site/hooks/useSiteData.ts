@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
 import { keepPreviousData } from '@tanstack/react-query'
 import {
-  usePublicBranchControllerFind,
   usePublicHomeVideoControllerCurrent,
   usePublicPropertyControllerFacets,
   usePublicPropertyControllerFind,
@@ -11,12 +10,12 @@ import {
   usePublicZoneControllerFind,
 } from '@/api/generated/api'
 import type { PublicPropertyControllerFindParams } from '@/api/generated/models'
-import { formatPrice, useSiteDict } from '@/lib/site/dict'
-import { toNumber } from '@/lib/site/property'
-import { SITE_PATHS } from '@/lib/site/paths'
-import type { SiteCard, SiteDetail } from '@/lib/site/types'
-import type { MapPin } from '@/pages/Site/Home/types/mapPin'
-import { STABLE_DATA } from '@/constants/queryOptions'
+import { formatPrice, useSiteDict } from '@/shared/lib/site/dict'
+import { toNumber } from '@/shared/lib/site/property'
+import { SITE_PATHS } from '@/shared/lib/site/paths'
+import type { SiteCard, SiteDetail } from '@/shared/lib/site/types'
+import type { MapPin } from '@/pages/Site/views/Home/types/mapPin'
+import { STABLE_DATA } from '@/shared/constants/ui/queryOptions'
 
 // Toda leitura do site público passa por aqui (endpoints /public/*, sem login)
 
@@ -36,10 +35,6 @@ export function useProperty(slug: string) {
 
 export function useZones() {
   return usePublicZoneControllerFind(STABLE_DATA)
-}
-
-export function useBranches() {
-  return usePublicBranchControllerFind(STABLE_DATA)
 }
 
 // Vídeo da abertura configurado no gestionale (null = usar o vídeo padrão)

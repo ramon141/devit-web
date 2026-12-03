@@ -13,17 +13,16 @@ import {
   useUserControllerUpdateById,
 } from '@/api/generated/api'
 import type { UserExcludingPasswordHashWithRelations } from '@/api/generated/models'
-import { usePromisePopup } from '@/contexts/PromisePopupContext'
-import { useAttachmentUpload } from '@/hooks/useAttachmentUpload'
-import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/utils/getErrorMessageFromRequest'
-import { emptyStringsToNull } from '@/utils/emptyStringsToNull'
+import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
+import { useAttachmentUpload } from '@/shared/hooks/ui/useAttachmentUpload'
+import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/utils/errors/getErrorMessageFromRequest'
+import { emptyStringsToNull } from '@/shared/utils/convert/emptyStringsToNull'
 import { createUserSchema, type UserFormValues } from '@/pages/Amministrazione/Utenti/schemas/userSchema'
 
 const emptyValues: UserFormValues = {
   fullName: '',
   email: '',
   accessLevel: 'broker',
-  branchId: '',
   calendarColor: '',
   active: true,
   password: '',
@@ -54,7 +53,9 @@ export function useUserForm({ open, user, onSaved }: UseUserFormProps) {
     defaultValues: emptyValues,
   })
 
+  // Ao abrir o modal ou trocar o usuário, o formulário e o avatar voltam ao estado inicial
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset de formulário externo (react-hook-form) junto com o estado local
     setAvatarFiles([])
     form.reset(
       user
@@ -62,7 +63,6 @@ export function useUserForm({ open, user, onSaved }: UseUserFormProps) {
             fullName: user.fullName,
             email: user.email,
             accessLevel: user.accessLevel,
-            branchId: user.branchId ?? '',
             calendarColor: user.calendarColor ?? '',
             active: user.active ?? true,
             password: '',
@@ -82,13 +82,13 @@ export function useUserForm({ open, user, onSaved }: UseUserFormProps) {
   }
 
   async function saveUser(values: UserFormValues) {
-    const { password, branchId, ...rest } = emptyStringsToNull(values)
+    const { password, ...rest } = emptyStringsToNull(values)
     const avatarId = avatarFiles[0] ? (await uploadFile(avatarFiles[0], 'avatars')).id : undefined
 
     if (user?.id) {
       return update({
         id: user.id,
-        data: { ...rest, branchId, ...(password && { password }), ...(avatarId && { avatarId }) },
+        data: { ...rest, ...(password && { password }), ...(avatarId && { avatarId }) },
       })
     }
 

@@ -113,6 +113,8 @@ export interface PropertyPartialExcludingCreatedAtUpdatedAtResponsibleSince {
   /** @nullable */
   description?: string | null;
   /** @nullable */
+  internalDescription?: string | null;
+  /** @nullable */
   status?: PropertyPartialExcludingCreatedAtUpdatedAtResponsibleSinceStatus;
   /** @nullable */
   featured?: boolean | null;

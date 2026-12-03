@@ -28,6 +28,7 @@ export const PropertyFilter1FieldsOneOfTwoItem = {
   parkingSpots: 'parkingSpots',
   areaSqm: 'areaSqm',
   description: 'description',
+  internalDescription: 'internalDescription',
   status: 'status',
   featured: 'featured',
   featuredOrder: 'featuredOrder',

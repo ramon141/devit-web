@@ -1,0 +1,464 @@
+{
+  "common": {
+    "parentLabel": "Administração"
+  },
+  "auditLogTable": {
+    "actions": {
+      "create": "Criação",
+      "update": "Atualização",
+      "delete": "Exclusão",
+      "login": "Acesso",
+      "logout": "Saída",
+      "export": "Exportação"
+    },
+    "columns": {
+      "action": "Ação",
+      "entity": "Entidade",
+      "entityId": "ID da entidade",
+      "user": "Usuário",
+      "date": "Data"
+    },
+    "empty": "Nenhum log encontrado.",
+    "entities": {
+      "Person": "Cliente",
+      "Property": "Imóvel",
+      "PropertyCategory": "Categoria",
+      "PurchaseProposal": "Proposta",
+      "RentalContract": "Contrato de locação",
+      "Sale": "Venda",
+      "User": "Usuário",
+      "Zone": "Zona",
+      "Neighborhood": "Bairro",
+      "Lead": "Solicitação",
+      "CalendarEvent": "Compromisso",
+      "CommunicationTemplate": "Modelo de comunicação"
+    }
+  },
+  "auditPage": {
+    "title": "Log de auditoria",
+    "description": "Histórico das ações no sistema"
+  },
+  "categoryFormModal": {
+    "editTitle": "Editar categoria",
+    "newTitle": "Nova categoria",
+    "nameLabel": "Nome",
+    "namePlaceholder": "Apartamento",
+    "slugLabel": "Slug",
+    "slugPlaceholder": "apartamento",
+    "iconLabel": "Ícone",
+    "iconPlaceholder": "home",
+    "orderLabel": "Ordem de exibição",
+    "activeLabel": "Categoria ativa",
+    "kinds": {
+      "residential": "Residencial",
+      "commercial": "Comercial",
+      "industrial": "Industrial",
+      "land": "Terreno",
+      "attachment": "Anexo",
+      "construction_site": "Canteiro de obras"
+    },
+    "kindLabel": "Tipo de imóvel",
+    "kindPlaceholder": "Selecione o tipo"
+  },
+  "categoryTable": {
+    "empty": "Nenhuma categoria encontrada.",
+    "deleteTitle": "Excluir a categoria?",
+    "deleteDescription": "Esta ação excluirá definitivamente \"{{name}}\".",
+    "deleteConfirm": "Excluir"
+  },
+  "categoryTableColumns": {
+    "name": "Nome",
+    "slug": "Slug",
+    "order": "Ordem",
+    "status": "Status",
+    "active": "Ativa",
+    "inactive": "Inativa",
+    "actions": "Ações"
+  },
+  "categoryForm": {
+    "pendingUpdate": "Salvando categoria...",
+    "pendingCreate": "Criando categoria...",
+    "successUpdate": "Categoria atualizada com sucesso!",
+    "successCreate": "Categoria criada com sucesso!",
+    "error": "Erro ao salvar a categoria"
+  },
+  "deleteCategory": {
+    "pending": "Excluindo categoria...",
+    "success": "Categoria excluída com sucesso!",
+    "error": "Erro ao excluir a categoria"
+  },
+  "categorie": {
+    "searchPlaceholder": "Buscar uma categoria...",
+    "newLabel": "Nova categoria"
+  },
+  "categoriePage": {
+    "title": "Categorias",
+    "description": "Gerencie as categorias de imóvel"
+  },
+  "categorySchema": {
+    "nameMin": "Digite pelo menos 2 caracteres",
+    "slugMin": "Digite pelo menos 2 caracteres",
+    "slugInvalid": "Use apenas letras minúsculas, números e hífens (ex.: apartamento-luxo)",
+    "orderInvalid": "A ordem deve ser um número inteiro entre 0 e {{max}}"
+  },
+  "userFormFields": {
+    "avatarLabel": "Foto de perfil",
+    "avatarHint": "Deixe em branco para manter a foto atual",
+    "fullNameLabel": "Nome completo",
+    "fullNamePlaceholder": "Mario Rossi",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "mario@devit.it",
+    "accessLevelLabel": "Nível de acesso",
+    "passwordEditLabel": "Nova senha (opcional)",
+    "passwordLabel": "Senha",
+    "activeLabel": "Usuário ativo",
+    "calendarColorLabel": "Cor na agenda",
+    "calendarColorHint": "Cor usada nos compromissos deste corretor na agenda. Ao escolher o corretor num compromisso, a cor dele é aplicada automaticamente."
+  },
+  "userFormModal": {
+    "editTitle": "Editar usuário",
+    "newTitle": "Novo usuário"
+  },
+  "userTable": {
+    "empty": "Nenhum usuário encontrado.",
+    "deleteTitle": "Excluir o usuário?",
+    "deleteDescription": "Esta ação excluirá definitivamente \"{{fullName}}\".",
+    "deleteConfirm": "Excluir"
+  },
+  "userTableColumns": {
+    "name": "Nome",
+    "email": "E-mail",
+    "level": "Nível",
+    "status": "Status",
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "actions": "Ações",
+    "noColor": "Sem cor definida na agenda"
+  },
+  "deleteUser": {
+    "pending": "Excluindo usuário...",
+    "success": "Usuário excluído com sucesso!",
+    "error": "Erro ao excluir o usuário"
+  },
+  "userForm": {
+    "passwordRequired": "A senha é obrigatória para um novo usuário",
+    "pendingUpdate": "Salvando usuário...",
+    "pendingCreate": "Criando usuário...",
+    "successUpdate": "Usuário atualizado com sucesso!",
+    "successCreate": "Usuário criado com sucesso!",
+    "error": "Erro ao salvar o usuário"
+  },
+  "utenti": {
+    "searchPlaceholder": "Buscar um usuário por nome...",
+    "newLabel": "Novo usuário"
+  },
+  "utentiPage": {
+    "title": "Usuários",
+    "description": "Gerencie os usuários da agência"
+  },
+  "userSchema": {
+    "fullNameMin": "Digite pelo menos 2 caracteres",
+    "emailInvalid": "E-mail inválido",
+    "accessLevelRequired": "Selecione um nível",
+    "passwordMin": "A senha deve conter pelo menos 8 caracteres, com maiúscula, minúscula, número e caractere especial",
+    "accessLevelAdmin": "Administrador",
+    "accessLevelBroker": "Corretor"
+  },
+  "zonePage": {
+    "title": "Zonas",
+    "description": "Gerencie as zonas e os bairros"
+  },
+  "zone": {
+    "searchPlaceholder": "Busque uma zona pelo nome...",
+    "newLabel": "Nova zona"
+  },
+  "zoneSchema": {
+    "nameMax": "Máximo de 120 caracteres",
+    "nameMin": "Informe ao menos 2 caracteres",
+    "cityMin": "Informe ao menos 2 caracteres"
+  },
+  "neighborhoodSchema": {
+    "nameMax": "Máximo de 120 caracteres",
+    "nameMin": "Informe ao menos 2 caracteres",
+    "zoneRequired": "Selecione uma zona"
+  },
+  "zoneFormModal": {
+    "newTitle": "Nova zona",
+    "editTitle": "Editar zona",
+    "nameLabel": "Nome",
+    "namePlaceholder": "Centro",
+    "cityLabel": "Cidade",
+    "cityPlaceholder": "Nápoles",
+    "regionLabel": "Província",
+    "regionPlaceholder": "NA",
+    "activeLabel": "Ativa"
+  },
+  "zoneForm": {
+    "pendingCreate": "Criando a zona...",
+    "pendingUpdate": "Atualizando a zona...",
+    "successCreate": "Zona criada com sucesso!",
+    "successUpdate": "Zona atualizada com sucesso!",
+    "error": "Erro ao salvar a zona"
+  },
+  "deleteZone": {
+    "pending": "Excluindo a zona...",
+    "success": "Zona excluída com sucesso!",
+    "error": "Erro ao excluir a zona"
+  },
+  "zoneTable": {
+    "empty": "Nenhuma zona encontrada",
+    "deleteTitle": "Excluir a zona?",
+    "deleteDescription": "Esta ação excluirá definitivamente \"{{name}}\" e seus bairros.",
+    "deleteConfirm": "Excluir"
+  },
+  "zoneTableColumns": {
+    "name": "Nome",
+    "city": "Cidade",
+    "region": "Província",
+    "status": "Status",
+    "active": "Ativa",
+    "inactive": "Inativa",
+    "actions": "Ações"
+  },
+  "neighborhoodPanel": {
+    "title": "Bairros de {{zone}}",
+    "newLabel": "Novo bairro",
+    "empty": "Nenhum bairro nesta zona",
+    "inactive": "Inativo",
+    "deleteTitle": "Excluir o bairro?",
+    "deleteDescription": "Esta ação excluirá definitivamente \"{{name}}\".",
+    "deleteConfirm": "Excluir"
+  },
+  "neighborhoodFormModal": {
+    "newTitle": "Novo bairro",
+    "editTitle": "Editar bairro",
+    "nameLabel": "Nome",
+    "namePlaceholder": "Chiaia",
+    "activeLabel": "Ativo"
+  },
+  "neighborhoodForm": {
+    "pendingCreate": "Criando o bairro...",
+    "pendingUpdate": "Atualizando o bairro...",
+    "successCreate": "Bairro criado com sucesso!",
+    "successUpdate": "Bairro atualizado com sucesso!",
+    "error": "Erro ao salvar o bairro"
+  },
+  "deleteNeighborhood": {
+    "pending": "Excluindo o bairro...",
+    "success": "Bairro excluído com sucesso!",
+    "error": "Erro ao excluir o bairro"
+  },
+  "tour": {
+    "audit": {
+      "title": {
+        "title": "Auditoria",
+        "content": "Aqui você acompanha o histórico de ações realizadas no sistema."
+      },
+      "table": {
+        "title": "Lista de eventos",
+        "content": "Cada linha registra uma ação: o tipo de ação, a entidade afetada, o id da entidade, o usuário responsável e a data/hora."
+      }
+    },
+    "utenti": {
+      "page": {
+        "title": {
+          "title": "Usuários",
+          "content": "Aqui você gerencia os usuários que têm acesso ao sistema."
+        },
+        "search": {
+          "title": "Buscar usuário",
+          "content": "Digite o nome ou e-mail para filtrar a lista."
+        },
+        "table": {
+          "title": "Lista de usuários",
+          "content": "Cada linha mostra um usuário cadastrado e nível de acesso."
+        },
+        "newBtn": {
+          "title": "Novo usuário",
+          "content": "Clique aqui para cadastrar um novo usuário."
+        }
+      },
+      "modal": {
+        "intro": {
+          "title": "Cadastro de usuário",
+          "content": "Preencha os dados do usuário."
+        },
+        "fields": {
+          "avatar": {
+            "title": "Foto",
+            "content": "Foto de perfil do usuário, exibida no sistema."
+          },
+          "fullName": {
+            "title": "Nome completo",
+            "content": "Nome completo do usuário. Campo obrigatório."
+          },
+          "email": {
+            "title": "E-mail",
+            "content": "E-mail usado para fazer login no sistema. Campo obrigatório."
+          },
+          "accessLevel": {
+            "title": "Nível de acesso",
+            "content": "Define as permissões do usuário no sistema. Campo obrigatório."
+          },
+          "password": {
+            "title": "Senha",
+            "content": "Senha de acesso. Obrigatória ao criar um novo usuário."
+          },
+          "active": {
+            "title": "Usuário ativo",
+            "content": "Desative para bloquear o acesso do usuário sem excluí-lo."
+          }
+        },
+        "actions": {
+          "title": "Salvar ou cancelar",
+          "content": "Clique em Salvar para gravar o usuário ou em Cancelar para fechar sem salvar."
+        }
+      }
+    },
+    "categorie": {
+      "page": {
+        "title": {
+          "title": "Categorias",
+          "content": "Aqui você gerencia as categorias de imóveis do sistema."
+        },
+        "search": {
+          "title": "Buscar categoria",
+          "content": "Digite o nome para filtrar a lista de categorias."
+        },
+        "table": {
+          "title": "Lista de categorias",
+          "content": "Cada linha mostra uma categoria de imóvel cadastrada."
+        },
+        "newBtn": {
+          "title": "Nova categoria",
+          "content": "Clique aqui para cadastrar uma nova categoria."
+        }
+      },
+      "modal": {
+        "intro": {
+          "title": "Cadastro de categoria",
+          "content": "Preencha os dados da categoria."
+        },
+        "fields": {
+          "name": {
+            "title": "Nome",
+            "content": "Nome da categoria. Campo obrigatório."
+          },
+          "slug": {
+            "title": "Slug",
+            "content": "Identificador usado em URLs e integrações. Campo obrigatório."
+          },
+          "icon": {
+            "title": "Ícone",
+            "content": "Ícone exibido junto à categoria."
+          },
+          "displayOrder": {
+            "title": "Ordem de exibição",
+            "content": "Define a ordem em que a categoria aparece nas listas."
+          },
+          "active": {
+            "title": "Categoria ativa",
+            "content": "Desative para arquivar a categoria sem excluí-la."
+          }
+        },
+        "actions": {
+          "title": "Salvar ou cancelar",
+          "content": "Clique em Salvar para gravar a categoria ou em Cancelar para fechar sem salvar."
+        }
+      }
+    },
+    "zone": {
+      "page": {
+        "title": {
+          "title": "Zonas",
+          "content": "Aqui você gerencia as zonas e os bairros usados nos imóveis."
+        },
+        "search": {
+          "title": "Buscar zona",
+          "content": "Digite o nome para filtrar a lista de zonas."
+        },
+        "table": {
+          "title": "Lista de zonas",
+          "content": "Cada linha mostra uma zona cadastrada. Clique numa linha para ver os bairros dessa zona."
+        },
+        "newBtn": {
+          "title": "Nova zona",
+          "content": "Clique aqui para cadastrar uma nova zona."
+        },
+        "neighborhoodPanel": {
+          "title": "Bairros da zona",
+          "content": "Aqui aparecem os bairros da zona selecionada, com opção de adicionar, editar ou excluir."
+        }
+      },
+      "modal": {
+        "intro": {
+          "title": "Cadastro de zona",
+          "content": "Preencha os dados da zona."
+        },
+        "fields": {
+          "name": {
+            "title": "Nome",
+            "content": "Nome da zona. Campo obrigatório."
+          },
+          "city": {
+            "title": "Cidade",
+            "content": "Cidade à qual a zona pertence. Campo obrigatório."
+          },
+          "region": {
+            "title": "Região",
+            "content": "Região ou estado da zona."
+          },
+          "active": {
+            "title": "Zona ativa",
+            "content": "Desative para arquivar a zona sem excluí-la."
+          }
+        },
+        "actions": {
+          "title": "Salvar ou cancelar",
+          "content": "Clique em Salvar para gravar a zona ou em Cancelar para fechar sem salvar."
+        }
+      }
+    }
+  },
+  "videoHomePage": {
+    "title": "Vídeo da home",
+    "description": "Escolha o vídeo de abertura da página inicial do site"
+  },
+  "videoHome": {
+    "currentCustom": "Vídeo atual do site",
+    "currentDefault": "Vídeo atual: padrão",
+    "newVideo": "Novo vídeo",
+    "hint": "Somente MP4, no máximo {{mb}} MB e {{seconds}} segundos. É otimizado automaticamente para o site.",
+    "previewNote": "Pré-visualização do arquivo escolhido: ainda não está publicado.",
+    "publishButton": "Publicar vídeo",
+    "publishing": "Publicando e otimizando o vídeo...",
+    "published": "Vídeo publicado com sucesso!",
+    "publishError": "Erro ao publicar o vídeo",
+    "resetButton": "Voltar ao vídeo padrão",
+    "resetTitle": "Voltar ao vídeo padrão?",
+    "resetDescription": "O vídeo personalizado será excluído e o site voltará a usar o vídeo padrão.",
+    "resetConfirm": "Restaurar",
+    "resetting": "Restaurando o vídeo padrão...",
+    "resetDone": "Vídeo padrão restaurado!",
+    "resetError": "Erro ao restaurar o vídeo",
+    "errors": {
+      "type": "O arquivo deve ser um vídeo MP4.",
+      "size": "O vídeo excede o tamanho máximo de 40 MB.",
+      "duration": "O vídeo excede a duração máxima de 60 segundos.",
+      "unreadable": "Não foi possível ler o vídeo: o arquivo pode estar corrompido."
+    }
+  },
+  "brokerColors": {
+    "red": "Vermelho",
+    "lightGreen": "Verde-claro",
+    "lightBlue": "Azul-claro",
+    "darkGreen": "Verde-escuro",
+    "yellow": "Amarelo",
+    "pink": "Rosa",
+    "hotPink": "Rosa-choque",
+    "black": "Preto",
+    "brown": "Marrom",
+    "orange": "Laranja",
+    "blue": "Azul"
+  }
+}

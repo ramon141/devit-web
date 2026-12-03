@@ -11,11 +11,11 @@ import {
   useRentalContractControllerUpdateById,
 } from '@/api/generated/api'
 import type { RentalContractWithRelations } from '@/api/generated/models'
-import { usePromisePopup } from '@/contexts/PromisePopupContext'
-import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/utils/getErrorMessageFromRequest'
-import { emptyStringsToNull } from '@/utils/emptyStringsToNull'
-import { toNumberOrNull } from '@/utils/toNumberOrNull'
-import { toISODateOrNull } from '@/utils/toISODateOrNull'
+import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
+import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/utils/errors/getErrorMessageFromRequest'
+import { emptyStringsToNull } from '@/shared/utils/convert/emptyStringsToNull'
+import { toNumberOrNull } from '@/shared/utils/convert/toNumberOrNull'
+import { toISODateOrNull } from '@/shared/utils/convert/toISODateOrNull'
 import {
   createRentalContractSchema,
   type RentalContractFormValues,
@@ -86,8 +86,10 @@ export function useRentalContractForm({ open, contract, onSaved }: UseRentalCont
     defaultValues: emptyValues,
   })
 
+  // Ao abrir o modal ou trocar o contrato, o formulário e as partes voltam ao estado inicial
   useEffect(() => {
     form.reset(contract ? contractToFormValues(contract) : emptyValues)
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset de formulário externo (react-hook-form) junto com o estado local
     setOwnerIds(partyIds(contract?.rentalContractOwners, contract?.ownerId))
     setTenantIds(partyIds(contract?.rentalContractTenants, contract?.tenantId))
   }, [contract, form, open])

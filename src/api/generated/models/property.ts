@@ -99,6 +99,8 @@ export interface Property {
   /** @nullable */
   description?: string | null;
   /** @nullable */
+  internalDescription?: string | null;
+  /** @nullable */
   status?: PropertyStatus;
   /** @nullable */
   featured?: boolean | null;

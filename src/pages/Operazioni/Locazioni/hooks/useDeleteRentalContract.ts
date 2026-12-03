@@ -6,8 +6,8 @@ import {
   getRentalContractControllerFindQueryKey,
   useRentalContractControllerDeleteById,
 } from '@/api/generated/api'
-import { usePromisePopup } from '@/contexts/PromisePopupContext'
-import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/utils/getErrorMessageFromRequest'
+import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
+import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/utils/errors/getErrorMessageFromRequest'
 
 export function useDeleteRentalContract() {
   const { t } = useTranslation('operazioni')

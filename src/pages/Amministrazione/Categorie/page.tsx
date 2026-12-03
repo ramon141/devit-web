@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import SectionPage from '@/components/layout/SectionPage'
+import SectionPage from '@/components/layout/page/SectionPage'
 import Categorie from '@/pages/Amministrazione/Categorie'
 
 function CategoriePage() {

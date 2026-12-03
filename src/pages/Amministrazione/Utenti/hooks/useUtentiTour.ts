@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import type { Step } from 'react-joyride'
-import { useTour } from '@/hooks/useTour'
+import { useTour } from '@/shared/hooks/tour/useTour'
 
 type PageStepDef = { target: string; placement: Step['placement']; key: string }
 
@@ -17,7 +17,6 @@ const MODAL_FIELD_KEYS = [
   'fullName',
   'email',
   'accessLevel',
-  'branch',
   'password',
   'active',
 ] as const

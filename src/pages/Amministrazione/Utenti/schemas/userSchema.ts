@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import type { TFunction } from 'i18next'
 import { UserControllerCreateBodyAccessLevel } from '@/api/generated/models'
-import { isStrongPassword } from '@/utils/isStrongPassword'
+import { isStrongPassword } from '@/shared/utils/text/isStrongPassword'
 
 export function getAccessLevelOptions(t: TFunction<'amministrazione'>) {
   return [
@@ -23,7 +23,6 @@ export function createUserSchema(t: TFunction<'amministrazione'>, isNewUser = fa
     accessLevel: z.enum(UserControllerCreateBodyAccessLevel, {
       error: t('userSchema.accessLevelRequired'),
     }),
-    branchId: z.string().optional(),
     calendarColor: z.string().optional(),
     active: z.boolean(),
     password,

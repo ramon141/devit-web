@@ -11,9 +11,9 @@ import {
   getRentalContractControllerFindQueryKey,
   useRentalContractRenewControllerRenew,
 } from '@/api/generated/api'
-import { usePromisePopup } from '@/contexts/PromisePopupContext'
-import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/utils/getErrorMessageFromRequest'
-import { toNumberOrNull } from '@/utils/toNumberOrNull'
+import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
+import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/utils/errors/getErrorMessageFromRequest'
+import { toNumberOrNull } from '@/shared/utils/convert/toNumberOrNull'
 
 function createRenewRentalContractSchema(t: TFunction, currentEndDate?: string | null) {
   return z
