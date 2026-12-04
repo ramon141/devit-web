@@ -103,7 +103,7 @@ export function getReminderOptions(t: TFunction) {
 export function createCalendarEventSchema(t: TFunction) {
   return z
     .object({
-      title: z.string().min(2, t('agenda:schema.titleMin')),
+      title: z.string().trim().min(2, t('agenda:schema.titleMin')),
       type: z.enum(CalendarEventType, { error: t('agenda:schema.typeRequired') }),
       startDate: z.string().min(1, t('agenda:schema.startDateRequired')),
       startTime: z.string().min(1, t('agenda:schema.startTimeRequired')),

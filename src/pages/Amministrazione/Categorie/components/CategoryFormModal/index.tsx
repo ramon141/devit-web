@@ -9,6 +9,7 @@ import SelectField from '@/components/fields/SelectField'
 import { PropertyCategoryKind } from '@/api/generated/models'
 import FormFieldWrapper from '@/components/form/FormFieldWrapper'
 import type { PropertyCategory } from '@/api/generated/models'
+import { slugify } from '@/shared/utils/text/slugify'
 import { useCategoryForm } from '@/pages/Amministrazione/Categorie/hooks/useCategoryForm'
 
 type CategoryFormModalProps = {
@@ -27,12 +28,24 @@ function CategoryFormModal({ open, onOpenChange, category }: CategoryFormModalPr
   const {
     register,
     control,
+    setValue,
     formState: { errors },
   } = form
 
   const kindOptions = Object.values(PropertyCategoryKind).flatMap((kind) =>
     kind ? [{ value: kind, label: t(`categoryFormModal.kinds.${kind}`) }] : []
   )
+
+  const nameField = register('name')
+
+  // Categoria nova: sugere o slug a partir do nome enquanto o usuário não o editou
+  function handleNameChange(event: React.ChangeEvent<HTMLInputElement>) {
+    nameField.onChange(event)
+
+    if (category || form.formState.dirtyFields.slug) return
+
+    setValue('slug', slugify(event.target.value), { shouldValidate: true })
+  }
 
   return (
     <ModalRegister
@@ -47,7 +60,11 @@ function CategoryFormModal({ open, onOpenChange, category }: CategoryFormModalPr
           required
           error={errors.name?.message}
         >
-          <Input {...register('name')} placeholder={t('categoryFormModal.namePlaceholder')} />
+          <Input
+            {...nameField}
+            onChange={handleNameChange}
+            placeholder={t('categoryFormModal.namePlaceholder')}
+          />
         </FormFieldWrapper>
 
         <FormFieldWrapper

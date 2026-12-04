@@ -21,6 +21,18 @@ function toNumberOrUndefined(value?: number | null): number | undefined {
   return Number.isNaN(parsed) ? undefined : parsed
 }
 
+const MAX_CODE_LENGTH = 20
+const COPY_SUFFIX_LENGTH = 6
+
+// A API limita o código a 20 caracteres: trunca a base e acrescenta um sufixo
+// curto e único, para não estourar o limite nem colidir em duplicações repetidas.
+function buildCopyCode(code: string): string {
+  const suffix = Date.now().toString(36).slice(-COPY_SUFFIX_LENGTH).toUpperCase()
+  const baseLength = MAX_CODE_LENGTH - COPY_SUFFIX_LENGTH - 1
+
+  return `${code.slice(0, baseLength)}-${suffix}`
+}
+
 // ponytail: duplica reaproveitando o mesmo addressId (não clona o endereço)
 export function useDuplicateProperty() {
   const { t } = useTranslation('imoveis')
@@ -32,7 +44,7 @@ export function useDuplicateProperty() {
   function handleDuplicate(property: PropertyWithRelations) {
     const promise = create({
       data: {
-        code: `${property.code}-COPIA`,
+        code: buildCopyCode(property.code),
         title: `${property.title} (copia)`,
         purpose: property.purpose,
         status: property.status,

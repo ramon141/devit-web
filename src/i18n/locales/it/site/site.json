@@ -27,6 +27,7 @@
     "emailInvalid": "Inserisci un indirizzo email valido",
     "phoneMin": "Inserisci un numero di telefono valido",
     "messageMin": "Scrivi il tuo messaggio",
+    "messageMax": "Il messaggio è troppo lungo (massimo 5000 caratteri)",
     "acceptPrivacy": "Devi accettare la Privacy e Cookie Policy"
   },
   "home": {
@@ -76,6 +77,7 @@
     "emailInvalid": "Inserisci un indirizzo email valido",
     "phoneMin": "Inserisci un numero di telefono valido",
     "messageMin": "Descrivi la tua richiesta",
+    "messageMax": "Il messaggio è troppo lungo (massimo 5000 caratteri)",
     "acceptTerms": "Devi accettare i termini sulla privacy",
     "maxBudgetInvalid": "Inserisci un budget valido maggiore di zero"
   }

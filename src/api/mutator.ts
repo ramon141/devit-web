@@ -1,6 +1,7 @@
 import axios from 'axios'
 import type { AxiosRequestConfig, AxiosError, AxiosResponse } from 'axios'
 import { Auth } from '@/app/auth'
+import i18n from '@/i18n'
 
 type ParamValue =
   | string
@@ -50,7 +51,7 @@ api.interceptors.response.use(
     }
 
     if (error.code === 'ERR_NETWORK') {
-      const message = `L'API non risponde. Verifica che sia attiva all'indirizzo: ${error.config?.baseURL ?? ''}`
+      const message = i18n.t('network.unreachable', { ns: 'common' })
 
       error.response = {
         data: { error: { message } },

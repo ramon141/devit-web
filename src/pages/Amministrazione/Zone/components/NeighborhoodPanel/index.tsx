@@ -61,10 +61,22 @@ function NeighborhoodPanel({ zone }: NeighborhoodPanelProps) {
             </span>
 
             <span className="flex shrink-0">
-              <Button variant="ghost" size="icon-sm" onClick={() => openEdit(neighborhood)}>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label={t('actions.edit', { ns: 'common' })}
+                title={t('actions.edit', { ns: 'common' })}
+                onClick={() => openEdit(neighborhood)}
+              >
                 <PencilIcon className="size-4" color={ACTION_COLORS.edit} />
               </Button>
-              <Button variant="ghost" size="icon-sm" onClick={() => setDeleteTarget(neighborhood)}>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label={t('actions.delete', { ns: 'common' })}
+                title={t('actions.delete', { ns: 'common' })}
+                onClick={() => setDeleteTarget(neighborhood)}
+              >
                 <Trash2Icon className="size-4" color={ACTION_COLORS.delete} />
               </Button>
             </span>

@@ -3,6 +3,7 @@ import { MutationCache, QueryClient, QueryClientProvider } from '@tanstack/react
 import AppRoutes from '@/app/routes'
 import { TooltipProvider } from '@/components/ui/overlay/tooltip'
 import { ToastProvider } from '@/app/contexts/ToastContext'
+import QueryErrorToaster from '@/app/components/QueryErrorToaster'
 import ToastViewport from '@/components/feedback/ToastViewport'
 
 const MAX_QUERY_RETRIES = 3
@@ -40,6 +41,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <ToastProvider>
         <TooltipProvider>
+          <QueryErrorToaster />
           <AppRoutes />
           <ToastViewport />
         </TooltipProvider>

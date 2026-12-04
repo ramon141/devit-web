@@ -143,6 +143,14 @@
       "assignedToPlaceholder": "Assegnatario",
       "assignedToDisabledReason": "Questa opzione non è disponibile perché il filtro \"Solo le mie\" è selezionato.",
       "onlyMine": "Solo le mie"
+    },
+    "dnd": {
+      "start": "Hai preso la richiesta {{name}}.",
+      "over": "La richiesta {{name}} è sopra la colonna {{column}}.",
+      "end": "La richiesta {{name}} è stata spostata nella colonna {{column}}.",
+      "endOutside": "La richiesta {{name}} è stata rilasciata fuori dalle colonne.",
+      "cancel": "Spostamento annullato. La richiesta {{name}} è tornata al suo posto.",
+      "instructions": "Per spostare la richiesta, premi spazio o invio, usa le frecce per scegliere la colonna e premi di nuovo spazio o invio per rilasciarla. Premi Esc per annullare."
     }
   },
   "leadStatusOptions": {

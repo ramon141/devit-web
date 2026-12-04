@@ -156,7 +156,10 @@ export function createPropertySchema(t: TFunction<'imoveis'>) {
     const addPriceIssue = (field: 'salePrice' | 'rentPrice', key: string) =>
       ctx.addIssue({ code: 'custom', path: [field], message: t(`options.validation.${key}`) })
 
-    if (!isRentOnly && !values.salePrice) addPriceIssue('salePrice', 'salePriceRequired')
+    // "0" é string truthy: o preço de venda precisa ser maior que zero
+    const hasSalePrice = Number(values.salePrice) > 0
+
+    if (!isRentOnly && !hasSalePrice) addPriceIssue('salePrice', 'salePriceRequired')
     if (isRentOnly && values.salePrice) addPriceIssue('salePrice', 'salePriceNotAllowed')
     if (isSaleOnly && values.rentPrice) addPriceIssue('rentPrice', 'rentPriceNotAllowed')
   })

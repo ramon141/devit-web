@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { SitePhoto } from '@/shared/lib/site/types'
 
 /**
@@ -33,7 +34,9 @@ type PropertyImageProps = {
 }
 
 function PropertyImage({ image, seed, alt, className = '', priority = false, sizes }: PropertyImageProps) {
-  const isPlaceholder = !image?.url
+  // URL que falhou ao carregar (ex.: storage fora do ar) cai no bloco vetorial
+  const [failedUrl, setFailedUrl] = useState<string | null>(null)
+  const isPlaceholder = !image?.url || failedUrl === image.url
 
   if (!isPlaceholder) {
     return (
@@ -44,6 +47,7 @@ function PropertyImage({ image, seed, alt, className = '', priority = false, siz
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
         decoding="async"
+        onError={() => setFailedUrl(image.url)}
         className={className}
       />
     )

@@ -98,12 +98,13 @@ function eventToFormValues(event: CalendarEventWithRelations): CalendarEventForm
 }
 
 type UseCalendarEventFormProps = {
+  open?: boolean
   event?: CalendarEventWithRelations | null
   defaultDate?: string
   onSaved: () => void
 }
 
-export function useCalendarEventForm({ event, defaultDate, onSaved }: UseCalendarEventFormProps) {
+export function useCalendarEventForm({ open, event, defaultDate, onSaved }: UseCalendarEventFormProps) {
   const { t } = useTranslation('agenda')
   const queryClient = useQueryClient()
   const { promisePopup } = usePromisePopup()
@@ -116,11 +117,14 @@ export function useCalendarEventForm({ event, defaultDate, onSaved }: UseCalenda
     defaultValues: emptyValues(defaultDate),
   })
 
+  // Reseta ao trocar de evento e a cada abertura: descarta rascunho não salvo
   useEffect(() => {
+    if (open === false) return
+
     form.reset(event ? eventToFormValues(event) : emptyValues(defaultDate))
     draft.reset()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [event, defaultDate, form])
+  }, [open, event, defaultDate, form])
 
   function onSubmit(values: CalendarEventFormValues) {
     const cleaned = emptyStringsToNull(values)

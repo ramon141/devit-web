@@ -56,10 +56,22 @@ export function buildZoneTableColumns({
       isActions: true,
       cell: (zone) => (
         <>
-          <Button variant="ghost" size="icon-sm" onClick={() => onEdit(zone)}>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label={i18n.t('actions.edit', { ns: 'common' })}
+            title={i18n.t('actions.edit', { ns: 'common' })}
+            onClick={() => onEdit(zone)}
+          >
             <PencilIcon className="size-4" color={ACTION_COLORS.edit} />
           </Button>
-          <Button variant="ghost" size="icon-sm" onClick={() => onDelete(zone)}>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label={i18n.t('actions.delete', { ns: 'common' })}
+            title={i18n.t('actions.delete', { ns: 'common' })}
+            onClick={() => onDelete(zone)}
+          >
             <Trash2Icon className="size-4" color={ACTION_COLORS.delete} />
           </Button>
         </>

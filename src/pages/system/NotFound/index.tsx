@@ -11,7 +11,8 @@ type HomeTarget = {
 }
 
 function getHomeTarget(pathname: string): HomeTarget {
-  if (Auth.isAuthenticated()) {
+  // Só leva ao painel quando a rota inexistente está dentro do CRM
+  if (Auth.isAuthenticated() && pathname.startsWith(CRM_BASE_PATH)) {
     return { to: CRM_BASE_PATH, labelKey: 'notFound.goDashboard' }
   }
 

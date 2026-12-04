@@ -141,6 +141,7 @@
     "error": "Errore durante l’eliminazione dell’utente"
   },
   "userForm": {
+    "duplicateEmail": "Esiste già un utente con questa e-mail.",
     "passwordRequired": "La password è obbligatoria per un nuovo utente",
     "pendingUpdate": "Salvataggio utente...",
     "pendingCreate": "Creazione utente...",

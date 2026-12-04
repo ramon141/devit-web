@@ -78,6 +78,8 @@
       "startDateRequired": "Informe a data de início",
       "dueDayRequired": "Informe o dia de vencimento",
       "rentAmountRequired": "Informe o valor do aluguel",
+      "rentAmountInvalid": "O valor do aluguel deve ser maior que zero",
+      "samePerson": "Proprietário e inquilino devem ser pessoas diferentes",
       "situationRequired": "Selecione uma situação",
       "dueDayInvalid": "O dia de vencimento deve estar entre 1 e 31",
       "noticeDaysInvalid": "Os dias de aviso prévio não podem ser negativos",

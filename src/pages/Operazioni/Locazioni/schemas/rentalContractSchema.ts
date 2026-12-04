@@ -38,6 +38,22 @@ export function createRentalContractSchema(t: TFunction) {
     .superRefine((values, ctx) => {
       const dueDay = Number(values.dueDay)
 
+      if (values.rentAmount && !(Number(values.rentAmount) > 0)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['rentAmount'],
+          message: t('operazioni:locazioni.schema.rentAmountInvalid'),
+        })
+      }
+
+      if (values.tenantId && values.tenantId === values.ownerId) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['tenantId'],
+          message: t('operazioni:locazioni.schema.samePerson'),
+        })
+      }
+
       if (values.dueDay && (!Number.isInteger(dueDay) || dueDay < 1 || dueDay > 31)) {
         ctx.addIssue({
           code: 'custom',

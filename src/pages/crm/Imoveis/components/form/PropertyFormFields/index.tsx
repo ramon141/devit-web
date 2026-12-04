@@ -38,7 +38,17 @@ type PropertyFormFieldsProps = {
   onActiveTabChange: (value: string) => void
 }
 
-const INDEPENDENT_TABS = ['dettagli', 'commerciale', 'industriale', 'terreno']
+// Etapas cujo formulário próprio grava tudo (inclusive os formulários extras
+// de preço, localização e descrição, que só rodam no submit da própria etapa)
+const INDEPENDENT_TABS = [
+  'dettagli',
+  'commerciale',
+  'industriale',
+  'terreno',
+  'prezzo',
+  'localizzazione',
+  'descrizione',
+]
 
 function PropertyFormFields({
   form,
@@ -74,7 +84,10 @@ function PropertyFormFields({
     event.preventDefault()
 
     const isStepValid = await form.trigger(stepFields[activeTab])
-    if (!isStepValid || (await isCodeTaken())) return
+    if (!isStepValid || (await isCodeTaken())) {
+      if (saveMode) saveMode.stayRef.current = false
+      return
+    }
 
     const parsed = createPropertySchema(t).safeParse(form.getValues())
 

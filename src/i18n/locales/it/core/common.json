@@ -21,6 +21,13 @@
     "goLogin": "Vai al login",
     "goSite": "Vai al sito"
   },
+  "actions": {
+    "edit": "Modifica",
+    "delete": "Elimina"
+  },
+  "network": {
+    "unreachable": "Il server non risponde. Riprova tra qualche istante."
+  },
   "auth": {
     "tokenMissing": "Token mancante. Prova a effettuare nuovamente il login."
   },

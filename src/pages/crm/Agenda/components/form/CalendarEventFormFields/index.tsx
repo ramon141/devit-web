@@ -1,5 +1,5 @@
 import { toggleBoxEndClass } from '@/shared/lib/toggleBox'
-import { Controller, useFormState, type UseFormReturn } from 'react-hook-form'
+import { Controller, useFormState, useWatch, type UseFormReturn } from 'react-hook-form'
 import FieldHint from '@/components/form/FieldHint'
 import { CalendarEventReminder, CalendarEventRecurrence } from '@/api/generated/models'
 import { useTranslation } from 'react-i18next'
@@ -48,7 +48,7 @@ function CalendarEventFormFields({ form }: CalendarEventFormFieldsProps) {
       : [],
   )
 
-  const isAllDay = watch('allDay')
+  const isAllDay = useWatch({ control, name: 'allDay' })
   const reminder = watch('reminder')
   const recurrence = watch('recurrence')
 

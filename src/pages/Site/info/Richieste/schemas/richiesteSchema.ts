@@ -1,6 +1,8 @@
 import { z } from 'zod'
 import type { TFunction } from 'i18next'
 
+const MESSAGE_MAX_LENGTH = 5000
+
 export function createRichiesteSchema(t: TFunction<'site'>) {
   return z
     .object({
@@ -10,7 +12,10 @@ export function createRichiesteSchema(t: TFunction<'site'>) {
       name: z.string().min(2, t('richiesteSchema.nameMin')),
       email: z.string().email(t('richiesteSchema.emailInvalid')),
       phone: z.string().min(6, t('richiesteSchema.phoneMin')),
-      message: z.string().min(5, t('richiesteSchema.messageMin')),
+      message: z
+        .string()
+        .min(5, t('richiesteSchema.messageMin'))
+        .max(MESSAGE_MAX_LENGTH, t('richiesteSchema.messageMax')),
       acceptTerms: z.boolean().refine((value) => value, {
         message: t('richiesteSchema.acceptTerms'),
       }),

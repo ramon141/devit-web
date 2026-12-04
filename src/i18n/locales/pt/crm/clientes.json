@@ -143,6 +143,14 @@
       "assignedToPlaceholder": "Responsável",
       "assignedToDisabledReason": "Esta opção está indisponível pois o filtro \"Somente as minhas\" está marcado.",
       "onlyMine": "Somente as minhas"
+    },
+    "dnd": {
+      "start": "Você pegou a solicitação {{name}}.",
+      "over": "A solicitação {{name}} está sobre a coluna {{column}}.",
+      "end": "A solicitação {{name}} foi movida para a coluna {{column}}.",
+      "endOutside": "A solicitação {{name}} foi solta fora das colunas.",
+      "cancel": "Movimento cancelado. A solicitação {{name}} voltou ao lugar.",
+      "instructions": "Para mover a solicitação, pressione espaço ou enter, use as setas para escolher a coluna e pressione espaço ou enter novamente para soltar. Pressione Esc para cancelar."
     }
   },
   "leadStatusOptions": {

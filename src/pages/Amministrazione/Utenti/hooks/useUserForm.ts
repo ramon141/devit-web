@@ -34,6 +34,9 @@ type UseUserFormProps = {
   onSaved: () => void
 }
 
+// A API devolve o código genérico de duplicidade quando o e-mail já existe
+const DUPLICATE_ERROR_CODE = 'error_message_duplicate'
+
 export function useUserForm({ open, user, onSaved }: UseUserFormProps) {
   const { t } = useTranslation('amministrazione')
   const queryClient = useQueryClient()
@@ -104,7 +107,9 @@ export function useUserForm({ open, user, onSaved }: UseUserFormProps) {
         return user ? t('userForm.successUpdate') : t('userForm.successCreate')
       },
       error: (error: AxiosError<ApiErrorResponse>) =>
-        getErrorMessageFromRequest(error, t('userForm.error')),
+        error.response?.data?.error?.code === DUPLICATE_ERROR_CODE
+          ? t('userForm.duplicateEmail')
+          : getErrorMessageFromRequest(error, t('userForm.error')),
     })
   }
 

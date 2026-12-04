@@ -35,6 +35,7 @@ function CalendarEventFormModal({
   const { t } = useTranslation('agenda')
   const [newClientOpen, setNewClientOpen] = useState(false)
   const { form, draft, isSubmitting, onSubmit } = useCalendarEventForm({
+    open,
     event,
     defaultDate,
     onSaved: () => onOpenChange(false),

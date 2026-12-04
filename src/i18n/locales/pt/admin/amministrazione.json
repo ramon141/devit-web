@@ -141,6 +141,7 @@
     "error": "Erro ao excluir o usuário"
   },
   "userForm": {
+    "duplicateEmail": "Já existe um usuário com este e-mail.",
     "passwordRequired": "A senha é obrigatória para um novo usuário",
     "pendingUpdate": "Salvando usuário...",
     "pendingCreate": "Criando usuário...",

@@ -39,10 +39,22 @@ export function buildCategoryTableColumns({
       isActions: true,
       cell: (category) => (
         <>
-          <Button variant="ghost" size="icon-sm" onClick={() => onEdit(category)}>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label={i18n.t('actions.edit', { ns: 'common' })}
+            title={i18n.t('actions.edit', { ns: 'common' })}
+            onClick={() => onEdit(category)}
+          >
             <PencilIcon className="size-4" color={ACTION_COLORS.edit} />
           </Button>
-          <Button variant="ghost" size="icon-sm" onClick={() => onDelete(category)}>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label={i18n.t('actions.delete', { ns: 'common' })}
+            title={i18n.t('actions.delete', { ns: 'common' })}
+            onClick={() => onDelete(category)}
+          >
             <Trash2Icon className="size-4" color={ACTION_COLORS.delete} />
           </Button>
         </>

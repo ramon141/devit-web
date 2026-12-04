@@ -27,6 +27,7 @@
     "emailInvalid": "Digite um endereço de email válido",
     "phoneMin": "Digite um número de telefone válido",
     "messageMin": "Escreva sua mensagem",
+    "messageMax": "A mensagem é muito longa (máximo de 5000 caracteres)",
     "acceptPrivacy": "Você deve aceitar a Política de Privacidade e Cookies"
   },
   "home": {
@@ -76,6 +77,7 @@
     "emailInvalid": "Digite um endereço de email válido",
     "phoneMin": "Digite um número de telefone válido",
     "messageMin": "Descreva sua solicitação",
+    "messageMax": "A mensagem é muito longa (máximo de 5000 caracteres)",
     "acceptTerms": "Você deve aceitar os termos de privacidade",
     "maxBudgetInvalid": "Informe um orçamento válido maior que zero"
   }

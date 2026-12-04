@@ -9,6 +9,7 @@ import TourFab from '@/components/feedback/TourFab'
 import type { LeadWithRelations } from '@/api/generated/models'
 import { useLeadBoard } from '@/pages/crm/Clientes/Leads/hooks/useLeadBoard'
 import { useDeleteLead } from '@/pages/crm/Clientes/Leads/hooks/form/useDeleteLead'
+import { useLeadDndAccessibility } from '@/pages/crm/Clientes/Leads/hooks/useLeadDndAccessibility'
 import { useKanbanDragDrop } from '@/pages/crm/Clientes/Leads/hooks/useKanbanDragDrop'
 import { useLeadsTour, MODAL_TOUR_START_STEP } from '@/pages/crm/Clientes/Leads/hooks/useLeadsTour'
 import { useTourModalSync } from '@/shared/hooks/tour/useTourModalSync'
@@ -28,6 +29,8 @@ function Leads() {
   const [deleteTarget, setDeleteTarget] = useState<LeadWithRelations | null>(null)
   const { run, stepIndex, tourKey, steps, handleJoyrideCallback, startTour, stopTour } =
     useLeadsTour()
+
+  const dndAccessibility = useLeadDndAccessibility(columns)
 
   function handleNew() {
     setEditingLead(null)
@@ -85,7 +88,11 @@ function Leads() {
 
       <LeadFilters filters={filters} onChange={setFilters} />
 
-      <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
+      <DndContext
+        accessibility={dndAccessibility}
+        sensors={sensors} onDragStart={handleDragStart}
+        onDragEnd={handleDragEnd}
+      >
         {/* ponytail: altura fixa para o header sticky funcionar; ajustar 16rem se o topo da página mudar */}
         <div id="leads-board" className="h-[calc(100dvh-16rem)] overflow-auto pb-2">
           {/* wrapper com altura do conteúdo: colunas esticam até a mais alta */}
