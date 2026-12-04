@@ -20,6 +20,14 @@ export function formatDate(value?: string | Date | null) {
   return dayjs(value).format('DD/MM/YYYY')
 }
 
+export function toItalyTime(value: string | Date) {
+  return dayjs(value).tz(ITALY_TIME_ZONE)
+}
+
 export function formatDateTime(value?: string | Date | null) {
-  return value ? dayjs(value).tz(ITALY_TIME_ZONE).format('DD/MM/YYYY HH:mm:ss') : '—'
+  return value ? toItalyTime(value).format('DD/MM/YYYY HH:mm:ss') : '—'
+}
+
+export function formatTime(value?: string | Date | null) {
+  return value ? toItalyTime(value).format('HH:mm') : '—'
 }

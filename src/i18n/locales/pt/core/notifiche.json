@@ -4,7 +4,12 @@
     "description": "Todos os avisos relacionados à sua atividade",
     "breadcrumb": "Notificações",
     "emptyState": "Nenhuma notificação.",
-    "markAsRead": "Marcar como lida"
+    "markAsRead": "Marcar como lida",
+    "all": "Todas",
+    "unread": "Não lidas",
+    "today": "Hoje",
+    "yesterday": "Ontem",
+    "emptyUnread": "Você está em dia: nenhuma notificação não lida."
   },
   "tour": {
     "title": { "title": "Notificações", "content": "Aqui você vê todos os avisos relacionados à sua atividade." },

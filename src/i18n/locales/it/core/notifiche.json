@@ -4,7 +4,12 @@
     "description": "Tutti gli avvisi relativi alla tua attività",
     "breadcrumb": "Notifiche",
     "emptyState": "Nessuna notifica.",
-    "markAsRead": "Segna come letta"
+    "markAsRead": "Segna come letta",
+    "all": "Tutte",
+    "unread": "Non lette",
+    "today": "Oggi",
+    "yesterday": "Ieri",
+    "emptyUnread": "Sei in pari: nessuna notifica da leggere."
   },
   "tour": {
     "title": { "title": "Notifiche", "content": "Qui vedi tutti gli avvisi relativi alla tua attività." },

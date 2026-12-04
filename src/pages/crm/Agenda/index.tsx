@@ -144,6 +144,10 @@ function Agenda() {
     openEventForm({ ...event, id: undefined, title: event.title })
   }
 
+  function handleGoToDate(date: string) {
+    calendarRef.current?.getApi().changeView('timeGridDay', date)
+  }
+
   function handleDatesSet(arg: DatesSetArg) {
     closeHoverCard()
     setRange({ start: arg.start.toISOString(), end: arg.end.toISOString() })
@@ -198,7 +202,7 @@ function Agenda() {
       <AgendaFilters
         filters={filters}
         onChange={setFilters}
-        onGoToDate={(date) => calendarRef.current?.getApi().gotoDate(date)}
+        onGoToDate={handleGoToDate}
       />
 
       <div id="agenda-calendar" className="devit-calendar rounded-xl bg-card p-3">
