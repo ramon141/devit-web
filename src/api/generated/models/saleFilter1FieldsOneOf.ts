@@ -24,4 +24,6 @@ export type SaleFilter1FieldsOneOf = {
   sellerId?: boolean;
   proposalId?: boolean;
   createdById?: boolean;
+  lastChangedAt?: boolean;
+  lastChangedById?: boolean;
 };

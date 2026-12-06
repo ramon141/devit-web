@@ -27,7 +27,7 @@ function Scheda() {
   // aba Dati mostrava os campos de endereço vazios mesmo com dado salvo
   const { data: person, isLoading, isError } = usePersonControllerFindById(
     personId,
-    { filter: { include: ['address'] } },
+    { filter: { include: ['address', 'createdBy', 'lastChangedBy'] } },
     { query: { enabled: !!personId } }
   )
   const notFound = !isLoading && (isError || !person)
@@ -98,6 +98,7 @@ function Scheda() {
 
           <SchedaSidebar
             sections={sections}
+            record={person ?? {}}
             activeValue={activeTab}
             formId={SCHEDA_DATI_FORM_ID}
             onSelect={setActiveTab}

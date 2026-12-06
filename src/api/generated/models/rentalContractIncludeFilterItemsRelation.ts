@@ -15,6 +15,7 @@ export const RentalContractIncludeFilterItemsRelation = {
   tenant: 'tenant',
   owner: 'owner',
   createdBy: 'createdBy',
+  lastChangedBy: 'lastChangedBy',
   contractAttachments: 'contractAttachments',
   contractRenewals: 'contractRenewals',
   contractTermination: 'contractTermination',

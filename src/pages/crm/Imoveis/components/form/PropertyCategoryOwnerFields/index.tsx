@@ -1,7 +1,9 @@
+import { UserPlusIcon } from 'lucide-react'
 import { Controller, type Control, type FieldErrors, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import FormFieldWrapper from '@/components/form/FormFieldWrapper'
 import SelectField from '@/components/fields/SelectField'
+import { Button } from '@/components/ui/display/button'
 import SearchableSelect from '@/components/fields/SearchableSelect'
 import { usePropertyCategoryControllerFind } from '@/api/generated/api'
 import { PersonRole } from '@/api/generated/models'
@@ -12,9 +14,14 @@ import { STABLE_DATA } from '@/shared/constants/ui/queryOptions'
 type PropertyCategoryOwnerFieldsProps = {
   control: Control<PropertyFormValues>
   errors: FieldErrors<PropertyFormValues>
+  onNewOwner?: () => void
 }
 
-function PropertyCategoryOwnerFields({ control, errors }: PropertyCategoryOwnerFieldsProps) {
+function PropertyCategoryOwnerFields({
+  control,
+  errors,
+  onNewOwner,
+}: PropertyCategoryOwnerFieldsProps) {
   const { t } = useTranslation('imoveis')
   const { data: categories } = usePropertyCategoryControllerFind({ filter: { order: ['name ASC'] } }, STABLE_DATA)
   const ownerId = useWatch({ control, name: 'ownerId' })
@@ -47,25 +54,34 @@ function PropertyCategoryOwnerFields({ control, errors }: PropertyCategoryOwnerF
         />
       </FormFieldWrapper>
 
-      <div id="property-field-ownerId">
-        <Controller
-          control={control}
-          name="ownerId"
-          render={({ field }) => (
-            <SearchableSelect
-              label={t('categoryOwnerFields.ownerLabel')}
-              required
-              value={field.value}
-              onValueChange={field.onChange}
-              options={ownerOptions}
-              onSearchChange={setOwnerSearch}
-              isLoading={isLoadingOwners}
-              placeholder={t('categoryOwnerFields.ownerPlaceholder')}
-              searchPlaceholder={t('categoryOwnerFields.searchClientPlaceholder')}
-              error={errors.ownerId?.message}
-            />
-          )}
-        />
+      <div id="property-field-ownerId" className="flex items-end gap-2">
+        <div className="min-w-0 flex-1">
+          <Controller
+            control={control}
+            name="ownerId"
+            render={({ field }) => (
+              <SearchableSelect
+                label={t('categoryOwnerFields.ownerLabel')}
+                required
+                value={field.value}
+                onValueChange={field.onChange}
+                options={ownerOptions}
+                onSearchChange={setOwnerSearch}
+                isLoading={isLoadingOwners}
+                placeholder={t('categoryOwnerFields.ownerPlaceholder')}
+                searchPlaceholder={t('categoryOwnerFields.searchClientPlaceholder')}
+                error={errors.ownerId?.message}
+              />
+            )}
+          />
+        </div>
+
+        {onNewOwner && (
+          <Button type="button" variant="outline" onClick={onNewOwner}>
+            <UserPlusIcon data-icon="inline-start" />
+            {t('categoryOwnerFields.newOwner')}
+          </Button>
+        )}
       </div>
     </>
   )

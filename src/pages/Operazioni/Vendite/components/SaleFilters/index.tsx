@@ -10,6 +10,7 @@ import { PersonSelect } from '@/components/fields/RemoteSelects'
 import FormFieldWrapper from '@/components/form/FormFieldWrapper'
 import BrokerCodeFilter from '@/components/fields/BrokerCodeFilter'
 import { getSaleStatusOptions } from '@/pages/Operazioni/Vendite/schemas/saleSchema'
+import { getRecordOrderOptions } from '@/shared/utils/record/recordOrderOptions'
 import type { SaleFiltersValues } from '@/pages/Operazioni/Vendite/hooks/useSaleList'
 
 type SaleFiltersProps = {
@@ -19,6 +20,7 @@ type SaleFiltersProps = {
 
 function SaleFilters({ filters, onChange }: SaleFiltersProps) {
   const { t } = useTranslation('operazioni')
+  const { t: tCommon } = useTranslation('common')
 
   function update(patch: Partial<SaleFiltersValues>) {
     onChange({ ...filters, ...patch })
@@ -66,6 +68,15 @@ function SaleFilters({ filters, onChange }: SaleFiltersProps) {
           onChange={(from, to) => update({ saleDateFrom: from, saleDateTo: to })}
         />
       </div>
+
+      <FormFieldWrapper id="vendite-order-filter" label={tCommon('recordOrderBy.label')}>
+        <SelectField
+          value={filters.orderBy}
+          onValueChange={(value) => update({ orderBy: value as SaleFiltersValues['orderBy'] })}
+          options={getRecordOrderOptions(tCommon)}
+          placeholder={tCommon('recordOrderBy.default')}
+        />
+      </FormFieldWrapper>
 
       <Label id="vendite-onlyMine-filter" className={cn(toggleBoxEndClass, 'col-span-2')}>
         <Checkbox

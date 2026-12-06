@@ -16,6 +16,7 @@ export const SaleIncludeFilterItemsRelation = {
   seller: 'seller',
   proposal: 'proposal',
   createdBy: 'createdBy',
+  lastChangedBy: 'lastChangedBy',
   saleStatusHistories: 'saleStatusHistories',
   saleDocuments: 'saleDocuments',
   saleBuyers: 'saleBuyers',

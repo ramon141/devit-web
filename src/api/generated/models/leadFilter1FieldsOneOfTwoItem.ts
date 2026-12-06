@@ -54,6 +54,8 @@ export const LeadFilter1FieldsOneOfTwoItem = {
   syncedAt: 'syncedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
+  lastChangedAt: 'lastChangedAt',
+  lastChangedById: 'lastChangedById',
   categoryId: 'categoryId',
   assignedToId: 'assignedToId',
   assignedReception: 'assignedReception',

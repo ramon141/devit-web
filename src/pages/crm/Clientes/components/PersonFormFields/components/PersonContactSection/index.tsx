@@ -11,32 +11,42 @@ type PersonContactSectionProps = {
   form: UseFormReturn<PersonFormValues>
 }
 
-// E-mail e telefones
+// E-mail, PEC, telefones e website
 function PersonContactSection({ form }: PersonContactSectionProps) {
   const { t } = useTranslation('clientes')
   const { register, control, setValue } = form
   const { errors } = useFormState({ control })
 
   // Aplica a máscara no valor do formulário (o campo é atualizado junto)
-  function maskPhone(name: 'phone' | 'secondaryPhone', value: string) {
+  function maskPhone(name: 'phone' | 'secondaryPhone' | 'tertiaryPhone', value: string) {
     setValue(name, formatPhone(value))
   }
 
   return (
     <FormSection icon={PhoneIcon} title={t('personFormSections.contact')}>
-      <div className="sm:col-span-2">
-        <FormFieldWrapper
-          id="modal-field-email"
-          label={t('personFormFields.email')}
-          error={errors.email?.message}
-        >
-          <Input
-            {...register('email')}
-            type="email"
-            placeholder={t('personFormFields.emailPlaceholder')}
-          />
-        </FormFieldWrapper>
-      </div>
+      <FormFieldWrapper
+        id="modal-field-email"
+        label={t('personFormFields.email')}
+        error={errors.email?.message}
+      >
+        <Input
+          {...register('email')}
+          type="email"
+          placeholder={t('personFormFields.emailPlaceholder')}
+        />
+      </FormFieldWrapper>
+
+      <FormFieldWrapper
+        id="modal-field-pec"
+        label={t('personFormFields.pec')}
+        error={errors.pec?.message}
+      >
+        <Input
+          {...register('pec')}
+          type="email"
+          placeholder={t('personFormFields.pecPlaceholder')}
+        />
+      </FormFieldWrapper>
 
       <FormFieldWrapper
         id="modal-field-phone"
@@ -63,6 +73,36 @@ function PersonContactSection({ form }: PersonContactSectionProps) {
           placeholder={t('personFormFields.phonePlaceholder')}
         />
       </FormFieldWrapper>
+
+      <div className="sm:col-span-2">
+        <FormFieldWrapper
+          id="modal-field-tertiaryPhone"
+          label={t('personFormFields.tertiaryPhone')}
+          error={errors.tertiaryPhone?.message}
+        >
+          <Input
+            {...register('tertiaryPhone', {
+              onChange: (event) => maskPhone('tertiaryPhone', event.target.value),
+            })}
+            inputMode="tel"
+            placeholder={t('personFormFields.phonePlaceholder')}
+          />
+        </FormFieldWrapper>
+      </div>
+
+      <div className="sm:col-span-2">
+        <FormFieldWrapper
+          id="modal-field-website"
+          label={t('personFormFields.website')}
+          error={errors.website?.message}
+        >
+          <Input
+            {...register('website')}
+            inputMode="url"
+            placeholder={t('personFormFields.websitePlaceholder')}
+          />
+        </FormFieldWrapper>
+      </div>
     </FormSection>
   )
 }

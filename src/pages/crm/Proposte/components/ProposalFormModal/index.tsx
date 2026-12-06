@@ -3,6 +3,7 @@ import ModalRegister from '@/components/feedback/ModalRegister'
 import FormModalFooter from '@/components/form/FormModalFooter'
 import type { PurchaseProposalWithRelations } from '@/api/generated/models'
 import { useProposalForm } from '@/pages/crm/Proposte/hooks/useProposalForm'
+import RecordInfo from '@/components/form/RecordInfo'
 import ProposalFormFields from '@/pages/crm/Proposte/components/ProposalFormFields'
 import ProposalAttachmentsManager from '@/pages/crm/Proposte/components/ProposalAttachmentsManager'
 import ProposalBuyersManager from '@/pages/crm/Proposte/components/ProposalBuyersManager'
@@ -28,6 +29,8 @@ function ProposalFormModal({ open, onOpenChange, proposal }: ProposalFormModalPr
     >
       <form noValidate id="modal-proposte-form" onSubmit={onSubmit} className="grid gap-4">
         <ProposalFormFields form={form} />
+
+        {proposal?.id && <RecordInfo record={proposal} />}
 
         <FormModalFooter
           id="modal-btn-actions"

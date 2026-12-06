@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup — Lista de espera</title>
+<style>
+  :root {
+    --yellow: #ffcc00; --black: #0b0b0b; --bg: #f5f5f4; --card: #fff;
+    --border: #e5e5e3; --muted: #6b6b66;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--black); }
+  .page { max-width: 900px; margin: 0 auto; padding: 24px 16px 80px; }
+  .note { background: #fff8d6; border: 1px solid var(--yellow); border-radius: 8px;
+    padding: 10px 14px; font-size: 13px; margin-bottom: 20px; }
+  .header h1 { font-size: 20px; margin: 0; }
+  .header p { margin: 2px 0 16px; color: var(--muted); font-size: 13px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+  .tab { padding: 10px 14px; font-size: 14px; color: var(--muted); white-space: nowrap; cursor: default; }
+  .tab.active { color: var(--black); font-weight: 600; border-bottom: 3px solid var(--yellow); }
+  .badge { background: var(--yellow); border-radius: 10px; padding: 1px 7px; font-size: 11px;
+    font-weight: 700; margin-left: 4px; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-top: 0;
+    border-radius: 0 0 10px 10px; padding: 20px; }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .panel-head h2 { font-size: 16px; margin: 0; }
+  .btn { border: 0; border-radius: 8px; padding: 9px 16px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn-primary { background: var(--yellow); color: var(--black); }
+  .btn-ghost { background: transparent; border: 1px solid var(--border); }
+  .btn:hover { filter: brightness(.95); }
+  .entry { display: flex; gap: 12px; align-items: flex-start; padding: 14px 8px;
+    border-bottom: 1px solid var(--border); }
+  .entry:last-child { border-bottom: 0; }
+  .pos { width: 30px; height: 30px; border-radius: 50%; background: var(--black); color: var(--yellow);
+    display: grid; place-items: center; font-weight: 700; font-size: 14px; flex: none; }
+  .body { flex: 1; min-width: 0; }
+  .name-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .name { font-weight: 600; }
+  .chip { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+  .chip.person { background: #dbeafe; color: #1e40af; }
+  .chip.lead { background: #ede9fe; color: #5b21b6; }
+  .chip.notified { background: #dcfce7; color: #166534; }
+  .contact, .notes { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .notes { font-style: italic; }
+  .broker { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; margin-top: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .actions { display: flex; gap: 4px; flex: none; position: relative; }
+  .icon-btn { background: none; border: 1px solid transparent; border-radius: 6px; width: 30px; height: 30px;
+    cursor: pointer; font-size: 15px; }
+  .icon-btn:hover { background: var(--bg); border-color: var(--border); }
+  .menu { position: absolute; right: 0; top: 34px; background: #fff; border: 1px solid var(--border);
+    border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.12); min-width: 170px; z-index: 5; display: none; }
+  .menu.open { display: block; }
+  .menu button { display: block; width: 100%; text-align: left; background: none; border: 0;
+    padding: 10px 14px; font-size: 14px; cursor: pointer; }
+  .menu button:hover { background: var(--bg); }
+  .menu .danger { color: #b91c1c; }
+  .empty { text-align: center; padding: 40px 10px; color: var(--muted); }
+  .empty .ico { font-size: 38px; }
+  .toggle { margin-top: 18px; font-size: 12px; color: var(--muted); }
+  .toggle a { color: var(--black); cursor: pointer; text-decoration: underline; }
+  /* modal */
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none;
+    align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+  .overlay.open { display: flex; }
+  .modal { background: #fff; border-radius: 12px; width: 100%; max-width: 700px; padding: 22px; }
+  .modal h3 { margin: 0 0 16px; font-size: 18px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 14px 0 6px; }
+  input, textarea { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
+    font: inherit; font-size: 14px; }
+  input:focus, textarea:focus { outline: 2px solid var(--yellow); border-color: var(--yellow); }
+  .results { border: 1px solid var(--border); border-radius: 8px; margin-top: 4px; overflow: hidden; }
+  .result { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px;
+    cursor: pointer; font-size: 14px; }
+  .result:hover, .result.sel { background: #fff8d6; }
+  .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+  @media (max-width: 600px) {
+    .entry { flex-wrap: wrap; }
+    .actions { margin-left: auto; }
+    .panel-head { flex-direction: column; align-items: stretch; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="note">
+    <b>Mockup interativo</b> — clique em “Adicionar”, no menu ⋯ e nas setas ▲▼ para ver o comportamento.
+    Dados fictícios.
+  </div>
+
+  <div class="header">
+    <h1>REF. 1042 — Apartamento Via Roma, 12 · Portici</h1>
+    <p>Situação: <b>Em negociação</b></p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab">Detalhes</div>
+    <div class="tab">Descrição</div>
+    <div class="tab">Foto</div>
+    <div class="tab">Documentos</div>
+    <div class="tab active">Lista de espera <span class="badge" id="count">3</span></div>
+    <div class="tab">Histórico</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Lista de espera</h2>
+      <button class="btn btn-primary" onclick="openModal()">+ Adicionar</button>
+    </div>
+    <div id="list"></div>
+    <div class="toggle">Visualização: <a onclick="toggleEmpty()">alternar lista / estado vazio</a></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h3>Adicionar à lista de espera</h3>
+    <label>Cliente ou solicitação</label>
+    <input id="search" placeholder="Buscar por nome, telefone ou e-mail…" oninput="renderResults()">
+    <div class="results" id="results"></div>
+    <label>Observações (opcional)</label>
+    <textarea id="notes" rows="3" placeholder="Ex.: Quer visitar no sábado"></textarea>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="addEntry()">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const BROKERS = {
+    Carmen: '#ec4899', 'Mario Viola': '#8b5cf6', Doug: '#14b8a6',
+  };
+  const CANDIDATES = [
+    { name: 'Luca Ferrari', kind: 'person', phone: '+39 333 111 2233', broker: 'Carmen' },
+    { name: 'Anna Esposito', kind: 'lead', phone: '+39 333 444 5566', broker: 'Doug' },
+    { name: 'Paolo Greco', kind: 'person', phone: '+39 333 777 8899', broker: 'Mario Viola' },
+    { name: 'Sara Romano', kind: 'lead', phone: '+39 333 000 1122', broker: 'Carmen' },
+  ];
+  let entries = [
+    { name: 'Mario Rossi', kind: 'person', phone: '+39 333 123 4567', email: 'mario@email.it',
+      broker: 'Carmen', notes: 'Quer visitar no sábado', notified: false },
+    { name: 'Giulia Bianchi', kind: 'lead', phone: '+39 333 765 4321',
+      broker: 'Mario Viola', notes: '', notified: false },
+    { name: 'Franco Neri', kind: 'person', phone: '+39 333 909 8080',
+      broker: 'Doug', notes: 'Procura um segundo imóvel', notified: true },
+  ];
+  let selected = null;
+  const KIND_LABEL = { person: 'Cliente', lead: 'Solicitação' };
+
+  function render() {
+    document.getElementById('count').textContent = entries.length;
+    const list = document.getElementById('list');
+    if (!entries.length) {
+      list.innerHTML = `<div class="empty"><div class="ico">⏳</div>
+        <p><b>Ninguém na lista de espera</b></p>
+        <p>Adicione clientes ou solicitações interessados neste imóvel.</p>
+        <button class="btn btn-primary" onclick="openModal()">+ Adicionar</button></div>`;
+      return;
+    }
+    list.innerHTML = entries.map((e, i) => `
+      <div class="entry">
+        <div class="pos">${i + 1}</div>
+        <div class="body">
+          <div class="name-row">
+            <span class="name">${e.name}</span>
+            <span class="chip ${e.kind}">${KIND_LABEL[e.kind]}</span>
+            ${e.notified ? '<span class="chip notified">Avisado · 05/12</span>' : ''}
+          </div>
+          <div class="contact">${e.phone}${e.email ? ' · ' + e.email : ''}</div>
+          ${e.notes ? `<div class="notes">“${e.notes}”</div>` : ''}
+          <div class="broker"><span class="dot" style="background:${BROKERS[e.broker]}"></span>${e.broker}</div>
+        </div>
+        <div class="actions">
+          <button class="icon-btn" title="Mover para cima" onclick="move(${i},-1)">▲</button>
+          <button class="icon-btn" title="Mover para baixo" onclick="move(${i},1)">▼</button>
+          <button class="icon-btn" onclick="toggleMenu(${i}, event)">⋯</button>
+          <div class="menu" id="menu-${i}">
+            <button onclick="notify(${i})">Avisar agora</button>
+            <button onclick="editNote(${i})">Editar observação</button>
+            <button class="danger" onclick="removeEntry(${i})">Remover</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  function move(i, d) {
+    const j = i + d;
+    if (j < 0 || j >= entries.length) return;
+    [entries[i], entries[j]] = [entries[j], entries[i]];
+    render();
+  }
+  function toggleMenu(i, ev) {
+    ev.stopPropagation();
+    document.querySelectorAll('.menu').forEach(m => m.classList.remove('open'));
+    document.getElementById('menu-' + i).classList.add('open');
+  }
+  document.addEventListener('click', () =>
+    document.querySelectorAll('.menu').forEach(m => m.classList.remove('open')));
+  function notify(i) { entries[i].notified = true; render(); }
+  function editNote(i) {
+    const v = prompt('Observação', entries[i].notes);
+    if (v !== null) { entries[i].notes = v; render(); }
+  }
+  function removeEntry(i) {
+    if (confirm('Remover da lista de espera?')) { entries.splice(i, 1); render(); }
+  }
+  function toggleEmpty() {
+    entries = entries.length ? [] : [
+      { name: 'Mario Rossi', kind: 'person', phone: '+39 333 123 4567',
+        broker: 'Carmen', notes: '', notified: false },
+    ];
+    render();
+  }
+  function openModal() {
+    selected = null;
+    document.getElementById('search').value = '';
+    document.getElementById('notes').value = '';
+    renderResults();
+    document.getElementById('overlay').classList.add('open');
+  }
+  function closeModal() { document.getElementById('overlay').classList.remove('open'); }
+  function renderResults() {
+    const q = document.getElementById('search').value.toLowerCase();
+    const taken = entries.map(e => e.name);
+    const found = CANDIDATES.filter(c => !taken.includes(c.name) && c.name.toLowerCase().includes(q));
+    document.getElementById('results').innerHTML = found.map(c => `
+      <div class="result ${selected === c.name ? 'sel' : ''}" onclick="selected='${c.name}';renderResults()">
+        <span>${c.name} <small style="color:#6b6b66">· ${c.phone}</small></span>
+        <span class="chip ${c.kind}">${KIND_LABEL[c.kind]}</span>
+      </div>`).join('') || '<div class="result">Nenhum resultado</div>';
+  }
+  function addEntry() {
+    const c = CANDIDATES.find(x => x.name === selected);
+    if (!c) { alert('Selecione um cliente ou uma solicitação'); return; }
+    entries.push({ ...c, notes: document.getElementById('notes').value, notified: false });
+    closeModal();
+    render();
+  }
+  render();
+</script>
+</body>
+</html>

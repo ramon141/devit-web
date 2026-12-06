@@ -46,4 +46,8 @@ export interface PurchaseProposal {
   leadId?: string | null;
   /** @nullable */
   createdById?: string | null;
+  /** @nullable */
+  lastChangedAt?: string | null;
+  /** @nullable */
+  lastChangedById?: string | null;
 }

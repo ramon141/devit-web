@@ -1,5 +1,6 @@
-import { formatPhone, normalizePhone } from '@/shared/utils/format/formatPhone'
+import { formatPhone } from '@/shared/utils/format/formatPhone'
 import { zodResolver } from '@hookform/resolvers/zod'
+import dayjs from 'dayjs'
 import { useForm } from 'react-hook-form'
 import { useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
@@ -8,25 +9,33 @@ import {
   getPersonControllerFindQueryKey,
   getPersonControllerFindByIdQueryKey,
   getPersonControllerCountQueryKey,
-  useAddressControllerCreate,
-  useAddressControllerDeleteById,
-  useAddressControllerUpdateById,
-  usePersonControllerCreate,
-  usePersonControllerUpdateById,
 } from '@/api/generated/api'
 import type { Person, PersonWithRelations } from '@/api/generated/models'
 import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
 import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/utils/errors/getErrorMessageFromRequest'
-import { emptyStringsToNull } from '@/shared/utils/convert/emptyStringsToNull'
-import { toISODateOrNull } from '@/shared/utils/convert/toISODateOrNull'
+import {
+  usePersonConsents,
+  defaultPersonConsents,
+  type PersonConsents,
+} from '@/pages/crm/Clientes/hooks/usePersonConsents'
+import { usePersonSave } from '@/pages/crm/Clientes/hooks/usePersonSave'
 import { createPersonSchema, type PersonFormValues } from '@/pages/crm/Clientes/schemas/personSchema'
 
 export const emptyPersonValues: PersonFormValues = {
   name: '',
+  lastName: '',
+  nickname: '',
+  personType: 'individual',
+  ageRange: '',
   role: 'contact',
   email: '',
+  pec: '',
   phone: '',
   secondaryPhone: '',
+  tertiaryPhone: '',
+  website: '',
+  profession: '',
+  ...defaultPersonConsents,
   acquisitionSource: '',
   acquisitionSourceOther: '',
   documentType: '',
@@ -49,21 +58,35 @@ type UsePersonFormProps = {
   person?: PersonWithRelations | null
   onSaved: () => void
   onCreated?: (created: Person) => void
+  // função pré-selecionada ao criar uma pessoa nova (ex.: proprietário)
+  defaultRole?: PersonFormValues['role']
 }
 
-export function personToFormValues(person: PersonWithRelations): PersonFormValues {
+export function personToFormValues(
+  person: PersonWithRelations,
+  consents: PersonConsents = defaultPersonConsents
+): PersonFormValues {
   return {
+    ...consents,
     name: person.name,
+    lastName: person.lastName ?? '',
+    nickname: person.nickname ?? '',
+    personType: person.personType ?? 'individual',
+    ageRange: person.ageRange ?? '',
+    profession: person.profession ?? '',
+    pec: person.pec ?? '',
+    website: person.website ?? '',
     role: person.role,
     email: person.email ?? '',
     phone: formatPhone(person.phone ?? ''),
     secondaryPhone: formatPhone(person.secondaryPhone ?? ''),
+    tertiaryPhone: formatPhone(person.tertiaryPhone ?? ''),
     acquisitionSource: person.acquisitionSource ?? '',
     acquisitionSourceOther: person.acquisitionSourceOther ?? '',
     documentType: person.documentType ?? '',
     documentNumber: person.documentNumber ?? '',
     // a API devolve ISO completo; <input type="date"> exige "YYYY-MM-DD"
-    birthDate: person.birthDate?.slice(0, 10) ?? '',
+    birthDate: person.birthDate ? dayjs(person.birthDate).format('YYYY-MM-DD') : '',
     notes: person.notes ?? '',
     active: person.active ?? true,
     responsibleBrokerId: person.responsibleBrokerId ?? '',
@@ -78,28 +101,16 @@ export function personToFormValues(person: PersonWithRelations): PersonFormValue
   }
 }
 
-function hasAddressData(values: PersonFormValues) {
-  return Boolean(
-    values.country ||
-      values.street ||
-      values.number ||
-      values.complement ||
-      values.neighborhoodId ||
-      values.city ||
-      values.region ||
-      values.postalCode
-  )
-}
-
-export function usePersonForm({ person, onSaved, onCreated }: UsePersonFormProps) {
+export function usePersonForm({ person, onSaved, onCreated, defaultRole }: UsePersonFormProps) {
+  const newPersonValues: PersonFormValues = {
+    ...emptyPersonValues,
+    role: defaultRole ?? emptyPersonValues.role,
+  }
   const { t } = useTranslation('clientes')
   const queryClient = useQueryClient()
   const { promisePopup } = usePromisePopup()
-  const { mutateAsync: createAddress } = useAddressControllerCreate()
-  const { mutateAsync: updateAddress } = useAddressControllerUpdateById()
-  const { mutateAsync: deleteAddress } = useAddressControllerDeleteById()
-  const { mutateAsync: create, isPending: creating } = usePersonControllerCreate()
-  const { mutateAsync: update, isPending: updating } = usePersonControllerUpdateById()
+  const { consents, consentsReady, syncConsents } = usePersonConsents(person?.id)
+  const { savePerson, isSaving } = usePersonSave({ person, onCreated, syncConsents })
 
   // usar a prop `values` do RHF em vez de reset() manual num
   // useEffect. O reset manual sem `keepFieldsRef` perde o registro dos
@@ -111,8 +122,13 @@ export function usePersonForm({ person, onSaved, onCreated }: UsePersonFormProps
   // muda de fato, via comparação profunda).
   const form = useForm<PersonFormValues>({
     resolver: zodResolver(createPersonSchema(t)),
-    defaultValues: emptyPersonValues,
-    values: person ? personToFormValues(person) : emptyPersonValues,
+    defaultValues: newPersonValues,
+    // só aplica quando os consentimentos carregaram, para o form não resetar e perder edições
+    values: !consentsReady
+      ? undefined
+      : person
+        ? personToFormValues(person, consents)
+        : newPersonValues,
   })
 
   function invalidateList() {
@@ -124,83 +140,17 @@ export function usePersonForm({ person, onSaved, onCreated }: UsePersonFormProps
     }
   }
 
-  async function resolveAddressId(values: PersonFormValues) {
-    if (!hasAddressData(values)) {
-      return person?.addressId ?? undefined
-    }
-
-    const addressData = {
-      country: values.country || undefined,
-      street: values.street || undefined,
-      number: values.number || undefined,
-      complement: values.complement || undefined,
-      neighborhoodId: values.neighborhoodId || undefined,
-      city: values.city as string,
-      region: values.region || undefined,
-      postalCode: values.postalCode || undefined,
-    }
-
-    if (person?.addressId) {
-      await updateAddress({ id: person.addressId, data: addressData })
-      return person.addressId
-    }
-
-    const address = await createAddress({ data: addressData })
-    return address.id
-  }
-
-  async function savePerson(values: PersonFormValues) {
-    const addressId = await resolveAddressId(values)
-    const createdNewAddress = !!addressId && addressId !== person?.addressId
-    const data = emptyStringsToNull({
-      name: values.name,
-      role: values.role,
-      email: values.email,
-      phone: normalizePhone(values.phone ?? ''),
-      secondaryPhone: normalizePhone(values.secondaryPhone ?? ''),
-      documentType: values.documentType,
-      documentNumber: values.documentNumber,
-      notes: values.notes,
-      active: values.active,
-      addressId,
-    })
-
-    const payload = {
-      ...data,
-      acquisitionSource: values.acquisitionSource || null,
-      acquisitionSourceOther:
-        values.acquisitionSource === 'other' ? values.acquisitionSourceOther?.trim() || null : null,
-      // a API espera date-time ISO completo para birthDate; o
-      // <input type="date"> só devolve "YYYY-MM-DD" e era enviado cru, o
-      // que a API rejeitava com 422 (formato inválido)
-      birthDate: toISODateOrNull(values.birthDate),
-      responsibleBrokerId: values.responsibleBrokerId || null,
-    }
-
-    try {
-      if (person?.id) return await update({ id: person.id, data: payload })
-
-      const created = await create({ data: payload })
-      onCreated?.(created)
-
-      return created
-    } catch (error) {
-      // endereço recém-criado ficava órfão quando a criação da pessoa
-      // falhava depois (ex: documento duplicado) — compensa desfazendo o endereço
-      if (createdNewAddress && addressId) {
-        await deleteAddress({ id: addressId }).catch(() => undefined)
-      }
-
-      throw error
-    }
-  }
-
   function onSubmit(values: PersonFormValues) {
+    if (!consentsReady) return
+
     promisePopup(savePerson(values), {
       pending: person ? t('usePersonForm.pendingUpdate') : t('usePersonForm.pendingCreate'),
-      success: () => {
+      success: (result) => {
         invalidateList()
         onSaved()
+
+        if (result.consentsFailed) return t('usePersonForm.successConsentsFailed')
+
         return person
           ? t('usePersonForm.successUpdate')
           : t('usePersonForm.successCreate')
@@ -212,7 +162,7 @@ export function usePersonForm({ person, onSaved, onCreated }: UsePersonFormProps
 
   return {
     form,
-    isSubmitting: creating || updating,
+    isSubmitting: isSaving || !consentsReady,
     onSubmit: form.handleSubmit(onSubmit),
   }
 }

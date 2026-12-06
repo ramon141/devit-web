@@ -10,6 +10,7 @@ import { PersonSelect } from '@/components/fields/RemoteSelects'
 import FormFieldWrapper from '@/components/form/FormFieldWrapper'
 import BrokerCodeFilter from '@/components/fields/BrokerCodeFilter'
 import { getRentalSituationOptions } from '@/pages/Operazioni/Locazioni/schemas/rentalContractSchema'
+import { getRecordOrderOptions } from '@/shared/utils/record/recordOrderOptions'
 import type { RentalContractFiltersValues } from '@/pages/Operazioni/Locazioni/hooks/useRentalContractList'
 
 type RentalFiltersProps = {
@@ -19,6 +20,7 @@ type RentalFiltersProps = {
 
 function RentalFilters({ filters, onChange }: RentalFiltersProps) {
   const { t } = useTranslation('operazioni')
+  const { t: tCommon } = useTranslation('common')
   function update(patch: Partial<RentalContractFiltersValues>) {
     onChange({ ...filters, ...patch })
   }
@@ -71,6 +73,15 @@ function RentalFilters({ filters, onChange }: RentalFiltersProps) {
         to={filters.startDateTo}
         onChange={(from, to) => update({ startDateFrom: from, startDateTo: to })}
       />
+
+      <FormFieldWrapper id="locazioni-order-filter" label={tCommon('recordOrderBy.label')}>
+        <SelectField
+          value={filters.orderBy}
+          onValueChange={(value) => update({ orderBy: value as RentalContractFiltersValues['orderBy'] })}
+          options={getRecordOrderOptions(tCommon)}
+          placeholder={tCommon('recordOrderBy.default')}
+        />
+      </FormFieldWrapper>
 
       <Label id="locazioni-onlyMine-filter" className={cn(toggleBoxEndClass, 'col-span-2')}>
         <Checkbox

@@ -1,4 +1,5 @@
 import { ArrowRightIcon, Bell } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/display/button'
@@ -12,6 +13,7 @@ import {
 import { useNotificationList } from '@/pages/account/Notifiche/hooks/useNotificationList'
 import {
   getNotificationLink,
+  getNotificationLinkLabelKey,
   getNotificationTypeLabels,
   NOTIFICATION_POPOVER_LIMIT,
 } from '@/shared/constants/domain/notifications'
@@ -22,13 +24,18 @@ import { formatDateTime } from '@/shared/utils/format/formatDate'
 type NotificationLeadLinkProps = {
   link: string | null
   label: string
+  onNavigate: () => void
 }
 
-function NotificationLeadLink({ link, label }: NotificationLeadLinkProps) {
+function NotificationLeadLink({ link, label, onNavigate }: NotificationLeadLinkProps) {
   if (!link) return null
 
   return (
-    <Link to={link} className="text-xs font-medium text-foreground underline underline-offset-2">
+    <Link
+      to={link}
+      onClick={onNavigate}
+      className="text-xs font-medium text-foreground underline underline-offset-2"
+    >
       {label}
     </Link>
   )
@@ -40,9 +47,14 @@ function NotificationsPopover() {
   const notificationTypeLabels = getNotificationTypeLabels(t)
   const unreadCount = useUnreadNotificationsCount()
   const { notifications, isLoading } = useNotificationList(NOTIFICATION_POPOVER_LIMIT)
+  const [open, setOpen] = useState(false)
+
+  function closePopover() {
+    setOpen(false)
+  }
 
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         render={
           <Button variant="ghost" size="icon" className="relative">
@@ -78,7 +90,11 @@ function NotificationsPopover() {
                 {notificationTypeLabels[notification.type] ?? notification.type}
               </p>
               <p className="truncate text-sm font-medium">{notification.title}</p>
-              <NotificationLeadLink link={getNotificationLink(notification)} label={t('notificationsPopover.openLead')} />
+              <NotificationLeadLink
+                onNavigate={closePopover}
+                link={getNotificationLink(notification)}
+                label={t(`notificationsPopover.${getNotificationLinkLabelKey(notification)}`)}
+              />
               <p className="text-[11px] text-muted-foreground">
                 {formatDateTime(notification.createdAt)}
               </p>
@@ -86,7 +102,13 @@ function NotificationsPopover() {
           ))}
         </div>
 
-        <Button variant="ghost" size="sm" className="w-full" nativeButton={false} render={<Link to={`${CRM_BASE_PATH}/notifiche`} />}>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="w-full"
+          nativeButton={false}
+          render={<Link to={`${CRM_BASE_PATH}/notifiche`} onClick={closePopover} />}
+        >
           {t('notificationsPopover.viewAll')}
           <ArrowRightIcon data-icon="inline-end" />
         </Button>

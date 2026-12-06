@@ -24,4 +24,6 @@ export type PurchaseProposalFilter1FieldsOneOf = {
   buyerId?: boolean;
   leadId?: boolean;
   createdById?: boolean;
+  lastChangedAt?: boolean;
+  lastChangedById?: boolean;
 };

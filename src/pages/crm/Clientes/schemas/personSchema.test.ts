@@ -6,7 +6,13 @@ const t = i18n.getFixedT('it', 'clientes')
 
 describe('T300 espaços extras em nomes', () => {
   const schema = createPersonSchema(t)
-  const base = { role: 'contact', active: true } as const
+  const base = {
+    role: 'contact',
+    personType: 'individual',
+    active: true,
+    consentEmail: true,
+    consentWhatsapp: true,
+  } as const
 
   it('remove espaços das pontas', () => {
     const result = schema.safeParse({ ...base, name: '  Maria   Rossi  ' })

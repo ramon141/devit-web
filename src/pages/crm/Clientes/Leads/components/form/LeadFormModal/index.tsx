@@ -1,16 +1,17 @@
 import { useTranslation } from 'react-i18next'
 import ModalRegister from '@/components/feedback/ModalRegister'
 import FormModalFooter from '@/components/form/FormModalFooter'
-import type { Lead } from '@/api/generated/models'
+import type { LeadWithRelations } from '@/api/generated/models'
 import { useLeadForm } from '@/pages/crm/Clientes/Leads/hooks/form/useLeadForm'
 import LeadFormFields from '@/pages/crm/Clientes/Leads/components/form/LeadFormFields'
 import LeadCriteriaFields from '@/pages/crm/Clientes/Leads/components/form/LeadCriteriaFields'
+import RecordInfo from '@/components/form/RecordInfo'
 import LeadMatchesList from '@/pages/crm/Clientes/Leads/components/matches/LeadMatchesList'
 
 type LeadFormModalProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
-  lead?: Lead | null
+  lead?: LeadWithRelations | null
 }
 
 function LeadFormModal({ open, onOpenChange, lead }: LeadFormModalProps) {
@@ -36,6 +37,8 @@ function LeadFormModal({ open, onOpenChange, lead }: LeadFormModalProps) {
         </div>
 
         {lead?.id && <LeadMatchesList leadId={lead.id} />}
+
+        {lead?.id && <RecordInfo record={lead} />}
 
         <FormModalFooter
           id="modal-btn-actions"

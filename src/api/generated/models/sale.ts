@@ -49,4 +49,8 @@ export interface Sale {
   proposalId?: string | null;
   /** @nullable */
   createdById?: string | null;
+  /** @nullable */
+  lastChangedAt?: string | null;
+  /** @nullable */
+  lastChangedById?: string | null;
 }

@@ -112,10 +112,14 @@ describe('Notifiche', () => {
     expect(await screen.findByText('Nuova richiesta da Mario')).toBeInTheDocument()
     expect(screen.getByText('Villa di nuovo disponibile')).toBeInTheDocument()
 
-    const links = screen.getAllByRole('link', { name: 'Apri richiesta' })
-
-    expect(links[0]).toHaveAttribute('href', '/gestionale/clienti/richieste?leadId=lead-42')
-    expect(links[1]).toHaveAttribute('href', '/gestionale/proprieta/prop-77')
+    expect(screen.getByRole('link', { name: 'Apri richiesta' })).toHaveAttribute(
+      'href',
+      '/gestionale/clienti/richieste?leadId=lead-42',
+    )
+    expect(screen.getByRole('link', { name: 'Apri immobile' })).toHaveAttribute(
+      'href',
+      '/gestionale/proprieta/prop-77',
+    )
   })
 
   it('T271 notificação sem vínculo aparece sem link e sem erro', async () => {

@@ -11,6 +11,7 @@ export type LeadIncludeFilterItemsRelation = typeof LeadIncludeFilterItemsRelati
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare
 export const LeadIncludeFilterItemsRelation = {
+  lastChangedBy: 'lastChangedBy',
   category: 'category',
   assignedTo: 'assignedTo',
   leadProperties: 'leadProperties',

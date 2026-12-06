@@ -4,6 +4,7 @@ import { FileTextIcon, HistoryIcon, HomeIcon, WalletIcon } from 'lucide-react'
 import ModalRegister from '@/components/feedback/ModalRegister'
 import FormModalFooter from '@/components/form/FormModalFooter'
 import { Tabs, TabsContent } from '@/components/ui/display/tabs'
+import RecordInfo from '@/components/form/RecordInfo'
 import Stepper from '@/components/form/Stepper'
 import type { SaleWithRelations } from '@/api/generated/models'
 import { useSaleForm } from '@/pages/Operazioni/Vendite/hooks/useSaleForm'
@@ -72,6 +73,8 @@ function SaleFormModal({ open, onOpenChange, sale, tourActiveTab }: SaleFormModa
           <TabsContent id="modal-vendite-tab-pagamento" value="pagamento">
             <SalePaymentStepFields form={form} />
           </TabsContent>
+
+          {sale?.id && isDataStep && <RecordInfo record={sale} />}
 
           {isDataStep && (
             <FormModalFooter

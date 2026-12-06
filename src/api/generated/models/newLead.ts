@@ -12,7 +12,7 @@ import type { NewLeadRequestType } from './newLeadRequestType';
 import type { NewLeadAssignedReception } from './newLeadAssignedReception';
 
 /**
- * (tsType: Omit<Lead, 'id' | 'createdAt' | 'updatedAt'>, schemaOptions: { title: 'NewLead', exclude: [ 'id', 'createdAt', 'updatedAt' ] })
+ * (tsType: Omit<Lead, 'id' | 'createdAt' | 'updatedAt' | 'lastChangedAt' | 'lastChangedById'>, schemaOptions: { title: 'NewLead', exclude: [ 'id', 'createdAt', 'updatedAt', 'lastChangedAt', 'lastChangedById' ] })
  */
 export interface NewLead {
   /** @nullable */

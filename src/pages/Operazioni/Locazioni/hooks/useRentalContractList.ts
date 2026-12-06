@@ -7,6 +7,7 @@ import {
 import { useListPagination } from '@/shared/hooks/ui/useListPagination'
 import { useBrokerListParams } from '@/shared/hooks/search/useBrokerListParams'
 import { toLikePattern } from '@/shared/utils/text/toLikePattern'
+import { recordOrderToFilter, type RecordOrderBy } from '@/shared/utils/record/recordDates'
 
 export type RentalContractFiltersValues = {
   situation: string
@@ -18,6 +19,8 @@ export type RentalContractFiltersValues = {
   startDateFrom: string
   startDateTo: string
   onlyMine: boolean
+  // vazio = ordem padrão (início do contrato, mais recente primeiro)
+  orderBy: RecordOrderBy | ''
 }
 
 export const emptyRentalContractFilters: RentalContractFiltersValues = {
@@ -30,6 +33,7 @@ export const emptyRentalContractFilters: RentalContractFiltersValues = {
   startDateFrom: '',
   startDateTo: '',
   onlyMine: false,
+  orderBy: '',
 }
 
 function buildWhere(search: string, filters: RentalContractFiltersValues) {
@@ -68,10 +72,11 @@ export function useRentalContractList() {
         { relation: 'property', scope: { include: [{ relation: 'responsibleBroker' }] } },
         { relation: 'tenant' },
         { relation: 'owner' },
+        { relation: 'lastChangedBy' },
         { relation: 'rentalContractOwners', scope: { include: [{ relation: 'person' }] } },
         { relation: 'rentalContractTenants', scope: { include: [{ relation: 'person' }] } },
       ],
-      order: ['startDate DESC'],
+      order: filters.orderBy ? recordOrderToFilter(filters.orderBy) : ['startDate DESC'],
       limit: pageSize,
       skip,
     },

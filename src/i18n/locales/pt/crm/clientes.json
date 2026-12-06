@@ -32,7 +32,14 @@
     "phoneInvalid": "Número de telefone inválido",
     "birthDateFuture": "A data de nascimento não pode estar no futuro",
     "birthDateImplausible": "A data de nascimento deve ser a partir de {{year}}",
-    "postalCodeInvalid": "O CEP deve conter apenas números (4-10 dígitos)"
+    "postalCodeInvalid": "O CEP deve conter apenas números (4-10 dígitos)",
+    "lastNameMax": "Máximo de 150 caracteres",
+    "personTypeRequired": "Selecione o tipo de pessoa",
+    "pecInvalid": "PEC inválida",
+    "websiteInvalid": "Endereço do site inválido",
+    "websiteMax": "Máximo de 255 caracteres",
+    "professionMax": "Máximo de 150 caracteres",
+    "nicknameMax": "Máximo de 150 caracteres"
   },
   "personFormSections": {
     "identity": "Identificação",
@@ -40,7 +47,8 @@
     "document": "Documento",
     "origin": "Origem e responsável",
     "address": "Endereço",
-    "extra": "Informações adicionais"
+    "extra": "Informações adicionais",
+    "consent": "Consentimento"
   },
   "personFormFields": {
     "responsibleBroker": "Corretor responsável",
@@ -78,7 +86,23 @@
     "neighborhoodPlaceholder": "Selecione um bairro",
     "neighborhoodSearchPlaceholder": "Buscar bairro",
     "complement": "Complemento",
-    "complementPlaceholder": "Andar 3, apto 2"
+    "complementPlaceholder": "Andar 3, apto 2",
+    "lastName": "Sobrenome",
+    "lastNamePlaceholder": "Rossi",
+    "personType": "Tipo de pessoa",
+    "ageRange": "Faixa etária",
+    "ageRangePlaceholder": "Selecione a faixa etária",
+    "profession": "Profissão",
+    "professionPlaceholder": "Engenheiro",
+    "pec": "PEC",
+    "pecPlaceholder": "mario@pec.it",
+    "tertiaryPhone": "Terceiro telefone",
+    "website": "Website",
+    "websitePlaceholder": "https://www.exemplo.it",
+    "consentEmail": "Autoriza e-mail",
+    "consentWhatsapp": "Autoriza WhatsApp",
+    "nickname": "Apelido",
+    "nicknamePlaceholder": "Mário"
   },
   "personFormModal": {
     "editTitle": "Editar cliente",
@@ -115,6 +139,7 @@
     "pendingCreate": "Criando cliente...",
     "successUpdate": "Cliente atualizado com sucesso!",
     "successCreate": "Cliente criado com sucesso!",
+    "successConsentsFailed": "Cliente salvo, mas não foi possível atualizar os consentimentos. Tente novamente.",
     "error": "Erro ao salvar o cliente"
   },
   "useDeletePerson": {
@@ -813,5 +838,16 @@
     "pending": "Excluindo o feedback...",
     "success": "Feedback excluído",
     "error": "Não foi possível excluir o feedback"
+  },
+  "personTypeOptions": {
+    "individual": "Pessoa física",
+    "legal_entity": "Pessoa jurídica"
+  },
+  "personAgeRangeOptions": {
+    "under_30": "Até 29 anos",
+    "30_44": "30 a 44 anos",
+    "45_59": "45 a 59 anos",
+    "60_74": "60 a 74 anos",
+    "75_plus": "75 anos ou mais"
   }
 }

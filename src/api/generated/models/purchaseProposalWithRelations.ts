@@ -56,11 +56,16 @@ export interface PurchaseProposalWithRelations {
   leadId?: string | null;
   /** @nullable */
   createdById?: string | null;
+  /** @nullable */
+  lastChangedAt?: string | null;
+  /** @nullable */
+  lastChangedById?: string | null;
   property?: Property;
   foreignKey?: unknown;
   buyer?: Person;
   lead?: Lead;
   createdBy?: User;
+  lastChangedBy?: User;
   sale?: Sale;
   attachments?: PurchaseProposalAttachment[];
   proposalBuyers?: PurchaseProposalBuyer[];

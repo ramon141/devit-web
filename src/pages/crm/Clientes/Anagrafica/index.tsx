@@ -11,6 +11,7 @@ import TourFab from '@/components/feedback/TourFab'
 import type { PersonWithRelations } from '@/api/generated/models'
 import { usePersonList } from '@/pages/crm/Clientes/hooks/usePersonList'
 import { getPersonRoleOptions } from '@/pages/crm/Clientes/schemas/personSchema'
+import { getRecordOrderOptions } from '@/shared/utils/record/recordOrderOptions'
 import { useEditModalState } from '@/shared/hooks/ui/useEditModalState'
 import { useClientiTour, MODAL_TOUR_START_STEP } from '@/pages/crm/Clientes/hooks/useClientiTour'
 import { useTourModalSync } from '@/shared/hooks/tour/useTourModalSync'
@@ -19,6 +20,7 @@ import PersonFormModal from '@/pages/crm/Clientes/components/PersonFormModal'
 
 function Anagrafica() {
   const { t } = useTranslation('clientes')
+  const { t: tCommon } = useTranslation('common')
   const {
     people,
     where,
@@ -31,6 +33,8 @@ function Anagrafica() {
     onSearchChange,
     roleFilter,
     setRoleFilter,
+    orderBy,
+    setOrderBy,
   } = usePersonList()
   const { open, setOpen, editing, openNew, openEdit } = useEditModalState<PersonWithRelations>()
   const { run, stepIndex, tourKey, steps, handleJoyrideCallback, startTour, stopTour } =
@@ -79,15 +83,28 @@ function Anagrafica() {
         searchWrapperId="clienti-search-filter"
         newButtonId="clienti-new-btn"
         filters={
-          <div className="w-full sm:w-48">
-            <FormFieldWrapper id="clienti-role-filter" label={t('anagrafica.roleFilterLabel')}>
-              <SelectField
-                value={roleFilter}
-                onValueChange={setRoleFilter}
-                options={getPersonRoleOptions(t)}
-                placeholder={t('anagrafica.roleFilterAll')}
-              />
-            </FormFieldWrapper>
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+            <div className="w-full sm:w-48">
+              <FormFieldWrapper id="clienti-role-filter" label={t('anagrafica.roleFilterLabel')}>
+                <SelectField
+                  value={roleFilter}
+                  onValueChange={setRoleFilter}
+                  options={getPersonRoleOptions(t)}
+                  placeholder={t('anagrafica.roleFilterAll')}
+                />
+              </FormFieldWrapper>
+            </div>
+
+            <div className="w-full sm:w-56">
+              <FormFieldWrapper id="clienti-order-filter" label={tCommon('recordOrderBy.label')}>
+                <SelectField
+                  value={orderBy}
+                  onValueChange={setOrderBy}
+                  options={getRecordOrderOptions(tCommon)}
+                  clearable={false}
+                />
+              </FormFieldWrapper>
+            </div>
           </div>
         }
       />

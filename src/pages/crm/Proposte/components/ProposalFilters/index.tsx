@@ -9,6 +9,7 @@ import { PersonSelect, PropertySelect } from '@/components/fields/RemoteSelects'
 import FormFieldWrapper from '@/components/form/FormFieldWrapper'
 import BrokerCodeFilter from '@/components/fields/BrokerCodeFilter'
 import { getProposalStatusOptions } from '@/pages/crm/Proposte/schemas/proposalSchema'
+import { getRecordOrderOptions } from '@/shared/utils/record/recordOrderOptions'
 import type { ProposalFiltersValues } from '@/pages/crm/Proposte/hooks/useProposalList'
 
 type ProposalFiltersProps = {
@@ -18,6 +19,7 @@ type ProposalFiltersProps = {
 
 function ProposalFilters({ filters, onChange }: ProposalFiltersProps) {
   const { t } = useTranslation('proposte')
+  const { t: tCommon } = useTranslation('common')
   const financedOptions = [
     { value: 'true', label: t('filters.financedYes') },
     { value: 'false', label: t('filters.financedNo') },
@@ -76,6 +78,15 @@ function ProposalFilters({ filters, onChange }: ProposalFiltersProps) {
         to={filters.proposalDateTo}
         onChange={(from, to) => update({ proposalDateFrom: from, proposalDateTo: to })}
       />
+
+      <FormFieldWrapper id="proposte-order-filter" label={tCommon('recordOrderBy.label')}>
+        <SelectField
+          value={filters.orderBy}
+          onValueChange={(value) => update({ orderBy: value as ProposalFiltersValues['orderBy'] })}
+          options={getRecordOrderOptions(tCommon)}
+          placeholder={tCommon('recordOrderBy.default')}
+        />
+      </FormFieldWrapper>
 
       <Label id="proposte-onlyMine-filter" className={cn(toggleBoxEndClass, 'col-span-2')}>
         <Checkbox

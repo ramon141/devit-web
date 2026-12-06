@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ModalRegister from '@/components/feedback/ModalRegister'
+import RecordInfo from '@/components/form/RecordInfo'
 import FormModalFooter from '@/components/form/FormModalFooter'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/display/tabs'
 import type { RentalContractWithRelations } from '@/api/generated/models'
@@ -57,6 +58,8 @@ function RentalFormModal({ open, onOpenChange, contract, tourActiveTab }: Rental
               tenantIds={tenantIds}
               setTenantIds={setTenantIds}
             />
+
+            {contract?.id && <RecordInfo record={contract} />}
 
             <FormModalFooter
               id="modal-btn-actions"

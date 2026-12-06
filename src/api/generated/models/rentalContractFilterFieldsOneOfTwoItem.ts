@@ -31,4 +31,6 @@ export const RentalContractFilterFieldsOneOfTwoItem = {
   tenantId: 'tenantId',
   ownerId: 'ownerId',
   createdById: 'createdById',
+  lastChangedAt: 'lastChangedAt',
+  lastChangedById: 'lastChangedById',
 } as const;

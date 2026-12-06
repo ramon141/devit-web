@@ -6,6 +6,7 @@ import {
   FileTextIcon,
   HistoryIcon,
   HomeIcon,
+  HourglassIcon,
   ImageIcon,
   ListChecksIcon,
   MapPinIcon,
@@ -39,7 +40,8 @@ export function getPropertySteps(t: TFunction<'imoveis'>): PropertyStep[] {
     { value: 'terreno', label: t('formFields.steps.land'), step: 10, icon: SproutIcon, requiresId: false },
     { value: 'tasse', label: t('formFields.steps.taxes'), step: 11, icon: ReceiptIcon, requiresId: false },
     { value: 'trasferimento', label: t('formFields.steps.transfer'), step: 12, icon: ArrowRightLeftIcon, requiresId: true },
-    { value: 'storico', label: t('formFields.steps.history'), step: 13, icon: HistoryIcon, requiresId: true },
+    { value: 'attesa', label: t('formFields.steps.waitlist'), step: 13, icon: HourglassIcon, requiresId: true },
+    { value: 'storico', label: t('formFields.steps.history'), step: 14, icon: HistoryIcon, requiresId: true },
   ]
 }
 

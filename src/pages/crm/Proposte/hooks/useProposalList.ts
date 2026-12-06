@@ -7,6 +7,7 @@ import {
 import { useListPagination } from '@/shared/hooks/ui/useListPagination'
 import { useBrokerListParams } from '@/shared/hooks/search/useBrokerListParams'
 import { toLikePattern } from '@/shared/utils/text/toLikePattern'
+import { recordOrderToFilter, type RecordOrderBy } from '@/shared/utils/record/recordDates'
 
 export type ProposalFiltersValues = {
   status: string
@@ -17,6 +18,8 @@ export type ProposalFiltersValues = {
   proposalDateFrom: string
   proposalDateTo: string
   onlyMine: boolean
+  // vazio = ordem padrão (data da proposta, mais recente primeiro)
+  orderBy: RecordOrderBy | ''
 }
 
 export const emptyProposalFilters: ProposalFiltersValues = {
@@ -28,6 +31,7 @@ export const emptyProposalFilters: ProposalFiltersValues = {
   proposalDateFrom: '',
   proposalDateTo: '',
   onlyMine: false,
+  orderBy: '',
 }
 
 function buildWhere(search: string, filters: ProposalFiltersValues) {
@@ -63,9 +67,12 @@ export function useProposalList() {
         { relation: 'property', scope: { include: [{ relation: 'responsibleBroker' }] } },
         { relation: 'buyer' },
         { relation: 'createdBy' },
+        { relation: 'lastChangedBy' },
         { relation: 'sale' },
       ],
-      order: ['proposalDate DESC'],
+      order: filters.orderBy
+        ? recordOrderToFilter(filters.orderBy)
+        : ['proposalDate DESC', 'id ASC'],
       limit: pageSize,
       skip,
     },

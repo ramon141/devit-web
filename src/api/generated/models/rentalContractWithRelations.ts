@@ -76,11 +76,16 @@ export interface RentalContractWithRelations {
   ownerId: string;
   /** @nullable */
   createdById?: string | null;
+  /** @nullable */
+  lastChangedAt?: string | null;
+  /** @nullable */
+  lastChangedById?: string | null;
   property?: Property;
   foreignKey?: unknown;
   tenant?: Person;
   owner?: Person;
   createdBy?: User;
+  lastChangedBy?: User;
   contractAttachments?: ContractAttachment[];
   contractRenewals?: ContractRenewal[];
   contractTermination?: ContractTermination;

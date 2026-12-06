@@ -64,4 +64,8 @@ export interface RentalContract {
   ownerId: string;
   /** @nullable */
   createdById?: string | null;
+  /** @nullable */
+  lastChangedAt?: string | null;
+  /** @nullable */
+  lastChangedById?: string | null;
 }

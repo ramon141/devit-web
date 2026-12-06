@@ -5,6 +5,7 @@ import type { PurchaseProposalWithRelations } from '@/api/generated/models'
 import { getProposalStatusOptions } from '@/pages/crm/Proposte/schemas/proposalSchema'
 import { formatAmount } from '@/shared/utils/format/formatAmount'
 import { formatDate } from '@/shared/utils/format/formatDate'
+import { buildRecordDateColumns } from '@/components/list/recordDateColumns'
 import { getOptionLabel } from '@/shared/utils/convert/getOptionLabel'
 import ProposalTableActions from '@/pages/crm/Proposte/components/ProposalTable/components/ProposalTableColumns/components/ProposalTableActions'
 import { PropertyBrokerChip } from '@/components/fields/BrokerChip'
@@ -52,6 +53,7 @@ export function buildProposalTableColumns({
       cell: (proposal) => <PropertyBrokerChip property={proposal.property} />,
     },
     { header: t('tableColumns.createdBy'), cell: (proposal) => proposal.createdBy?.fullName ?? '—' },
+    ...buildRecordDateColumns<PurchaseProposalWithRelations>(t),
     {
       header: t('tableColumns.notes'),
       cell: (proposal) => (

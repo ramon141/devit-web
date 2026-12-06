@@ -55,6 +55,7 @@ export function useLeadBoard() {
       order: ['createdAt DESC'],
       include: [
         { relation: 'category' },
+        { relation: 'lastChangedBy' },
         { relation: 'leadNeighborhoods', scope: { include: [{ relation: 'neighborhood' }] } },
       ],
     },

@@ -6,6 +6,8 @@
  * OpenAPI spec version: 0.0.1
  */
 import type { NewPersonRole } from './newPersonRole';
+import type { NewPersonPersonType } from './newPersonPersonType';
+import type { NewPersonAgeRange } from './newPersonAgeRange';
 import type { NewPersonAcquisitionSource } from './newPersonAcquisitionSource';
 import type { NewPersonPhoto } from './newPersonPhoto';
 import type { NewPersonAttachmentsItem } from './newPersonAttachmentsItem';
@@ -26,6 +28,11 @@ export interface NewPerson {
    * @nullable
    */
   lastName?: string | null;
+  /**
+   * @maxLength 150
+   * @nullable
+   */
+  nickname?: string | null;
   role: NewPersonRole;
   /**
    * @maxLength 255
@@ -42,6 +49,30 @@ export interface NewPerson {
    * @nullable
    */
   secondaryPhone?: string | null;
+  /**
+   * @maxLength 30
+   * @nullable
+   */
+  tertiaryPhone?: string | null;
+  /**
+   * @maxLength 255
+   * @nullable
+   */
+  pec?: string | null;
+  /**
+   * @maxLength 255
+   * @nullable
+   */
+  website?: string | null;
+  /**
+   * @maxLength 150
+   * @nullable
+   */
+  profession?: string | null;
+  /** @nullable */
+  personType?: NewPersonPersonType;
+  /** @nullable */
+  ageRange?: NewPersonAgeRange;
   /**
    * @maxLength 30
    * @nullable

@@ -249,11 +249,21 @@ export const calendarEventControllerCreateBodyNewClientsItemNameMax = 150;
 
 export const calendarEventControllerCreateBodyNewClientsItemLastNameMax = 150;
 
+export const calendarEventControllerCreateBodyNewClientsItemNicknameMax = 150;
+
 export const calendarEventControllerCreateBodyNewClientsItemEmailMax = 255;
 
 export const calendarEventControllerCreateBodyNewClientsItemPhoneMax = 30;
 
 export const calendarEventControllerCreateBodyNewClientsItemSecondaryPhoneMax = 30;
+
+export const calendarEventControllerCreateBodyNewClientsItemTertiaryPhoneMax = 30;
+
+export const calendarEventControllerCreateBodyNewClientsItemPecMax = 255;
+
+export const calendarEventControllerCreateBodyNewClientsItemWebsiteMax = 255;
+
+export const calendarEventControllerCreateBodyNewClientsItemProfessionMax = 150;
 
 export const calendarEventControllerCreateBodyNewClientsItemDocumentTypeMax = 30;
 
@@ -304,15 +314,24 @@ export const calendarEventControllerCreateBody = zod.strictObject({
   "newClients": zod.array(zod.strictObject({
   "name": zod.string().min(1).max(calendarEventControllerCreateBodyNewClientsItemNameMax),
   "lastName": zod.string().max(calendarEventControllerCreateBodyNewClientsItemLastNameMax).nullish(),
+  "nickname": zod.string().max(calendarEventControllerCreateBodyNewClientsItemNicknameMax).nullish(),
   "role": zod.enum(['owner', 'tenant', 'buyer', 'guarantor', 'contact', 'supplier']),
   "email": zod.email().max(calendarEventControllerCreateBodyNewClientsItemEmailMax).nullish(),
   "phone": zod.string().max(calendarEventControllerCreateBodyNewClientsItemPhoneMax).nullish(),
   "secondaryPhone": zod.string().max(calendarEventControllerCreateBodyNewClientsItemSecondaryPhoneMax).nullish(),
+  "tertiaryPhone": zod.string().max(calendarEventControllerCreateBodyNewClientsItemTertiaryPhoneMax).nullish(),
+  "pec": zod.email().max(calendarEventControllerCreateBodyNewClientsItemPecMax).nullish(),
+  "website": zod.string().max(calendarEventControllerCreateBodyNewClientsItemWebsiteMax).nullish(),
+  "profession": zod.string().max(calendarEventControllerCreateBodyNewClientsItemProfessionMax).nullish(),
+  "personType": zod.union([zod.literal('individual'),zod.literal('legal_entity'),zod.literal(null)]).nullish(),
+  "ageRange": zod.union([zod.literal('under_30'),zod.literal('30_44'),zod.literal('45_59'),zod.literal('60_74'),zod.literal('75_plus'),zod.literal(null)]).nullish(),
   "documentType": zod.string().max(calendarEventControllerCreateBodyNewClientsItemDocumentTypeMax).nullish(),
   "acquisitionSource": zod.union([zod.literal('listing'),zod.literal('social_media'),zod.literal('referral'),zod.literal('other'),zod.literal(null)]).nullish(),
   "acquisitionSourceOther": zod.string().max(calendarEventControllerCreateBodyNewClientsItemAcquisitionSourceOtherMax).nullish(),
   "documentNumber": zod.string().max(calendarEventControllerCreateBodyNewClientsItemDocumentNumberMax).nullish(),
   "notes": zod.string().nullish(),
+  "lastChangedAt": zod.iso.datetime({}).nullish(),
+  "lastChangedById": zod.string().nullish(),
   "responsibleBrokerId": zod.string().nullish()
 }).describe('(tsType: Omit<Person, \'id\' | \'externalId\' | \'birthDate\' | \'active\' | \'createdAt\' | \'updatedAt\' | \'addressId\' | \'createdById\' | \'photoId\'>, schemaOptions: { title: \'NewCalendarEventClient\', exclude: [ \'id\', \'externalId\', \'birthDate\', \'active\', \'createdAt\', \'updatedAt\', \'addressId\', \'createdById\', \'photoId\' ] })')).optional().describe('Clientes novos a cadastrar e vincular como participantes do compromisso')
 })
@@ -597,7 +616,7 @@ export const leadControllerUpdateByIdBody = zod.strictObject({
   "assignedToId": zod.string().nullish(),
   "assignedReception": zod.union([zod.literal('naples'),zod.literal('portici'),zod.literal(null)]).nullish(),
   "marketingOptOutAt": zod.iso.datetime({}).nullish()
-}).describe('(tsType: Omit<Partial<Lead>, \'createdAt\' | \'updatedAt\'>, schemaOptions: { partial: true, exclude: [ \'createdAt\', \'updatedAt\' ] })')
+}).describe('(tsType: Omit<Partial<Lead>, \'createdAt\' | \'updatedAt\' | \'lastChangedAt\' | \'lastChangedById\'>, schemaOptions: { partial: true, exclude: [ \'createdAt\', \'updatedAt\', \'lastChangedAt\', \'lastChangedById\' ] })')
 
 
 /**
@@ -703,7 +722,7 @@ export const leadControllerCreateBody = zod.strictObject({
   "assignedToId": zod.string().nullish(),
   "assignedReception": zod.union([zod.literal('naples'),zod.literal('portici'),zod.literal(null)]).nullish(),
   "marketingOptOutAt": zod.iso.datetime({}).nullish()
-}).describe('(tsType: Omit<Lead, \'id\' | \'createdAt\' | \'updatedAt\'>, schemaOptions: { title: \'NewLead\', exclude: [ \'id\', \'createdAt\', \'updatedAt\' ] })')
+}).describe('(tsType: Omit<Lead, \'id\' | \'createdAt\' | \'updatedAt\' | \'lastChangedAt\' | \'lastChangedById\'>, schemaOptions: { title: \'NewLead\', exclude: [ \'id\', \'createdAt\', \'updatedAt\', \'lastChangedAt\', \'lastChangedById\' ] })')
 
 
 /**
@@ -803,7 +822,7 @@ export const notificationControllerUpdateByIdBodyEntityTypeMax = 40;
 
 export const notificationControllerUpdateByIdBody = zod.strictObject({
   "id": zod.string().optional(),
-  "type": zod.enum(['new_lead', 'contract_expiring_soon', 'contract_expired', 'proposal_received', 'sale_completed', 'event_reminder', 'property_match', 'property_available_again']).optional(),
+  "type": zod.enum(['new_lead', 'contract_expiring_soon', 'contract_expired', 'proposal_received', 'sale_completed', 'event_reminder', 'property_match', 'property_available_again', 'property_waitlist_turn']).optional(),
   "title": zod.string().min(1).max(notificationControllerUpdateByIdBodyTitleMax).optional(),
   "message": zod.string().nullish(),
   "entityType": zod.string().max(notificationControllerUpdateByIdBodyEntityTypeMax).nullish(),
@@ -825,11 +844,21 @@ export const personControllerUpdateByIdBodyNameMax = 150;
 
 export const personControllerUpdateByIdBodyLastNameMax = 150;
 
+export const personControllerUpdateByIdBodyNicknameMax = 150;
+
 export const personControllerUpdateByIdBodyEmailMax = 255;
 
 export const personControllerUpdateByIdBodyPhoneMax = 30;
 
 export const personControllerUpdateByIdBodySecondaryPhoneMax = 30;
+
+export const personControllerUpdateByIdBodyTertiaryPhoneMax = 30;
+
+export const personControllerUpdateByIdBodyPecMax = 255;
+
+export const personControllerUpdateByIdBodyWebsiteMax = 255;
+
+export const personControllerUpdateByIdBodyProfessionMax = 150;
 
 export const personControllerUpdateByIdBodyDocumentTypeMax = 30;
 
@@ -844,10 +873,17 @@ export const personControllerUpdateByIdBody = zod.strictObject({
   "externalId": zod.string().max(personControllerUpdateByIdBodyExternalIdMax).nullish(),
   "name": zod.string().min(1).max(personControllerUpdateByIdBodyNameMax).optional(),
   "lastName": zod.string().max(personControllerUpdateByIdBodyLastNameMax).nullish(),
+  "nickname": zod.string().max(personControllerUpdateByIdBodyNicknameMax).nullish(),
   "role": zod.enum(['owner', 'tenant', 'buyer', 'guarantor', 'contact', 'supplier']).optional(),
   "email": zod.email().max(personControllerUpdateByIdBodyEmailMax).nullish(),
   "phone": zod.string().max(personControllerUpdateByIdBodyPhoneMax).nullish(),
   "secondaryPhone": zod.string().max(personControllerUpdateByIdBodySecondaryPhoneMax).nullish(),
+  "tertiaryPhone": zod.string().max(personControllerUpdateByIdBodyTertiaryPhoneMax).nullish(),
+  "pec": zod.email().max(personControllerUpdateByIdBodyPecMax).nullish(),
+  "website": zod.string().max(personControllerUpdateByIdBodyWebsiteMax).nullish(),
+  "profession": zod.string().max(personControllerUpdateByIdBodyProfessionMax).nullish(),
+  "personType": zod.union([zod.literal('individual'),zod.literal('legal_entity'),zod.literal(null)]).nullish(),
+  "ageRange": zod.union([zod.literal('under_30'),zod.literal('30_44'),zod.literal('45_59'),zod.literal('60_74'),zod.literal('75_plus'),zod.literal(null)]).nullish(),
   "documentType": zod.string().max(personControllerUpdateByIdBodyDocumentTypeMax).nullish(),
   "acquisitionSource": zod.union([zod.literal('listing'),zod.literal('social_media'),zod.literal('referral'),zod.literal('other'),zod.literal(null)]).nullish(),
   "acquisitionSourceOther": zod.string().max(personControllerUpdateByIdBodyAcquisitionSourceOtherMax).nullish(),
@@ -881,11 +917,21 @@ export const personControllerCreateBodyNameMax = 150;
 
 export const personControllerCreateBodyLastNameMax = 150;
 
+export const personControllerCreateBodyNicknameMax = 150;
+
 export const personControllerCreateBodyEmailMax = 255;
 
 export const personControllerCreateBodyPhoneMax = 30;
 
 export const personControllerCreateBodySecondaryPhoneMax = 30;
+
+export const personControllerCreateBodyTertiaryPhoneMax = 30;
+
+export const personControllerCreateBodyPecMax = 255;
+
+export const personControllerCreateBodyWebsiteMax = 255;
+
+export const personControllerCreateBodyProfessionMax = 150;
 
 export const personControllerCreateBodyDocumentTypeMax = 30;
 
@@ -899,10 +945,17 @@ export const personControllerCreateBody = zod.strictObject({
   "externalId": zod.string().max(personControllerCreateBodyExternalIdMax).nullish(),
   "name": zod.string().min(1).max(personControllerCreateBodyNameMax),
   "lastName": zod.string().max(personControllerCreateBodyLastNameMax).nullish(),
+  "nickname": zod.string().max(personControllerCreateBodyNicknameMax).nullish(),
   "role": zod.enum(['owner', 'tenant', 'buyer', 'guarantor', 'contact', 'supplier']),
   "email": zod.email().max(personControllerCreateBodyEmailMax).nullish(),
   "phone": zod.string().max(personControllerCreateBodyPhoneMax).nullish(),
   "secondaryPhone": zod.string().max(personControllerCreateBodySecondaryPhoneMax).nullish(),
+  "tertiaryPhone": zod.string().max(personControllerCreateBodyTertiaryPhoneMax).nullish(),
+  "pec": zod.email().max(personControllerCreateBodyPecMax).nullish(),
+  "website": zod.string().max(personControllerCreateBodyWebsiteMax).nullish(),
+  "profession": zod.string().max(personControllerCreateBodyProfessionMax).nullish(),
+  "personType": zod.union([zod.literal('individual'),zod.literal('legal_entity'),zod.literal(null)]).nullish(),
+  "ageRange": zod.union([zod.literal('under_30'),zod.literal('30_44'),zod.literal('45_59'),zod.literal('60_74'),zod.literal('75_plus'),zod.literal(null)]).nullish(),
   "documentType": zod.string().max(personControllerCreateBodyDocumentTypeMax).nullish(),
   "acquisitionSource": zod.union([zod.literal('listing'),zod.literal('social_media'),zod.literal('referral'),zod.literal('other'),zod.literal(null)]).nullish(),
   "acquisitionSourceOther": zod.string().max(personControllerCreateBodyAcquisitionSourceOtherMax).nullish(),
@@ -988,6 +1041,34 @@ export const propertyBrokerControllerTransferBody = zod.strictObject({
   "newBrokerId": zod.string().describe('Id do novo corretor responsável'),
   "reason": zod.string().min(propertyBrokerControllerTransferBodyReasonMin).max(propertyBrokerControllerTransferBodyReasonMax).describe('Motivo da troca (obrigatório)')
 })
+
+
+/**
+ * @summary Edita a observação ou reordena a entrada
+ */
+export const propertyWaitlistControllerUpdateBodyNotesMax = 1000;
+
+
+
+
+export const propertyWaitlistControllerUpdateBody = zod.strictObject({
+  "notes": zod.string().max(propertyWaitlistControllerUpdateBodyNotesMax).nullish(),
+  "position": zod.number().min(1).optional().describe('Nova posição na fila (1 = primeiro)')
+})
+
+
+/**
+ * @summary Adiciona um cliente ou uma richiesta ao fim da fila
+ */
+export const propertyWaitlistControllerCreateBodyNotesMax = 1000;
+
+
+
+export const propertyWaitlistControllerCreateBody = zod.strictObject({
+  "leadId": zod.string().optional(),
+  "personId": zod.string().optional(),
+  "notes": zod.string().max(propertyWaitlistControllerCreateBodyNotesMax).optional()
+}).describe('Informe leadId OU personId (nunca os dois)')
 
 
 /**

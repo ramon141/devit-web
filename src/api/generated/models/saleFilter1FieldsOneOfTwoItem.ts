@@ -28,4 +28,6 @@ export const SaleFilter1FieldsOneOfTwoItem = {
   sellerId: 'sellerId',
   proposalId: 'proposalId',
   createdById: 'createdById',
+  lastChangedAt: 'lastChangedAt',
+  lastChangedById: 'lastChangedById',
 } as const;

@@ -8,6 +8,7 @@ import {
   personToFormValues,
   emptyPersonValues,
 } from '@/pages/crm/Clientes/hooks/usePersonForm'
+import type { PersonFormValues } from '@/pages/crm/Clientes/schemas/personSchema'
 import PersonFormFields from '@/pages/crm/Clientes/components/PersonFormFields'
 
 type PersonFormModalProps = {
@@ -15,20 +16,34 @@ type PersonFormModalProps = {
   onOpenChange: (open: boolean) => void
   person?: PersonWithRelations | null
   onCreated?: (created: Person) => void
+  defaultRole?: PersonFormValues['role']
 }
 
-function PersonFormModal({ open, onOpenChange, person, onCreated }: PersonFormModalProps) {
+function PersonFormModal({
+  open,
+  onOpenChange,
+  person,
+  onCreated,
+  defaultRole,
+}: PersonFormModalProps) {
   const { t } = useTranslation('clientes')
   const { form, isSubmitting, onSubmit } = usePersonForm({
     person,
     onSaved: () => onOpenChange(false),
     onCreated,
+    defaultRole,
   })
 
   useEffect(() => {
     // o modal fica montado entre aberturas; sem isso, reabrir
     // "Nuovo cliente" depois de "Annulla" mostrava os dados digitados antes
-    if (open) form.reset(person ? personToFormValues(person) : emptyPersonValues)
+    if (!open) return
+
+    form.reset(
+      person
+        ? personToFormValues(person)
+        : { ...emptyPersonValues, role: defaultRole ?? emptyPersonValues.role },
+    )
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
 

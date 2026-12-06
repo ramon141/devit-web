@@ -5,13 +5,18 @@ import { Input } from '@/components/ui/form/input'
 import FormFieldWrapper from '@/components/form/FormFieldWrapper'
 import FormSection from '@/components/form/FormSection'
 import SelectField from '@/components/fields/SelectField'
-import { getPersonRoleOptions, type PersonFormValues } from '@/pages/crm/Clientes/schemas/personSchema'
+import {
+  getPersonAgeRangeOptions,
+  getPersonRoleOptions,
+  getPersonTypeOptions,
+  type PersonFormValues,
+} from '@/pages/crm/Clientes/schemas/personSchema'
 
 type PersonIdentitySectionProps = {
   form: UseFormReturn<PersonFormValues>
 }
 
-// Nome, papel e data de nascimento
+// Nome, tipo, papel, nascimento, faixa etária, profissão e apelido
 function PersonIdentitySection({ form }: PersonIdentitySectionProps) {
   const { t } = useTranslation('clientes')
   const { register, control } = form
@@ -19,16 +24,41 @@ function PersonIdentitySection({ form }: PersonIdentitySectionProps) {
 
   return (
     <FormSection icon={UserRoundIcon} title={t('personFormSections.identity')}>
-      <div className="sm:col-span-2">
-        <FormFieldWrapper
-          id="modal-field-name"
-          label={t('personFormFields.name')}
-          required
-          error={errors.name?.message}
-        >
-          <Input {...register('name')} placeholder={t('personFormFields.namePlaceholder')} />
-        </FormFieldWrapper>
-      </div>
+      <FormFieldWrapper
+        id="modal-field-name"
+        label={t('personFormFields.name')}
+        required
+        error={errors.name?.message}
+      >
+        <Input {...register('name')} placeholder={t('personFormFields.namePlaceholder')} />
+      </FormFieldWrapper>
+
+      <FormFieldWrapper
+        id="modal-field-lastName"
+        label={t('personFormFields.lastName')}
+        error={errors.lastName?.message}
+      >
+        <Input {...register('lastName')} placeholder={t('personFormFields.lastNamePlaceholder')} />
+      </FormFieldWrapper>
+
+      <FormFieldWrapper
+        id="modal-field-personType"
+        label={t('personFormFields.personType')}
+        required
+        error={errors.personType?.message}
+      >
+        <Controller
+          control={control}
+          name="personType"
+          render={({ field }) => (
+            <SelectField
+              value={field.value}
+              onValueChange={field.onChange}
+              options={getPersonTypeOptions(t)}
+            />
+          )}
+        />
+      </FormFieldWrapper>
 
       <FormFieldWrapper
         id="modal-field-role"
@@ -55,6 +85,44 @@ function PersonIdentitySection({ form }: PersonIdentitySectionProps) {
         error={errors.birthDate?.message}
       >
         <Input {...register('birthDate')} type="date" />
+      </FormFieldWrapper>
+
+      <FormFieldWrapper
+        id="modal-field-ageRange"
+        label={t('personFormFields.ageRange')}
+        error={errors.ageRange?.message}
+      >
+        <Controller
+          control={control}
+          name="ageRange"
+          render={({ field }) => (
+            <SelectField
+              value={field.value ?? ''}
+              onValueChange={field.onChange}
+              options={getPersonAgeRangeOptions(t)}
+              placeholder={t('personFormFields.ageRangePlaceholder')}
+            />
+          )}
+        />
+      </FormFieldWrapper>
+
+      <FormFieldWrapper
+        id="modal-field-profession"
+        label={t('personFormFields.profession')}
+        error={errors.profession?.message}
+      >
+        <Input
+          {...register('profession')}
+          placeholder={t('personFormFields.professionPlaceholder')}
+        />
+      </FormFieldWrapper>
+
+      <FormFieldWrapper
+        id="modal-field-nickname"
+        label={t('personFormFields.nickname')}
+        error={errors.nickname?.message}
+      >
+        <Input {...register('nickname')} placeholder={t('personFormFields.nicknamePlaceholder')} />
       </FormFieldWrapper>
     </FormSection>
   )

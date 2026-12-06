@@ -6,6 +6,8 @@
  * OpenAPI spec version: 0.0.1
  */
 import type { PersonPartialExcludingPhotoIdCreatedAtUpdatedAtRole } from './personPartialExcludingPhotoIdCreatedAtUpdatedAtRole';
+import type { PersonPartialExcludingPhotoIdCreatedAtUpdatedAtPersonType } from './personPartialExcludingPhotoIdCreatedAtUpdatedAtPersonType';
+import type { PersonPartialExcludingPhotoIdCreatedAtUpdatedAtAgeRange } from './personPartialExcludingPhotoIdCreatedAtUpdatedAtAgeRange';
 import type { PersonPartialExcludingPhotoIdCreatedAtUpdatedAtAcquisitionSource } from './personPartialExcludingPhotoIdCreatedAtUpdatedAtAcquisitionSource';
 import type { PersonPartialExcludingPhotoIdCreatedAtUpdatedAtPhoto } from './personPartialExcludingPhotoIdCreatedAtUpdatedAtPhoto';
 import type { PersonPartialExcludingPhotoIdCreatedAtUpdatedAtAttachmentsItem } from './personPartialExcludingPhotoIdCreatedAtUpdatedAtAttachmentsItem';
@@ -43,6 +45,30 @@ export interface PersonPartialExcludingPhotoIdCreatedAtUpdatedAt {
    * @nullable
    */
   secondaryPhone?: string | null;
+  /**
+   * @maxLength 30
+   * @nullable
+   */
+  tertiaryPhone?: string | null;
+  /**
+   * @maxLength 255
+   * @nullable
+   */
+  pec?: string | null;
+  /**
+   * @maxLength 255
+   * @nullable
+   */
+  website?: string | null;
+  /**
+   * @maxLength 150
+   * @nullable
+   */
+  profession?: string | null;
+  /** @nullable */
+  personType?: PersonPartialExcludingPhotoIdCreatedAtUpdatedAtPersonType;
+  /** @nullable */
+  ageRange?: PersonPartialExcludingPhotoIdCreatedAtUpdatedAtAgeRange;
   /**
    * @maxLength 30
    * @nullable

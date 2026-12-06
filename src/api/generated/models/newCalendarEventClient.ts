@@ -6,6 +6,8 @@
  * OpenAPI spec version: 0.0.1
  */
 import type { NewCalendarEventClientRole } from './newCalendarEventClientRole';
+import type { NewCalendarEventClientPersonType } from './newCalendarEventClientPersonType';
+import type { NewCalendarEventClientAgeRange } from './newCalendarEventClientAgeRange';
 import type { NewCalendarEventClientAcquisitionSource } from './newCalendarEventClientAcquisitionSource';
 
 /**
@@ -22,6 +24,11 @@ export interface NewCalendarEventClient {
    * @nullable
    */
   lastName?: string | null;
+  /**
+   * @maxLength 150
+   * @nullable
+   */
+  nickname?: string | null;
   role: NewCalendarEventClientRole;
   /**
    * @maxLength 255
@@ -42,6 +49,30 @@ export interface NewCalendarEventClient {
    * @maxLength 30
    * @nullable
    */
+  tertiaryPhone?: string | null;
+  /**
+   * @maxLength 255
+   * @nullable
+   */
+  pec?: string | null;
+  /**
+   * @maxLength 255
+   * @nullable
+   */
+  website?: string | null;
+  /**
+   * @maxLength 150
+   * @nullable
+   */
+  profession?: string | null;
+  /** @nullable */
+  personType?: NewCalendarEventClientPersonType;
+  /** @nullable */
+  ageRange?: NewCalendarEventClientAgeRange;
+  /**
+   * @maxLength 30
+   * @nullable
+   */
   documentType?: string | null;
   /** @nullable */
   acquisitionSource?: NewCalendarEventClientAcquisitionSource;
@@ -57,6 +88,10 @@ export interface NewCalendarEventClient {
   documentNumber?: string | null;
   /** @nullable */
   notes?: string | null;
+  /** @nullable */
+  lastChangedAt?: string | null;
+  /** @nullable */
+  lastChangedById?: string | null;
   /** @nullable */
   responsibleBrokerId?: string | null;
 }

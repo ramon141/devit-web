@@ -17,6 +17,7 @@ import PropertyDettagliTab from '@/pages/crm/Imoveis/Scheda/components/tabs/Prop
 import PropertyCommercialeTab from '@/pages/crm/Imoveis/Scheda/components/tabs/PropertyCommercialeTab'
 import PropertyIndustrialeTab from '@/pages/crm/Imoveis/Scheda/components/tabs/PropertyIndustrialeTab'
 import PropertyTerrenoTab from '@/pages/crm/Imoveis/Scheda/components/tabs/PropertyTerrenoTab'
+import PropertyListaAttesaTab from '@/pages/crm/Imoveis/Scheda/components/tabs/PropertyListaAttesaTab'
 import PropertyStoricoTab from '@/pages/crm/Imoveis/Scheda/components/tabs/PropertyStoricoTab'
 import PropertyTasseTab from '@/pages/crm/Imoveis/Scheda/components/tabs/PropertyTasseTab'
 import PropertyFotoTab from '@/pages/crm/Imoveis/Scheda/components/tabs/PropertyFotoTab'
@@ -223,6 +224,9 @@ function PropertyFormFields({
             {property && (
               <PropertyBrokerHeader property={property} />
             )}
+          </TabsContent>
+          <TabsContent value="attesa" className={cn(tabContentClassName, 'p-1 pb-16')}>
+            {propertyId && <PropertyListaAttesaTab propertyId={propertyId} />}
           </TabsContent>
           <TabsContent value="storico" className={cn(tabContentClassName, 'p-1 pb-16')}>
             {propertyId && <PropertyStoricoTab propertyId={propertyId} />}

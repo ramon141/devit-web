@@ -19,4 +19,5 @@ export const NotificationPartialExcludingCreatedAtUpdatedAtType = {
   event_reminder: 'event_reminder',
   property_match: 'property_match',
   property_available_again: 'property_available_again',
+  property_waitlist_turn: 'property_waitlist_turn',
 } as const;

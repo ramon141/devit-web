@@ -10,8 +10,8 @@ import type { LeadWithRelationsStatus } from './leadWithRelationsStatus';
 import type { LeadWithRelationsSource } from './leadWithRelationsSource';
 import type { LeadWithRelationsRequestType } from './leadWithRelationsRequestType';
 import type { LeadWithRelationsAssignedReception } from './leadWithRelationsAssignedReception';
-import type { PropertyCategory } from './propertyCategory';
 import type { User } from './user';
+import type { PropertyCategory } from './propertyCategory';
 import type { LeadProperty } from './leadProperty';
 import type { PurchaseProposal } from './purchaseProposal';
 import type { LeadNeighborhood } from './leadNeighborhood';
@@ -175,6 +175,10 @@ export interface LeadWithRelations {
   createdAt: string;
   updatedAt: string;
   /** @nullable */
+  lastChangedAt?: string | null;
+  /** @nullable */
+  lastChangedById?: string | null;
+  /** @nullable */
   categoryId?: string | null;
   /** @nullable */
   assignedToId?: string | null;
@@ -182,8 +186,9 @@ export interface LeadWithRelations {
   assignedReception?: LeadWithRelationsAssignedReception;
   /** @nullable */
   marketingOptOutAt?: string | null;
-  category?: PropertyCategory;
+  lastChangedBy?: User;
   foreignKey?: unknown;
+  category?: PropertyCategory;
   assignedTo?: User;
   leadProperties?: LeadProperty[];
   purchaseProposals?: PurchaseProposal[];

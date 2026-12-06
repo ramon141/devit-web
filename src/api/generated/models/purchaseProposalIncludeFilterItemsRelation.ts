@@ -15,6 +15,7 @@ export const PurchaseProposalIncludeFilterItemsRelation = {
   buyer: 'buyer',
   lead: 'lead',
   createdBy: 'createdBy',
+  lastChangedBy: 'lastChangedBy',
   sale: 'sale',
   attachments: 'attachments',
   proposalBuyers: 'proposalBuyers',

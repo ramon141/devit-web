@@ -10,7 +10,7 @@ import type { AuditLogWithRelationsPreviousData } from './auditLogWithRelationsP
 import type { AuditLogWithRelationsNewData } from './auditLogWithRelationsNewData';
 import type { AuditLogWithRelationsSource } from './auditLogWithRelationsSource';
 import type { AuditLogWithRelationsCategory } from './auditLogWithRelationsCategory';
-import type { AuditLogWithRelationsChangesItemItem } from './auditLogWithRelationsChangesItemItem';
+import type { AuditLogWithRelationsChangesItem } from './auditLogWithRelationsChangesItem';
 import type { User } from './user';
 
 /**
@@ -34,7 +34,7 @@ export interface AuditLogWithRelations {
   /** @nullable */
   category?: AuditLogWithRelationsCategory;
   /** @nullable */
-  changes?: (AuditLogWithRelationsChangesItemItem[] | null)[] | null;
+  changes?: AuditLogWithRelationsChangesItem[] | null;
   /** @nullable */
   ip?: string | null;
   /** @nullable */

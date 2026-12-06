@@ -8,19 +8,23 @@ import {
   FileTextIcon,
   FileXIcon,
   HouseIcon,
+  HourglassIcon,
   UserPlusIcon,
   type LucideIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { NotificationType } from '@/api/generated/models/notificationType'
 import type { NotificationWithRelations } from '@/api/generated/models'
 import { Button } from '@/components/ui/display/button'
-import { getNotificationLink, getNotificationTypeLabels } from '@/shared/constants/domain/notifications'
+import {
+  getNotificationLink,
+  getNotificationLinkLabelKey,
+  getNotificationTypeLabels,
+} from '@/shared/constants/domain/notifications'
 import { cn } from '@/shared/lib/utils'
 import { formatDateTime, formatTime } from '@/shared/utils/format/formatDate'
 
-const TYPE_STYLES: Record<NotificationType, { icon: LucideIcon; className: string }> = {
+const TYPE_STYLES: Record<string, { icon: LucideIcon; className: string }> = {
   new_lead: { icon: UserPlusIcon, className: 'bg-blue-500/10 text-blue-600' },
   contract_expiring_soon: { icon: FileClockIcon, className: 'bg-orange-500/10 text-orange-600' },
   contract_expired: { icon: FileXIcon, className: 'bg-destructive/10 text-destructive' },
@@ -28,6 +32,8 @@ const TYPE_STYLES: Record<NotificationType, { icon: LucideIcon; className: strin
   sale_completed: { icon: CircleDollarSignIcon, className: 'bg-success/10 text-success' },
   event_reminder: { icon: CalendarClockIcon, className: 'bg-teal-500/10 text-teal-600' },
   property_match: { icon: HouseIcon, className: 'bg-primary/20 text-yellow-700' },
+  property_available_again: { icon: HouseIcon, className: 'bg-success/10 text-success' },
+  property_waitlist_turn: { icon: HourglassIcon, className: 'bg-primary/20 text-yellow-700' },
 }
 
 const FALLBACK_STYLE = { icon: BellIcon, className: 'bg-muted text-foreground' }
@@ -42,7 +48,7 @@ function NotificationItem({ notification, isFirst, onMarkAsRead }: NotificationI
   const { t } = useTranslation('notifiche')
   const { t: tCommon } = useTranslation('common')
   const typeLabel = getNotificationTypeLabels(tCommon)[notification.type] ?? notification.type
-  const { icon: Icon, className } = TYPE_STYLES[notification.type as NotificationType] ?? FALLBACK_STYLE
+  const { icon: Icon, className } = TYPE_STYLES[notification.type] ?? FALLBACK_STYLE
   const link = getNotificationLink(notification)
   const isUnread = !notification.readAt
 
@@ -81,7 +87,7 @@ function NotificationItem({ notification, isFirst, onMarkAsRead }: NotificationI
             to={link}
             className="mt-1 inline-flex items-center gap-0.5 text-xs font-semibold text-foreground after:absolute after:inset-0 hover:underline"
           >
-            {tCommon('notificationsPopover.openLead')}
+            {tCommon(`notificationsPopover.${getNotificationLinkLabelKey(notification)}`)}
             <ChevronRightIcon aria-hidden className="size-3.5" />
           </Link>
         )}

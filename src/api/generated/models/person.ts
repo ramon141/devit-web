@@ -6,6 +6,8 @@
  * OpenAPI spec version: 0.0.1
  */
 import type { PersonRole } from './personRole';
+import type { PersonPersonType } from './personPersonType';
+import type { PersonAgeRange } from './personAgeRange';
 import type { PersonAcquisitionSource } from './personAcquisitionSource';
 
 export interface Person {
@@ -25,6 +27,11 @@ export interface Person {
    * @nullable
    */
   lastName?: string | null;
+  /**
+   * @maxLength 150
+   * @nullable
+   */
+  nickname?: string | null;
   role: PersonRole;
   /**
    * @maxLength 255
@@ -41,6 +48,30 @@ export interface Person {
    * @nullable
    */
   secondaryPhone?: string | null;
+  /**
+   * @maxLength 30
+   * @nullable
+   */
+  tertiaryPhone?: string | null;
+  /**
+   * @maxLength 255
+   * @nullable
+   */
+  pec?: string | null;
+  /**
+   * @maxLength 255
+   * @nullable
+   */
+  website?: string | null;
+  /**
+   * @maxLength 150
+   * @nullable
+   */
+  profession?: string | null;
+  /** @nullable */
+  personType?: PersonPersonType;
+  /** @nullable */
+  ageRange?: PersonAgeRange;
   /**
    * @maxLength 30
    * @nullable
@@ -66,6 +97,10 @@ export interface Person {
   active?: boolean | null;
   createdAt: string;
   updatedAt: string;
+  /** @nullable */
+  lastChangedAt?: string | null;
+  /** @nullable */
+  lastChangedById?: string | null;
   /** @nullable */
   addressId?: string | null;
   /** @nullable */

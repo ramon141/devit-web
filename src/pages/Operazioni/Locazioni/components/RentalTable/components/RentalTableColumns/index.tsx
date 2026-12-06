@@ -8,6 +8,7 @@ import type {
 } from '@/api/generated/models'
 import { getRentalSituationOptions } from '@/pages/Operazioni/Locazioni/schemas/rentalContractSchema'
 import { formatAmount } from '@/shared/utils/format/formatAmount'
+import { buildRecordDateColumns } from '@/components/list/recordDateColumns'
 import { formatDate } from '@/shared/utils/format/formatDate'
 import { getOptionLabel } from '@/shared/utils/convert/getOptionLabel'
 import RentalTableActions from '@/pages/Operazioni/Locazioni/components/RentalTable/components/RentalTableColumns/components/RentalTableActions'
@@ -94,6 +95,7 @@ export function buildRentalTableColumns(
           '—'
         ),
     },
+    ...buildRecordDateColumns<RentalContractWithRelations>(t),
     {
       header: t('operazioni:locazioni.tableColumns.note'),
       cell: (contract) => (

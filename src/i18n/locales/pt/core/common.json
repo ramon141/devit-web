@@ -72,6 +72,24 @@
     "loading": "Buscando…",
     "createOption": "Criar \"{{name}}\""
   },
+  "recordInfo": {
+    "createdAt": "Cadastrado em",
+    "lastChange": "Última alteração",
+    "registeredBy": "Cadastrado em {{date}} por {{author}}",
+    "registeredOn": "Cadastrado em {{date}}",
+    "lastChangeBy": "Última alteração por {{author}} em {{date}}",
+    "lastChangeOn": "Última alteração em {{date}}",
+    "by": "por {{author}}",
+    "unknownOrigin": "Origem não informada"
+  },
+  "recordOrderBy": {
+    "default": "Padrão",
+    "label": "Ordenar por",
+    "createdAtDesc": "Mais recentes",
+    "createdAtAsc": "Mais antigos",
+    "updatedAtDesc": "Última alteração (recentes)",
+    "updatedAtAsc": "Última alteração (antigas)"
+  },
   "selectField": {
     "placeholder": "Selecione"
   },
@@ -126,7 +144,8 @@
     "title": "Notificações",
     "empty": "Nenhuma notificação.",
     "viewAll": "Ver todas",
-    "openLead": "Abrir solicitação"
+    "openLead": "Abrir solicitação",
+    "openProperty": "Abrir imóvel"
   },
   "languageSwitcher": {
     "ariaLabel": "Idioma"
@@ -146,7 +165,9 @@
     "proposal_received": "Proposta recebida",
     "sale_completed": "Venda concluída",
     "event_reminder": "Lembrete de evento",
-    "property_match": "Imóvel compatível"
+    "property_match": "Imóvel compatível",
+    "property_available_again": "Imóvel disponível novamente",
+    "property_waitlist_turn": "Lista de espera"
   },
   "exportMenu": {
     "label": "Exportar",

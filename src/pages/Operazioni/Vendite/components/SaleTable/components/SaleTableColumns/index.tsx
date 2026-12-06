@@ -4,6 +4,7 @@ import type { DataTableColumn } from '@/components/list/DataTable'
 import type { SaleWithRelations } from '@/api/generated/models'
 import { getSaleStatusOptions } from '@/pages/Operazioni/Vendite/schemas/saleSchema'
 import { formatAmount } from '@/shared/utils/format/formatAmount'
+import { buildRecordDateColumns } from '@/components/list/recordDateColumns'
 import { formatDate } from '@/shared/utils/format/formatDate'
 import { getOptionLabel } from '@/shared/utils/convert/getOptionLabel'
 import SaleTableActions from '@/pages/Operazioni/Vendite/components/SaleTable/components/SaleTableColumns/components/SaleTableActions'
@@ -64,6 +65,7 @@ export function buildSaleTableColumns(
       header: t('operazioni:vendite.tableColumns.stato'),
       cell: (sale) => <StatusBadge value={sale.status}>{getOptionLabel(statusOptions, sale.status)}</StatusBadge>,
     },
+    ...buildRecordDateColumns<SaleWithRelations>(t),
     {
       header: t('operazioni:vendite.tableColumns.note'),
       cellClassName: 'max-w-40 truncate',

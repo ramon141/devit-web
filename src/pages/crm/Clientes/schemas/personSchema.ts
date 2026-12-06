@@ -1,7 +1,12 @@
 import dayjs from 'dayjs'
 import { z } from 'zod'
 import type { TFunction } from 'i18next'
-import { NewPersonAcquisitionSource, NewPersonRole } from '@/api/generated/models'
+import {
+  NewPersonAcquisitionSource,
+  NewPersonAgeRange,
+  NewPersonPersonType,
+  NewPersonRole,
+} from '@/api/generated/models'
 import { getPersonRoleColor } from '@/pages/crm/Clientes/schemas/personRoleColors'
 import { PHONE_REGEX } from '@/shared/utils/text/phoneRegex'
 
@@ -28,6 +33,21 @@ export function getPersonAcquisitionSourceOptions(t: TFunction<'clientes'>) {
     .map((value) => ({ value, label: t(`personAcquisitionSourceOptions.${value}`) }))
 }
 
+export function getPersonTypeOptions(t: TFunction<'clientes'>) {
+  return Object.values(NewPersonPersonType)
+    .filter((value): value is NonNullable<typeof value> => value !== null)
+    .map((value) => ({ value, label: t(`personTypeOptions.${value}`) }))
+}
+
+export function getPersonAgeRangeOptions(t: TFunction<'clientes'>) {
+  return Object.values(NewPersonAgeRange)
+    .filter((value): value is NonNullable<typeof value> => value !== null)
+    .map((value) => ({ value, label: t(`personAgeRangeOptions.${value}`) }))
+}
+
+// Endereço com ou sem protocolo (ex.: https://site.it, www.site.it, site.it/pagina)
+const WEBSITE_REGEX = /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?(\/\S*)?$/i
+
 // Mesmo formato aceito pelo cadastro de imóveis e pela API
 const POSTAL_CODE_REGEX = /^(\d{4,10})?$/
 
@@ -48,6 +68,10 @@ export function createPersonSchema(t: TFunction<'clientes'>) {
   return z
     .object({
       name: z.string().trim().min(2, t('personSchema.nameMin')),
+      lastName: z.string().trim().max(150, t('personSchema.lastNameMax')).optional(),
+      nickname: z.string().trim().max(150, t('personSchema.nicknameMax')).optional(),
+      personType: z.enum(NewPersonPersonType, { error: t('personSchema.personTypeRequired') }),
+      ageRange: z.enum(NewPersonAgeRange).optional().or(z.literal('')),
       role: z.enum(NewPersonRole, { error: t('personSchema.roleRequired') }),
       email: z.email(t('personSchema.emailInvalid')).optional().or(z.literal('')),
       phone: z.string().regex(PHONE_REGEX, t('personSchema.phoneInvalid')).optional().or(z.literal('')),
@@ -56,6 +80,22 @@ export function createPersonSchema(t: TFunction<'clientes'>) {
         .regex(PHONE_REGEX, t('personSchema.phoneInvalid'))
         .optional()
         .or(z.literal('')),
+      tertiaryPhone: z
+        .string()
+        .regex(PHONE_REGEX, t('personSchema.phoneInvalid'))
+        .optional()
+        .or(z.literal('')),
+      pec: z.email(t('personSchema.pecInvalid')).optional().or(z.literal('')),
+      website: z
+        .string()
+        .trim()
+        .max(255, t('personSchema.websiteMax'))
+        .regex(WEBSITE_REGEX, t('personSchema.websiteInvalid'))
+        .optional()
+        .or(z.literal('')),
+      profession: z.string().trim().max(150, t('personSchema.professionMax')).optional(),
+      consentEmail: z.boolean(),
+      consentWhatsapp: z.boolean(),
       acquisitionSource: z.enum(NewPersonAcquisitionSource).optional().or(z.literal('')),
       acquisitionSourceOther: z.string().trim().max(200).optional(),
       documentType: z.string().trim().optional(),

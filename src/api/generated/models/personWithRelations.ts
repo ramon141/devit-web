@@ -6,9 +6,11 @@
  * OpenAPI spec version: 0.0.1
  */
 import type { PersonWithRelationsRole } from './personWithRelationsRole';
+import type { PersonWithRelationsPersonType } from './personWithRelationsPersonType';
+import type { PersonWithRelationsAgeRange } from './personWithRelationsAgeRange';
 import type { PersonWithRelationsAcquisitionSource } from './personWithRelationsAcquisitionSource';
-import type { Address } from './address';
 import type { User } from './user';
+import type { Address } from './address';
 import type { Attachment } from './attachment';
 import type { PersonAttachment } from './personAttachment';
 import type { PersonPhone } from './personPhone';
@@ -33,6 +35,11 @@ export interface PersonWithRelations {
    * @nullable
    */
   lastName?: string | null;
+  /**
+   * @maxLength 150
+   * @nullable
+   */
+  nickname?: string | null;
   role: PersonWithRelationsRole;
   /**
    * @maxLength 255
@@ -49,6 +56,30 @@ export interface PersonWithRelations {
    * @nullable
    */
   secondaryPhone?: string | null;
+  /**
+   * @maxLength 30
+   * @nullable
+   */
+  tertiaryPhone?: string | null;
+  /**
+   * @maxLength 255
+   * @nullable
+   */
+  pec?: string | null;
+  /**
+   * @maxLength 255
+   * @nullable
+   */
+  website?: string | null;
+  /**
+   * @maxLength 150
+   * @nullable
+   */
+  profession?: string | null;
+  /** @nullable */
+  personType?: PersonWithRelationsPersonType;
+  /** @nullable */
+  ageRange?: PersonWithRelationsAgeRange;
   /**
    * @maxLength 30
    * @nullable
@@ -75,6 +106,10 @@ export interface PersonWithRelations {
   createdAt: string;
   updatedAt: string;
   /** @nullable */
+  lastChangedAt?: string | null;
+  /** @nullable */
+  lastChangedById?: string | null;
+  /** @nullable */
   addressId?: string | null;
   /** @nullable */
   createdById?: string | null;
@@ -82,8 +117,9 @@ export interface PersonWithRelations {
   responsibleBrokerId?: string | null;
   /** @nullable */
   photoId?: string | null;
-  address?: Address;
+  lastChangedBy?: User;
   foreignKey?: unknown;
+  address?: Address;
   createdBy?: User;
   responsibleBroker?: User;
   photo?: Attachment;

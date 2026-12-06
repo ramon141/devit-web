@@ -9,7 +9,7 @@ import {
 } from '@/api/generated/api.msw'
 import { screen, server, userEvent, waitFor, within } from '@/test'
 import Anagrafica from '@/pages/crm/Clientes/Anagrafica'
-import { makePerson, mockPeopleList } from '@/pages/crm/Clientes/test/clientesApiMocks'
+import { makeOptOut, makePerson, mockOptOuts, mockPeopleList } from '@/pages/crm/Clientes/test/clientesApiMocks'
 import { renderWithToasts } from '@/pages/crm/Clientes/test/clientesTestUtils'
 
 type Body = Record<string, string | boolean | null | undefined>
@@ -95,6 +95,91 @@ describe('Clientes - formulário de pessoa', () => {
     expect(await screen.findByText('Cliente creato con successo!')).toBeInTheDocument()
   })
 
+  it('T041 telefones, PEC, website e profissão vazios seguem como nulos', async () => {
+    mockPeopleList([])
+    mockOptOuts()
+
+    const bodies = captureCreates()
+    const user = await openNewForm()
+
+    await user.type(screen.getByPlaceholderText('Mario Rossi'), 'Mario Rossi')
+    await user.click(screen.getByRole('button', { name: 'Salva' }))
+
+    await waitFor(() => expect(bodies.person).toBeDefined())
+    expect(bodies.person?.tertiaryPhone).toBeNull()
+    expect(bodies.person?.pec).toBeNull()
+    expect(bodies.person?.website).toBeNull()
+    expect(bodies.person?.profession).toBeNull()
+    expect(bodies.person?.nickname).toBeNull()
+    expect(bodies.person?.ageRange).toBeNull()
+    expect(bodies.person?.personType).toBe('individual')
+    expect(bodies.person).not.toHaveProperty('consentEmail')
+    expect(bodies.person).not.toHaveProperty('consentWhatsapp')
+  })
+
+  it('T042 PEC, website e terceiro telefone inválidos mostram aviso e não enviam', async () => {
+    mockPeopleList([])
+    mockOptOuts()
+
+    const bodies = captureCreates()
+    const user = await openNewForm()
+
+    await user.type(screen.getByPlaceholderText('Mario Rossi'), 'Mario Rossi')
+    await user.type(screen.getByPlaceholderText('mario@pec.it'), 'mario@')
+    await user.type(screen.getByPlaceholderText('https://www.esempio.it'), 'esempio')
+    await user.type(screen.getAllByPlaceholderText('+39 333 1234567')[2] as HTMLElement, '123')
+    await user.click(screen.getByRole('button', { name: 'Salva' }))
+
+    expect(await screen.findByText('PEC non valida')).toBeVisible()
+    expect(screen.getByText('Indirizzo del sito non valido')).toBeVisible()
+    expect(screen.getByText('Numero di telefono non valido')).toBeVisible()
+    expect(bodies.person).toBeUndefined()
+  })
+
+  it('T043 nova pessoa com e-mail desligado cria só o opt-out de e-mail', async () => {
+    mockPeopleList([])
+
+    const calls = mockOptOuts()
+    const bodies = captureCreates()
+    const user = await openNewForm()
+
+    await user.type(screen.getByPlaceholderText('Mario Rossi'), 'Mario Rossi')
+    await user.click(screen.getByRole('switch', { name: 'Autorizza e-mail' }))
+    await user.click(screen.getByRole('button', { name: 'Salva' }))
+
+    await waitFor(() => expect(calls.created).toHaveLength(1))
+    expect(bodies.person).toBeDefined()
+    expect(calls.created[0]?.channel).toBe('email')
+    expect(calls.created[0]).not.toHaveProperty('reason')
+    expect(calls.deleted).toEqual([])
+  })
+
+  it('T044 ligar de novo um canal com opt-out remove a linha; sem mudança não grava nada', async () => {
+    mockPeopleList([makePerson({ id: 'p1', name: 'Mario Rossi', role: 'owner', addressId: null })])
+
+    const calls = mockOptOuts([makeOptOut({ id: 'opt-1', personId: 'p1', channel: 'whatsapp' })])
+
+    server.use(getPersonControllerUpdateByIdMockHandler(() => undefined))
+    renderWithToasts(<Anagrafica />)
+
+    const user = userEvent.setup()
+    const row = (await screen.findByText('Mario Rossi')).closest('tr') as HTMLElement
+
+    await user.click(within(row).getByRole('button', { name: 'Azioni' }))
+    await user.click(await screen.findByRole('menuitem', { name: 'Modifica' }))
+
+    const whatsapp = await screen.findByRole('switch', { name: 'Autorizza WhatsApp' })
+
+    await waitFor(() => expect(whatsapp).not.toBeChecked())
+    expect(screen.getByRole('switch', { name: 'Autorizza e-mail' })).toBeChecked()
+
+    await user.click(whatsapp)
+    await user.click(screen.getByRole('button', { name: 'Salva' }))
+
+    await waitFor(() => expect(calls.deleted).toEqual(['opt-1']))
+    expect(calls.created).toEqual([])
+  })
+
   it('T039 editar e salvar sem mudar nada é aceito e mantém os vazios como nulos', async () => {
     let updated: Body | undefined
 
@@ -112,6 +197,7 @@ describe('Clientes - formulário de pessoa', () => {
         addressId: null,
       }),
     ])
+    mockOptOuts()
     server.use(
       getPersonControllerUpdateByIdMockHandler(async ({ request }: PatchInfo) => {
         updated = (await request.json()) as Body

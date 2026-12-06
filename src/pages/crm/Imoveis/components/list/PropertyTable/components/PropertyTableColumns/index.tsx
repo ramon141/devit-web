@@ -13,7 +13,7 @@ import { formatAmount } from '@/shared/utils/format/formatAmount'
 import { getOptionLabel } from '@/shared/utils/convert/getOptionLabel'
 import PropertyShareButton from '@/pages/crm/Imoveis/components/list/PropertyShareButton'
 import { formatDateTime } from '@/shared/utils/format/formatDate'
-import { lastChangeText } from '@/shared/utils/property/propertyRegistration'
+import LastChangeCell from '@/components/list/LastChangeCell'
 import PropertyCodeCell from '@/pages/crm/Imoveis/components/list/PropertyTable/components/PropertyTableColumns/components/PropertyCodeCell'
 import BrokerChip from '@/components/fields/BrokerChip'
 
@@ -81,7 +81,7 @@ export function buildPropertyTableColumns({
       ),
     },
     { header: t('table.columns.registeredAt'), cell: (property) => formatDateTime(property.createdAt) },
-    { header: t('table.columns.updatedAt'), cell: (property) => lastChangeText(t, property) ?? formatDateTime(property.updatedAt) },
+    { header: t('table.columns.updatedAt'), cell: (property) => <LastChangeCell record={property} /> },
     buildActionsColumn({ t, onDelete }),
   ]
 }

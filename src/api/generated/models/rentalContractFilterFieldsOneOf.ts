@@ -27,4 +27,6 @@ export type RentalContractFilterFieldsOneOf = {
   tenantId?: boolean;
   ownerId?: boolean;
   createdById?: boolean;
+  lastChangedAt?: boolean;
+  lastChangedById?: boolean;
 };

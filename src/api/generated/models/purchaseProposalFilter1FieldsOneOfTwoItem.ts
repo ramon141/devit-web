@@ -28,4 +28,6 @@ export const PurchaseProposalFilter1FieldsOneOfTwoItem = {
   buyerId: 'buyerId',
   leadId: 'leadId',
   createdById: 'createdById',
+  lastChangedAt: 'lastChangedAt',
+  lastChangedById: 'lastChangedById',
 } as const;

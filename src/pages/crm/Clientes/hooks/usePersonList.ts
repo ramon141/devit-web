@@ -1,20 +1,34 @@
 import { KEEP_PREVIOUS_DATA } from '@/shared/constants/ui/queryOptions'
 import { useState } from 'react'
 import { usePersonControllerCount, usePersonControllerFind } from '@/api/generated/api'
+import type { PersonFilterWhere } from '@/api/generated/models'
 import { useListPagination } from '@/shared/hooks/ui/useListPagination'
 import { toLikePattern } from '@/shared/utils/text/toLikePattern'
+import {
+  DEFAULT_RECORD_ORDER_BY,
+  recordOrderToFilter,
+  toRecordOrderBy,
+  type RecordOrderBy,
+} from '@/shared/utils/record/recordDates'
 
 export function usePersonList() {
   const { search, debouncedSearch, page, setPage, pageSize, skip, onSearchChange } =
     useListPagination()
   const [roleFilter, setRoleFilterState] = useState('')
 
+  const [orderBy, setOrderByState] = useState<RecordOrderBy>(DEFAULT_RECORD_ORDER_BY)
+
+  function setOrderBy(value: string) {
+    setOrderByState(toRecordOrderBy(value))
+    setPage(1)
+  }
+
   function setRoleFilter(value: string) {
     setRoleFilterState(value)
     setPage(1)
   }
 
-  const conditions: Record<string, unknown>[] = []
+  const conditions: PersonFilterWhere[] = []
 
   if (debouncedSearch) {
     conditions.push({ name: { ilike: toLikePattern(debouncedSearch) } })
@@ -30,10 +44,14 @@ export function usePersonList() {
   const { data: people, isLoading } = usePersonControllerFind({
     filter: {
       where,
-      order: ['createdAt DESC'],
+      order: recordOrderToFilter(orderBy),
       limit: pageSize,
       skip,
-      include: [{ relation: 'address' }, { relation: 'responsibleBroker' }],
+      include: [
+        { relation: 'address' },
+        { relation: 'responsibleBroker' },
+        { relation: 'lastChangedBy' },
+      ],
     },
   }, KEEP_PREVIOUS_DATA)
 
@@ -51,5 +69,7 @@ export function usePersonList() {
     onSearchChange,
     roleFilter,
     setRoleFilter,
+    orderBy,
+    setOrderBy,
   }
 }

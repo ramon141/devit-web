@@ -5,6 +5,7 @@ import PersonContactSection from '@/pages/crm/Clientes/components/PersonFormFiel
 import PersonDocumentSection from '@/pages/crm/Clientes/components/PersonFormFields/components/PersonDocumentSection'
 import PersonOriginSection from '@/pages/crm/Clientes/components/PersonFormFields/components/PersonOriginSection'
 import PersonAddressSection from '@/pages/crm/Clientes/components/PersonFormFields/components/PersonAddressSection'
+import PersonConsentSection from '@/pages/crm/Clientes/components/PersonFormFields/components/PersonConsentSection'
 import PersonExtraSection from '@/pages/crm/Clientes/components/PersonFormFields/components/PersonExtraSection'
 
 type PersonFormFieldsProps = {
@@ -20,6 +21,7 @@ function PersonFormFields({ form }: PersonFormFieldsProps) {
       <PersonDocumentSection form={form} />
       <PersonOriginSection form={form} />
       <PersonAddressSection form={form} />
+      <PersonConsentSection form={form} />
       <PersonExtraSection form={form} />
     </div>
   )

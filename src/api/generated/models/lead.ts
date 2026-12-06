@@ -167,6 +167,10 @@ export interface Lead {
   createdAt: string;
   updatedAt: string;
   /** @nullable */
+  lastChangedAt?: string | null;
+  /** @nullable */
+  lastChangedById?: string | null;
+  /** @nullable */
   categoryId?: string | null;
   /** @nullable */
   assignedToId?: string | null;

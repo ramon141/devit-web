@@ -10,6 +10,7 @@ import PersonActionsMenu, {
 } from '@/pages/crm/Clientes/components/PersonActionsMenu'
 import { getOptionLabel } from '@/shared/utils/convert/getOptionLabel'
 import BrokerChip from '@/components/fields/BrokerChip'
+import { buildRecordDateColumns } from '@/components/list/recordDateColumns'
 
 type BuildPersonTableColumnsProps = {
   t: TFunction<'clientes'>
@@ -41,6 +42,7 @@ export function buildPersonTableColumns({
       header: t('personTableColumns.responsibleBroker'),
       cell: (person) => <BrokerChip broker={person.responsibleBroker} />,
     },
+    ...buildRecordDateColumns<PersonWithRelations>(t),
     {
       header: t('personTableColumns.actions'),
       headerClassName: 'w-24 text-right',

@@ -123,4 +123,43 @@ describe('Clientes - regras do cadastro de pessoa', () => {
 
     expect(errors.city).toBe(CITY_REQUIRED)
   })
+
+  it('T060 PEC vazia é aceita e inválida é recusada', () => {
+    expect(schemaErrors({ pec: '' }).pec).toBeUndefined()
+    expect(schemaErrors({ pec: 'mario@pec.it' }).pec).toBeUndefined()
+    expect(schemaErrors({ pec: 'mario@' }).pec).toBe('PEC non valida')
+  })
+
+  it('T061 website aceita com ou sem https e recusa texto solto', () => {
+    for (const website of ['', 'https://www.esempio.it', 'www.esempio.it', 'esempio.it/pagina']) {
+      expect(schemaErrors({ website }).website).toBeUndefined()
+    }
+
+    for (const website of ['esempio', 'ht tp://x.it', 'https://']) {
+      expect(schemaErrors({ website }).website).toBe('Indirizzo del sito non valido')
+    }
+
+    expect(schemaErrors({ website: `${'a'.repeat(260)}.it` }).website).toBeDefined()
+  })
+
+  it('T062 terceiro telefone segue a regra dos outros telefones', () => {
+    expect(schemaErrors({ tertiaryPhone: '' }).tertiaryPhone).toBeUndefined()
+    expect(schemaErrors({ tertiaryPhone: '+39 333 1234567' }).tertiaryPhone).toBeUndefined()
+    expect(schemaErrors({ tertiaryPhone: 'abc' }).tertiaryPhone).toBe(PHONE_INVALID)
+  })
+
+  it('T063 tipo de pessoa e faixa etária só aceitam os valores da API', () => {
+    expect(schemaErrors({ personType: 'legal_entity' }).personType).toBeUndefined()
+    expect(schemaErrors({ personType: '' }).personType).toBeDefined()
+    expect(schemaErrors({ ageRange: '' }).ageRange).toBeUndefined()
+    expect(schemaErrors({ ageRange: '30_44' }).ageRange).toBeUndefined()
+    expect(schemaErrors({ ageRange: '10_20' }).ageRange).toBeDefined()
+  })
+
+  it('T064 sobrenome e profissão têm limite de caracteres', () => {
+    expect(schemaErrors({ lastName: 'a'.repeat(151) }).lastName).toBeDefined()
+    expect(schemaErrors({ profession: 'a'.repeat(151) }).profession).toBeDefined()
+    expect(schemaErrors({ nickname: 'a'.repeat(151) }).nickname).toBeDefined()
+    expect(schemaErrors({ lastName: 'Rossi', profession: 'Ingegnere' })).toEqual({})
+  })
 })

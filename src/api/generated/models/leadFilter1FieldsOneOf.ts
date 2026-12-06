@@ -50,6 +50,8 @@ export type LeadFilter1FieldsOneOf = {
   syncedAt?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
+  lastChangedAt?: boolean;
+  lastChangedById?: boolean;
   categoryId?: boolean;
   assignedToId?: boolean;
   assignedReception?: boolean;

@@ -11,6 +11,7 @@ export type PersonIncludeFilterItemsRelation = typeof PersonIncludeFilterItemsRe
 
 // eslint-disable-next-line @typescript-eslint/no-redeclare
 export const PersonIncludeFilterItemsRelation = {
+  lastChangedBy: 'lastChangedBy',
   address: 'address',
   createdBy: 'createdBy',
   responsibleBroker: 'responsibleBroker',

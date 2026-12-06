@@ -60,12 +60,17 @@ export interface SaleWithRelations {
   proposalId?: string | null;
   /** @nullable */
   createdById?: string | null;
+  /** @nullable */
+  lastChangedAt?: string | null;
+  /** @nullable */
+  lastChangedById?: string | null;
   property?: Property;
   foreignKey?: unknown;
   buyer?: Person;
   seller?: Person;
   proposal?: PurchaseProposal;
   createdBy?: User;
+  lastChangedBy?: User;
   saleStatusHistories?: SaleStatusHistory[];
   saleDocuments?: SaleDocument[];
   saleBuyers?: SaleBuyer[];

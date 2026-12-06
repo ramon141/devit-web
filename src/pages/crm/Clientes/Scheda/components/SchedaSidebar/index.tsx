@@ -2,6 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { SaveIcon, XIcon, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/display/button'
 import { cn } from '@/shared/lib/utils'
+import RecordInfo from '@/components/form/RecordInfo'
+import type { RecordDates } from '@/shared/utils/record/recordDates'
 
 export type SchedaSection = {
   value: string
@@ -11,6 +13,7 @@ export type SchedaSection = {
 
 type SchedaSidebarProps = {
   sections: SchedaSection[]
+  record: RecordDates
   activeValue: string
   formId: string
   onSelect: (value: string) => void
@@ -18,7 +21,14 @@ type SchedaSidebarProps = {
 }
 
 // Menu lateral da ficha do cliente (mesmo padrão da ficha do imóvel)
-function SchedaSidebar({ sections, activeValue, formId, onSelect, onCancel }: SchedaSidebarProps) {
+function SchedaSidebar({
+  sections,
+  record,
+  activeValue,
+  formId,
+  onSelect,
+  onCancel,
+}: SchedaSidebarProps) {
   const { t } = useTranslation('clientes')
   const { t: tImoveis } = useTranslation('imoveis')
 
@@ -59,6 +69,10 @@ function SchedaSidebar({ sections, activeValue, formId, onSelect, onCancel }: Sc
           )
         })}
       </nav>
+
+      <div className="border-t border-border pt-3">
+        <RecordInfo record={record} />
+      </div>
 
       {activeValue === 'dati' && (
         <div className="flex justify-end gap-2">

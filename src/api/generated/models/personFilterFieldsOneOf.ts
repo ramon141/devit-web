@@ -11,10 +11,17 @@ export type PersonFilterFieldsOneOf = {
   externalId?: boolean;
   name?: boolean;
   lastName?: boolean;
+  nickname?: boolean;
   role?: boolean;
   email?: boolean;
   phone?: boolean;
   secondaryPhone?: boolean;
+  tertiaryPhone?: boolean;
+  pec?: boolean;
+  website?: boolean;
+  profession?: boolean;
+  personType?: boolean;
+  ageRange?: boolean;
   documentType?: boolean;
   acquisitionSource?: boolean;
   acquisitionSourceOther?: boolean;
@@ -24,6 +31,8 @@ export type PersonFilterFieldsOneOf = {
   active?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
+  lastChangedAt?: boolean;
+  lastChangedById?: boolean;
   addressId?: boolean;
   createdById?: boolean;
   responsibleBrokerId?: boolean;
