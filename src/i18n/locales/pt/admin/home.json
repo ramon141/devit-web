@@ -165,10 +165,14 @@
     "upcomingRenewals": {
       "title": "Contratos de aluguel a vencer",
       "content": "Contratos de aluguel que chegam ao fim (fim da vigência, não data de cobrança) nos próximos 30 dias."
+    },
+    "expiringMediations": {
+      "title": "Contratos com proprietários a vencer",
+      "content": "Contratos da imobiliária com o proprietário que vencem nos próximos 30 dias."
     }
   },
   "expiringMediations": {
-    "title": "Contratos a vencer",
+    "title": "Contratos com proprietários a vencer",
     "empty": "Nenhum contrato vence nos próximos 30 dias.",
     "expires": "Vence em {{date}} (daqui a {{count}} dias)",
     "renewable": "Renovação automática",

@@ -39,11 +39,13 @@
         "description": "Aggiorna una volta l'anno il canone dei contratti attivi, secondo l'indice di rivalutazione"
       },
       "index": {
-        "description": "Seleziona i contratti attivi da adeguare (lascia tutto deselezionato per applicare a tutti i contratti attivi), inserisci la variazione percentuale ISTAT e genera le comunicazioni.",
-        "indexPercentLabel": "Variazione percentuale ISTAT",
-        "indexPercentPlaceholder": "Es. 5",
-        "generateButton": "Genera documenti",
-        "indexPercentInvalid": "Inserisci una variazione tra -50 e +100, diversa da 0"
+        "indexPercentLabel": "Percentuale ISTAT (%)",
+        "indexPercentPlaceholder": "Es.: 3,5",
+        "indexPercentInvalid": "Inserisci una percentuale maggiore di 0 e fino a 100",
+        "applyButton_one": "Applica l'adeguamento a {{count}} contratto",
+        "applyButton_other": "Applica l'adeguamento a {{count}} contratti",
+        "missingPercent": "Manca la percentuale (passo 1).",
+        "missingContracts": "Seleziona i contratti (passo 2)."
       },
       "eligibleTable": {
         "numero": "Numero",
@@ -51,7 +53,10 @@
         "inquilino": "Inquilino",
         "proprietario": "Proprietario",
         "affittoAttuale": "Affitto attuale",
-        "emptyMessage": "Nessun contratto attivo trovato."
+        "emptyMessage": "Nessun contratto attivo trovato.",
+        "nuovoAffitto": "Nuovo canone",
+        "alreadyAdjusted": "Già adeguato il {{date}}",
+        "selectAll": "Seleziona tutti i disponibili"
       },
       "generatedTable": {
         "title": "Ultimi adeguamenti generati",
@@ -62,9 +67,23 @@
         "data": "Data"
       },
       "toasts": {
-        "pending": "Generazione documenti...",
-        "success": "Documenti di adeguamento generati con successo!",
-        "error": "Errore durante la generazione dei documenti"
+        "pending": "Applicazione in corso...",
+        "success": "Adeguamento applicato con successo!",
+        "error": "Errore durante l'applicazione dell'adeguamento"
+      },
+      "steps": {
+        "percentTitle": "Inserisci la percentuale",
+        "percentHint": "L'indice dell'anno pubblicato dall'ISTAT.",
+        "contractsTitle": "Seleziona i contratti",
+        "contractsHint": "Controlla il nuovo canone di ciascuno. Chi è stato adeguato da meno di un anno è bloccato.",
+        "applyTitle": "Applica l'adeguamento",
+        "applyHint": "Il canone cambia subito e l'inquilino riceve un'e-mail con il nuovo importo."
+      },
+      "confirm": {
+        "title": "Applicare l'adeguamento?",
+        "description_one": "{{count}} contratto riceverà un adeguamento del {{percent}} e l'inquilino sarà avvisato per e-mail. Non si può annullare.",
+        "description_other": "{{count}} contratti riceveranno un adeguamento del {{percent}} e gli inquilini saranno avvisati per e-mail. Non si può annullare.",
+        "button": "Applica"
       }
     },
     "schema": {
@@ -651,15 +670,15 @@
       },
       "indexPercent": {
         "title": "Indice di adeguamento (%)",
-        "content": "Inserisci la percentuale dell'anno (ad esempio 2,5). L'indice non viene calcolato dal sistema: va preso dalla pubblicazione ufficiale ISTAT. Sono ammessi valori tra -50% e +100%, diversi da 0."
+        "content": "Inserisci la percentuale dell'anno (ad esempio 3,5). L'indice non viene calcolato dal sistema: va preso dalla pubblicazione ufficiale ISTAT. Sono ammessi valori maggiori di 0 e fino a 100%."
       },
       "generateBtn": {
-        "title": "Genera adeguamenti",
-        "content": "Applica la percentuale ai contratti selezionati, calcola il nuovo canone, registra l'adeguamento e invia all'inquilino la comunicazione con il nuovo importo. Solo gli amministratori possono generarlo."
+        "title": "Applica l'adeguamento",
+        "content": "Dopo la conferma, il canone dei contratti selezionati cambia subito e ogni inquilino riceve un'e-mail. Solo gli amministratori possono applicarlo."
       },
       "eligibleTable": {
         "title": "Contratti idonei",
-        "content": "Seleziona i contratti che devono ricevere l'adeguamento con la casella su ogni riga. Un contratto già adeguato negli ultimi 330 giorni viene rifiutato, per evitare due adeguamenti nello stesso anno."
+        "content": "Seleziona i contratti e controlla la colonna con il nuovo canone. Un contratto adeguato negli ultimi 330 giorni è bloccato."
       },
       "generatedTable": {
         "title": "Adeguamenti generati",

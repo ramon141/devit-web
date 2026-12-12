@@ -19,6 +19,7 @@ const STEP_TARGETS = [
   'home-card-agentRanking',
   'home-card-appointmentsStatus',
   'home-card-upcomingRenewals',
+  'home-card-expiringMediations',
 ] as const
 
 const STEP_KEYS = [
@@ -37,6 +38,7 @@ const STEP_KEYS = [
   'agentRanking',
   'appointmentsStatus',
   'upcomingRenewals',
+  'expiringMediations',
 ] as const
 
 function buildSteps(t: TFunction<'home'>): Step[] {

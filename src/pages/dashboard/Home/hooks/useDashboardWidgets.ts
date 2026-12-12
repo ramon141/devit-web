@@ -20,6 +20,7 @@ export const WIDGET_IDS = [
   'agentRanking',
   'appointmentsStatus',
   'upcomingRenewals',
+  'expiringMediations',
 ] as const
 
 export type WidgetId = (typeof WIDGET_IDS)[number]

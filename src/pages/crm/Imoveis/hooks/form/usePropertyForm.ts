@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
-import { useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { DEFAULT_COUNTRY } from '@/shared/constants/domain/cities'
 import type { AxiosError } from 'axios'
@@ -13,11 +13,11 @@ import {
   getPropertyStatusHistoryControllerFindQueryKey,
   useAddressControllerCreate,
   useAddressControllerDeleteById,
-  useAddressControllerUpdateById,
-  usePropertyControllerCreate,
-  usePropertyControllerUpdateById,
+  addressControllerUpdateById,
+  propertyControllerCreate,
+  propertyControllerUpdateById,
 } from '@/api/generated/api'
-import type { PropertyWithRelations } from '@/api/generated/models'
+import type { AddressPartialExcludingCreatedAtUpdatedAt, NewProperty, PropertyWithRelations } from '@/api/generated/models'
 import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
 import { usePropertyDraft } from '@/pages/crm/Imoveis/contexts/PropertyDraftContext'
 import { usePropertyFeatureControllerCreate } from '@/api/generated/api'
@@ -26,6 +26,7 @@ import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/util
 import { emptyStringsToNull } from '@/shared/utils/convert/emptyStringsToNull'
 import { toNumberOrNull } from '@/shared/utils/convert/toNumberOrNull'
 import { extractDuplicateInfo, type PropertyDuplicateInfo } from '@/pages/crm/Imoveis/types/duplicate'
+import { uploadDraftFiles } from '@/pages/crm/Imoveis/utils/uploadDraftFiles'
 import { createPropertySchema, type PropertyFormValues } from '@/pages/crm/Imoveis/schemas/propertySchema'
 
 const emptyValues: PropertyFormValues = {
@@ -60,6 +61,8 @@ const emptyValues: PropertyFormValues = {
   region: '',
   postalCode: '',
 }
+
+type SaveRequest = { params: { allowDuplicateAddress: boolean } }
 
 type UsePropertyFormProps = {
   property?: PropertyWithRelations | null
@@ -109,11 +112,20 @@ export function usePropertyForm({ property, initialCategoryId, onSaved }: UsePro
   const { draft, resetDraft } = usePropertyDraft()
   const { mutateAsync: createFeature } = usePropertyFeatureControllerCreate()
   const { mutateAsync: createAddress } = useAddressControllerCreate()
-  const { mutateAsync: updateAddress } = useAddressControllerUpdateById()
   const { mutateAsync: deleteAddress } = useAddressControllerDeleteById()
   const [duplicateInfo, setDuplicateInfo] = useState<PropertyDuplicateInfo | null>(null)
-  const { mutateAsync: createProperty, isPending: creating } = usePropertyControllerCreate()
-  const { mutateAsync: updateProperty, isPending: updating } = usePropertyControllerUpdateById()
+  // Endereço repetido só avisa: depois da confirmação o mesmo envio vai com este parâmetro
+  const { mutateAsync: updateAddress } = useMutation({
+    mutationFn: ({ id, data, request }: { id: string; data: AddressPartialExcludingCreatedAtUpdatedAt; request: SaveRequest }) =>
+      addressControllerUpdateById(id, data, request),
+  })
+  const { mutateAsync: createProperty, isPending: creating } = useMutation({
+    mutationFn: ({ data, request }: { data: NewProperty; request: SaveRequest }) => propertyControllerCreate(data, request),
+  })
+  const { mutateAsync: updateProperty, isPending: updating } = useMutation({
+    mutationFn: ({ id, data }: { id: string; data: Parameters<typeof propertyControllerUpdateById>[1] }) =>
+      propertyControllerUpdateById(id, data),
+  })
 
   const form = useForm<PropertyFormValues>({
     resolver: zodResolver(createPropertySchema(t)),
@@ -136,7 +148,8 @@ export function usePropertyForm({ property, initialCategoryId, onSaved }: UsePro
     queryClient.invalidateQueries({ queryKey: getPropertyStatusHistoryControllerFindQueryKey() })
   }
 
-  async function saveProperty(values: PropertyFormValues) {
+  async function saveProperty(values: PropertyFormValues, allowDuplicateAddress: boolean) {
+    const request: SaveRequest = { params: { allowDuplicateAddress } }
     const cleaned = emptyStringsToNull(values)
     const addressData = {
       country: cleaned.country,
@@ -174,13 +187,14 @@ export function usePropertyForm({ property, initialCategoryId, onSaved }: UsePro
     }
 
     if (property?.id) {
-      await updateAddress({ id: property.addressId, data: addressData })
+      await updateAddress({ id: property.addressId, data: addressData, request })
       await updateProperty({ id: property.id, data: propertyData })
-      return property.id
+      return { id: property.id, failed: [] }
     }
 
     const address = await createAddress({ data: addressData })
     const created = await createProperty({
+      request,
       data: {
         ...propertyData,
         addressId: address.id ?? '',
@@ -196,8 +210,6 @@ export function usePropertyForm({ property, initialCategoryId, onSaved }: UsePro
         fees: draft.fees,
         rooms: draft.rooms,
         industrialAreas: draft.industrialAreas,
-        photos: draft.photos,
-        documents: draft.documents,
         owners: draft.owners,
       },
     }).catch(async (error: AxiosError<ApiErrorResponse>) => {
@@ -221,16 +233,21 @@ export function usePropertyForm({ property, initialCategoryId, onSaved }: UsePro
       )
     )
 
+    const failed = await uploadDraftFiles(createdId, draft)
+
     resetDraft()
-    return createdId
+    return { id: createdId, failed }
   }
 
-  function onSubmit(values: PropertyFormValues) {
-    promisePopup(saveProperty(values), {
+  function onSubmit(values: PropertyFormValues, allowDuplicateAddress = false) {
+    promisePopup(saveProperty(values, allowDuplicateAddress), {
       pending: property ? t('toasts.saveProperty.pendingUpdate') : t('toasts.saveProperty.pendingCreate'),
-      success: (savedId) => {
-        invalidateList(savedId)
-        onSaved(savedId)
+      success: ({ id, failed }) => {
+        invalidateList(id)
+        onSaved(id)
+
+        if (failed.length) return t('toasts.saveProperty.filesFailed', { files: failed.join(', ') })
+
         return property ? t('toasts.saveProperty.successUpdate') : t('toasts.saveProperty.successCreate')
       },
       error: (error: AxiosError<ApiErrorResponse>) => {
@@ -244,7 +261,11 @@ export function usePropertyForm({ property, initialCategoryId, onSaved }: UsePro
   return {
     form,
     isSubmitting: creating || updating,
-    onSubmit: form.handleSubmit(onSubmit),
+    onSubmit: form.handleSubmit((values) => onSubmit(values)),
+    confirmDuplicate: () => {
+      setDuplicateInfo(null)
+      void form.handleSubmit((values) => onSubmit(values, true))()
+    },
     duplicateInfo,
     closeDuplicate: () => setDuplicateInfo(null),
   }

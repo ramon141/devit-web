@@ -39,11 +39,13 @@
         "description": "Atualiza uma vez por ano o aluguel dos contratos ativos, conforme o índice de correção"
       },
       "index": {
-        "description": "Selecione os contratos ativos a reajustar (deixe tudo desmarcado para aplicar a todos os contratos ativos), informe a variação percentual e gere as comunicações.",
-        "indexPercentLabel": "Variação percentual do índice",
-        "indexPercentPlaceholder": "Ex. 5",
-        "generateButton": "Gerar documentos",
-        "indexPercentInvalid": "Informe uma variação entre -50 e +100, diferente de 0"
+        "indexPercentLabel": "Percentual do índice (%)",
+        "indexPercentPlaceholder": "Ex.: 3,5",
+        "indexPercentInvalid": "Informe um percentual maior que 0 e até 100",
+        "applyButton_one": "Aplicar reajuste a {{count}} contrato",
+        "applyButton_other": "Aplicar reajuste a {{count}} contratos",
+        "missingPercent": "Falta informar o percentual (passo 1).",
+        "missingContracts": "Falta marcar os contratos (passo 2)."
       },
       "eligibleTable": {
         "numero": "Número",
@@ -51,7 +53,10 @@
         "inquilino": "Inquilino",
         "proprietario": "Proprietário",
         "affittoAttuale": "Aluguel atual",
-        "emptyMessage": "Nenhum contrato ativo encontrado."
+        "emptyMessage": "Nenhum contrato ativo encontrado.",
+        "nuovoAffitto": "Novo aluguel",
+        "alreadyAdjusted": "Já reajustado em {{date}}",
+        "selectAll": "Marcar todos os disponíveis"
       },
       "generatedTable": {
         "title": "Últimos reajustes gerados",
@@ -62,9 +67,23 @@
         "data": "Data"
       },
       "toasts": {
-        "pending": "Gerando documentos...",
-        "success": "Documentos de reajuste gerados com sucesso!",
-        "error": "Erro ao gerar os documentos"
+        "pending": "Aplicando reajuste...",
+        "success": "Reajuste aplicado com sucesso!",
+        "error": "Erro ao aplicar o reajuste"
+      },
+      "steps": {
+        "percentTitle": "Informe o percentual",
+        "percentHint": "O índice do ano publicado pelo ISTAT.",
+        "contractsTitle": "Marque os contratos",
+        "contractsHint": "Confira o novo aluguel de cada um. Quem já foi reajustado há menos de um ano fica bloqueado.",
+        "applyTitle": "Aplique o reajuste",
+        "applyHint": "O aluguel muda na hora e o inquilino recebe um e-mail com o novo valor."
+      },
+      "confirm": {
+        "title": "Aplicar o reajuste?",
+        "description_one": "{{count}} contrato receberá {{percent}} de reajuste e o inquilino será avisado por e-mail. Não é possível desfazer.",
+        "description_other": "{{count}} contratos receberão {{percent}} de reajuste e os inquilinos serão avisados por e-mail. Não é possível desfazer.",
+        "button": "Aplicar"
       }
     },
     "schema": {
@@ -651,15 +670,15 @@
       },
       "indexPercent": {
         "title": "Índice de reajuste (%)",
-        "content": "Informe o percentual do ano (por exemplo, 2,5). O sistema não calcula o índice: ele deve ser tirado da publicação oficial do ISTAT. São aceitos valores entre -50% e +100%, diferentes de 0."
+        "content": "Informe o percentual do ano (por exemplo, 3,5). O sistema não calcula o índice: ele deve ser tirado da publicação oficial do ISTAT. São aceitos valores maiores que 0 e até 100%."
       },
       "generateBtn": {
-        "title": "Gerar reajustes",
-        "content": "Aplica o percentual aos contratos selecionados, calcula o novo aluguel, registra o reajuste e envia ao inquilino a comunicação com o novo valor. Só administradores podem gerar."
+        "title": "Aplicar o reajuste",
+        "content": "Após a confirmação, o aluguel dos contratos marcados muda na hora e cada inquilino recebe um e-mail. Só administradores podem aplicar."
       },
       "eligibleTable": {
         "title": "Contratos elegíveis",
-        "content": "Marque os contratos que devem receber o reajuste na caixa de cada linha. Contrato já reajustado nos últimos 330 dias é recusado, para evitar dois reajustes no mesmo ano."
+        "content": "Marque os contratos e confira a coluna com o novo aluguel. Contrato reajustado nos últimos 330 dias fica bloqueado."
       },
       "generatedTable": {
         "title": "Reajustes gerados",

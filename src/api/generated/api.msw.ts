@@ -77,6 +77,7 @@ import type {
   LoopbackCount,
   MarketingCampaignControllerList200Item,
   MarketingCampaignControllerSend200,
+  MarketingSenderControllerSenders200Item,
   MarketingWhatsappControllerQrCode200,
   MarketingWhatsappControllerRegisterWebhook200,
   MarketingWhatsappControllerStatus200,
@@ -297,6 +298,8 @@ export const getMarketingWhatsappControllerRegisterWebhookResponseMock = (overri
 export const getMarketingWhatsappControllerWebhookStatusResponseMock = (overrideResponse: Partial< MarketingWhatsappControllerWebhookStatus200 > = {}): MarketingWhatsappControllerWebhookStatus200 => ({configured: faker.datatype.boolean(), currentUrl: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), expectedUrl: faker.string.alpha({length: {min: 10, max: 20}}), ...overrideResponse})
 
 export const getMarketingCampaignControllerListResponseMock = (): MarketingCampaignControllerList200Item[] => (Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({campaignId: faker.string.alpha({length: {min: 10, max: 20}}), channel: faker.string.alpha({length: {min: 10, max: 20}}), subject: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), sentAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), total: faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), sent: faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), failed: faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), read: faker.number.float({min: undefined, max: undefined, fractionDigits: 2})})))
+
+export const getMarketingSenderControllerSendersResponseMock = (): MarketingSenderControllerSenders200Item[] => (Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({office: faker.helpers.arrayElement(['naples','portici'] as const), email: faker.string.alpha({length: {min: 10, max: 20}})})))
 
 export const getUserHomeWidgetControllerReplaceResponseMock = (overrideResponse: Partial< UserHomeWidgetControllerReplace200 > = {}): UserHomeWidgetControllerReplace200 => ({widgets: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({widgetKey: faker.string.alpha({length: {min: 1, max: 60}}), size: faker.helpers.arrayElement(['small','medium','large'] as const), collapsed: faker.datatype.boolean()})), ...overrideResponse})
 
@@ -1473,6 +1476,18 @@ export const getMarketingCampaignControllerListMockHandler = (overrideResponse?:
     return new HttpResponse(JSON.stringify(overrideResponse !== undefined
     ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
     : getMarketingCampaignControllerListResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getMarketingSenderControllerSendersMockHandler = (overrideResponse?: MarketingSenderControllerSenders200Item[] | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<MarketingSenderControllerSenders200Item[]> | MarketingSenderControllerSenders200Item[]), options?: RequestHandlerOptions) => {
+  return http.get('*/marketing-senders', async (info) => {
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getMarketingSenderControllerSendersResponseMock()),
       { status: 200,
         headers: { 'Content-Type': 'application/json' }
       })
@@ -3751,6 +3766,7 @@ export const getDevitApiMock = () => [
   getMarketingWhatsappControllerRegisterWebhookMockHandler(),
   getMarketingWhatsappControllerWebhookStatusMockHandler(),
   getMarketingCampaignControllerListMockHandler(),
+  getMarketingSenderControllerSendersMockHandler(),
   getUserHomeWidgetControllerReplaceMockHandler(),
   getUserHomeWidgetControllerListMockHandler(),
   getPropertyMediationExpiryControllerExpiringMockHandler(),

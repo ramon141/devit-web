@@ -450,6 +450,10 @@ import type {
   MarketingCampaignControllerSend415,
   MarketingCampaignControllerSend422,
   MarketingCampaignControllerSendBody,
+  MarketingSenderControllerSenders200Item,
+  MarketingSenderControllerSenders400,
+  MarketingSenderControllerSenders401,
+  MarketingSenderControllerSenders422,
   MarketingWhatsappControllerQrCode200,
   MarketingWhatsappControllerQrCode400,
   MarketingWhatsappControllerQrCode401,
@@ -7455,6 +7459,99 @@ export function useMarketingCampaignControllerList<TData = Awaited<ReturnType<ty
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getMarketingCampaignControllerListQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary E-mail remetente de cada escritório
+ */
+export const marketingSenderControllerSenders = (
+    
+ options?: SecondParameter<typeof mutator>,signal?: AbortSignal
+) => {
+      
+      
+      return mutator<MarketingSenderControllerSenders200Item[]>(
+      {url: `/marketing-senders`, method: 'GET', signal
+    },
+      options);
+    }
+  
+
+
+
+export const getMarketingSenderControllerSendersQueryKey = () => {
+    return [
+    `/marketing-senders`
+    ] as const;
+    }
+
+    
+export const getMarketingSenderControllerSendersQueryOptions = <TData = Awaited<ReturnType<typeof marketingSenderControllerSenders>>, TError = ErrorType<MarketingSenderControllerSenders400 | MarketingSenderControllerSenders401 | MarketingSenderControllerSenders422>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof marketingSenderControllerSenders>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getMarketingSenderControllerSendersQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof marketingSenderControllerSenders>>> = ({ signal }) => marketingSenderControllerSenders(requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof marketingSenderControllerSenders>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type MarketingSenderControllerSendersQueryResult = NonNullable<Awaited<ReturnType<typeof marketingSenderControllerSenders>>>
+export type MarketingSenderControllerSendersQueryError = ErrorType<MarketingSenderControllerSenders400 | MarketingSenderControllerSenders401 | MarketingSenderControllerSenders422>
+
+
+export function useMarketingSenderControllerSenders<TData = Awaited<ReturnType<typeof marketingSenderControllerSenders>>, TError = ErrorType<MarketingSenderControllerSenders400 | MarketingSenderControllerSenders401 | MarketingSenderControllerSenders422>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof marketingSenderControllerSenders>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof marketingSenderControllerSenders>>,
+          TError,
+          Awaited<ReturnType<typeof marketingSenderControllerSenders>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMarketingSenderControllerSenders<TData = Awaited<ReturnType<typeof marketingSenderControllerSenders>>, TError = ErrorType<MarketingSenderControllerSenders400 | MarketingSenderControllerSenders401 | MarketingSenderControllerSenders422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof marketingSenderControllerSenders>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof marketingSenderControllerSenders>>,
+          TError,
+          Awaited<ReturnType<typeof marketingSenderControllerSenders>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMarketingSenderControllerSenders<TData = Awaited<ReturnType<typeof marketingSenderControllerSenders>>, TError = ErrorType<MarketingSenderControllerSenders400 | MarketingSenderControllerSenders401 | MarketingSenderControllerSenders422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof marketingSenderControllerSenders>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary E-mail remetente de cada escritório
+ */
+
+export function useMarketingSenderControllerSenders<TData = Awaited<ReturnType<typeof marketingSenderControllerSenders>>, TError = ErrorType<MarketingSenderControllerSenders400 | MarketingSenderControllerSenders401 | MarketingSenderControllerSenders422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof marketingSenderControllerSenders>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getMarketingSenderControllerSendersQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

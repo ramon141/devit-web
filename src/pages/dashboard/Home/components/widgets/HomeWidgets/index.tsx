@@ -15,6 +15,7 @@ import IncompletePropertiesCard from '@/pages/dashboard/Home/components/property
 import AgentRankingCard from '@/pages/dashboard/Home/components/leadCards/AgentRankingCard'
 import AppointmentsStatusCard from '@/pages/dashboard/Home/components/appointmentCards/AppointmentsStatusCard'
 import UpcomingRenewalsCard from '@/pages/dashboard/Home/components/appointmentCards/UpcomingRenewalsCard'
+import ExpiringMediationsCard from '@/pages/dashboard/Home/components/expiringMediations/ExpiringMediationsCard'
 
 type HomeWidgetsProps = {
   layout: WidgetLayout[]
@@ -66,6 +67,7 @@ function HomeWidgets({
     agentRanking: <AgentRankingCard />,
     appointmentsStatus: <AppointmentsStatusCard />,
     upcomingRenewals: <UpcomingRenewalsCard />,
+    expiringMediations: <ExpiringMediationsCard />,
   }
 
   return (

@@ -1,8 +1,4 @@
-import { CalculatorIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Input } from '@/components/ui/form/input'
-import { Button } from '@/components/ui/display/button'
-import FormFieldWrapper from '@/components/form/FormFieldWrapper'
 import ExportMenu from '@/components/list/ExportMenu'
 import PageHeaderAction from '@/components/layout/page/PageHeaderAction'
 import JoyrideWrapper from '@/components/feedback/JoyrideWrapper'
@@ -11,6 +7,9 @@ import { useRentalAdjustments } from '@/pages/Operazioni/Locazioni/Adeguamenti/h
 import { useAdeguamentiTour } from '@/pages/Operazioni/Locazioni/Adeguamenti/hooks/useAdeguamentiTour'
 import EligibleContractsTable from '@/pages/Operazioni/Locazioni/Adeguamenti/components/EligibleContractsTable'
 import GeneratedAdjustmentsTable from '@/pages/Operazioni/Locazioni/Adeguamenti/components/GeneratedAdjustmentsTable'
+import StepSection from '@/pages/Operazioni/Locazioni/Adeguamenti/components/StepSection'
+import PercentStep from '@/pages/Operazioni/Locazioni/Adeguamenti/components/PercentStep'
+import ApplyStep from '@/pages/Operazioni/Locazioni/Adeguamenti/components/ApplyStep'
 
 function AdeguamentiCanone() {
   const { t } = useTranslation('operazioni')
@@ -20,6 +19,10 @@ function AdeguamentiCanone() {
     generated,
     selectedIds,
     toggleSelected,
+    adjustedAt,
+    allSelected,
+    toggleAll,
+    previewPercent,
     indexPercent,
     indexPercentError,
     isIndexPercentValid,
@@ -40,44 +43,52 @@ function AdeguamentiCanone() {
       />
       <TourFab onClick={startTour} />
 
-      <p className="mb-4 text-sm text-muted-foreground">{t('locazioni.adeguamenti.index.description')}</p>
+      <PageHeaderAction>
+        <ExportMenu path="/rental-adjustments/export" />
+      </PageHeaderAction>
 
-      <div className="mb-4 flex flex-wrap items-end gap-3">
-        <div id="adeguamenti-index-filter" className="w-48">
-          <FormFieldWrapper
-            label={t('locazioni.adeguamenti.index.indexPercentLabel')}
-            error={indexPercentError ? t('locazioni.adeguamenti.index.indexPercentInvalid') : undefined}
-          >
-            <Input
-              value={indexPercent}
-              onChange={(event) => setIndexPercent(event.target.value)}
-              type="number"
-              step="0.01"
-              placeholder={t('locazioni.adeguamenti.index.indexPercentPlaceholder')}
-            />
-          </FormFieldWrapper>
-        </div>
-        <Button
-          id="adeguamenti-generate-btn"
-          className="h-10"
-          onClick={generateAdjustments}
-          disabled={!isIndexPercentValid || isGenerating}
-        >
-          <CalculatorIcon data-icon="inline-start" />
-          {t('locazioni.adeguamenti.index.generateButton')}
-        </Button>
+      <StepSection
+        number={1}
+        title={t('locazioni.adeguamenti.steps.percentTitle')}
+        hint={t('locazioni.adeguamenti.steps.percentHint')}
+      >
+        <PercentStep
+          value={indexPercent}
+          hasError={indexPercentError}
+          onChange={setIndexPercent}
+        />
+      </StepSection>
 
-        <PageHeaderAction>
-          <ExportMenu path="/rental-adjustments/export" />
-        </PageHeaderAction>
-      </div>
+      <StepSection
+        number={2}
+        title={t('locazioni.adeguamenti.steps.contractsTitle')}
+        hint={t('locazioni.adeguamenti.steps.contractsHint')}
+      >
+        <EligibleContractsTable
+          contracts={contracts}
+          isLoading={isLoading}
+          selectedIds={selectedIds}
+          adjustedAt={adjustedAt}
+          previewPercent={previewPercent}
+          allSelected={allSelected}
+          onToggleAll={toggleAll}
+          onToggle={toggleSelected}
+        />
+      </StepSection>
 
-      <EligibleContractsTable
-        contracts={contracts}
-        isLoading={isLoading}
-        selectedIds={selectedIds}
-        onToggle={toggleSelected}
-      />
+      <StepSection
+        number={3}
+        title={t('locazioni.adeguamenti.steps.applyTitle')}
+        hint={t('locazioni.adeguamenti.steps.applyHint')}
+      >
+        <ApplyStep
+          count={selectedIds.length}
+          percent={indexPercent}
+          isValid={isIndexPercentValid}
+          isApplying={isGenerating}
+          onApply={generateAdjustments}
+        />
+      </StepSection>
 
       <GeneratedAdjustmentsTable adjustments={generated} />
     </div>

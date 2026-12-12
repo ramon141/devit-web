@@ -165,10 +165,14 @@
     "upcomingRenewals": {
       "title": "Contratti di locazione in scadenza",
       "content": "Contratti di locazione che terminano (fine validità, non data di incasso) nei prossimi 30 giorni."
+    },
+    "expiringMediations": {
+      "title": "Incarichi dei proprietari in scadenza",
+      "content": "Incarichi con i proprietari che scadono nei prossimi 30 giorni."
     }
   },
   "expiringMediations": {
-    "title": "Contratti in scadenza",
+    "title": "Incarichi dei proprietari in scadenza",
     "empty": "Nessun mandato in scadenza nei prossimi 30 giorni.",
     "expires": "Scade il {{date}} (tra {{count}} giorni)",
     "renewable": "Rinnovo automatico",

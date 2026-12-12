@@ -1,5 +1,5 @@
 import { StatusBadge } from '@/components/ui/display/status-badge'
-import { XIcon } from 'lucide-react'
+import { CheckIcon, XIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/display/button'
 import ModalRegister from '@/components/feedback/ModalRegister'
@@ -9,6 +9,7 @@ import type { PropertyDuplicateInfo, PropertyDuplicateViolation } from '@/pages/
 type PropertyDuplicateModalProps = {
   info: PropertyDuplicateInfo | null
   onClose: () => void
+  onConfirm: () => void
 }
 
 function Violation({ violation }: { violation: PropertyDuplicateViolation }) {
@@ -40,11 +41,12 @@ function Violation({ violation }: { violation: PropertyDuplicateViolation }) {
   )
 }
 
-// Bloqueio de duplicidade: mostra o motivo exato, o imóvel existente e quem é o responsável
-function PropertyDuplicateModal({ info, onClose }: PropertyDuplicateModalProps) {
+// Aviso de duplicidade (só o código repetido impede de salvar): mostra o motivo exato, o imóvel existente e quem é o responsável
+function PropertyDuplicateModal({ info, onClose, onConfirm }: PropertyDuplicateModalProps) {
   const { t } = useTranslation('imoveis')
   const violations = info?.violations ?? []
   const canTransfer = violations.some((violation) => violation.canTransfer)
+  const canConfirm = violations.length > 0 && violations.every((violation) => violation.rule === 'same_address')
 
   return (
     <ModalRegister open={info !== null} onOpenChange={(open) => !open && onClose()} title={t('broker.duplicate.title')}>
@@ -55,11 +57,17 @@ function PropertyDuplicateModal({ info, onClose }: PropertyDuplicateModalProps) 
 
         {!canTransfer && <p className="text-sm text-muted-foreground">{t('broker.duplicate.transferHint')}</p>}
 
-        <div className="flex justify-end">
-          <Button type="button" onClick={onClose}>
+        <div className="flex justify-end gap-2">
+          <Button type="button" variant={canConfirm ? 'outline' : 'default'} onClick={onClose}>
             <XIcon data-icon="inline-start" />
             {t('broker.duplicate.close')}
           </Button>
+          {canConfirm && (
+            <Button type="button" onClick={onConfirm}>
+              <CheckIcon data-icon="inline-start" />
+              {t('broker.duplicate.confirm')}
+            </Button>
+          )}
         </div>
       </div>
     </ModalRegister>

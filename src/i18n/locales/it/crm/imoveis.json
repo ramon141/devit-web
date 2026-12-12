@@ -738,6 +738,7 @@
       "error": "Errore durante la duplicazione dell'immobile"
     },
     "saveProperty": {
+      "filesFailed": "Immobile salvato, ma questi file non sono stati caricati: {{files}}. Aggiungili dalla scheda.",
       "pendingUpdate": "Salvataggio immobile...",
       "pendingCreate": "Creazione immobile...",
       "successUpdate": "Immobile aggiornato con successo!",
@@ -1267,7 +1268,8 @@
       "phone": "Tel. {{phone}}",
       "since": "Responsabile dal {{date}}",
       "close": "Chiudi",
-      "transferHint": "L'immobile appartiene già a un altro agente: solo la gestione può trasferirlo."
+      "confirm": "Salva comunque",
+      "transferHint": "Se si tratta di un altro immobile puoi salvare comunque. Il trasferimento di quello esistente spetta alla gestione."
     },
     "createPlaceholder": "Come chi registra"
   }

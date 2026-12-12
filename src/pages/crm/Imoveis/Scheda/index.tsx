@@ -46,7 +46,7 @@ function PropertyScheda() {
   const stayRef = useRef(false)
   const saveMode = useMemo(() => (isNew ? undefined : { stayRef }), [isNew])
 
-  const { form, isSubmitting, onSubmit, duplicateInfo, closeDuplicate } = usePropertyForm({
+  const { form, isSubmitting, onSubmit, duplicateInfo, closeDuplicate, confirmDuplicate } = usePropertyForm({
     property,
     initialCategoryId: isNew ? (searchParams.get('categoryId') ?? undefined) : undefined,
     onSaved: (savedId) => {
@@ -92,7 +92,7 @@ function PropertyScheda() {
       />
       <TourFab onClick={startTour} className="bottom-24 lg:right-[20.5rem] lg:bottom-6" />
 
-      <PropertyDuplicateModal info={duplicateInfo} onClose={closeDuplicate} />
+      <PropertyDuplicateModal info={duplicateInfo} onClose={closeDuplicate} onConfirm={confirmDuplicate} />
 
       <div className="flex h-full min-h-0 flex-col lg:-mb-16 lg:h-auto lg:flex-1">
         {notFound ? (

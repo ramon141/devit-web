@@ -4,6 +4,7 @@ import {
   useRentalContractControllerCount,
   useRentalContractControllerFind,
 } from '@/api/generated/api'
+import type { RentalContractFilterIncludeItem } from '@/api/generated/models'
 import { useListPagination } from '@/shared/hooks/ui/useListPagination'
 import { useBrokerListParams } from '@/shared/hooks/search/useBrokerListParams'
 import { toLikePattern } from '@/shared/utils/text/toLikePattern'
@@ -35,6 +36,16 @@ export const emptyRentalContractFilters: RentalContractFiltersValues = {
   onlyMine: false,
   orderBy: '',
 }
+
+// Relações que a janela do contrato precisa
+export const RENTAL_CONTRACT_INCLUDE: RentalContractFilterIncludeItem[] = [
+  { relation: 'property', scope: { include: [{ relation: 'responsibleBroker' }] } },
+  { relation: 'tenant' },
+  { relation: 'owner' },
+  { relation: 'lastChangedBy' },
+  { relation: 'rentalContractOwners', scope: { include: [{ relation: 'person' }] } },
+  { relation: 'rentalContractTenants', scope: { include: [{ relation: 'person' }] } },
+]
 
 function buildWhere(search: string, filters: RentalContractFiltersValues) {
   const conditions: Record<string, unknown>[] = []
@@ -68,14 +79,7 @@ export function useRentalContractList() {
     ...brokerParams,
     filter: {
       where,
-      include: [
-        { relation: 'property', scope: { include: [{ relation: 'responsibleBroker' }] } },
-        { relation: 'tenant' },
-        { relation: 'owner' },
-        { relation: 'lastChangedBy' },
-        { relation: 'rentalContractOwners', scope: { include: [{ relation: 'person' }] } },
-        { relation: 'rentalContractTenants', scope: { include: [{ relation: 'person' }] } },
-      ],
+      include: RENTAL_CONTRACT_INCLUDE,
       order: filters.orderBy ? recordOrderToFilter(filters.orderBy) : ['startDate DESC'],
       limit: pageSize,
       skip,

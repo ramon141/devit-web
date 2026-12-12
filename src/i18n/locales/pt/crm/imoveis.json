@@ -738,6 +738,7 @@
       "error": "Erro ao duplicar o imóvel"
     },
     "saveProperty": {
+      "filesFailed": "Imóvel salvo, mas estes arquivos não foram enviados: {{files}}. Adicione-os na ficha.",
       "pendingUpdate": "Salvando imóvel...",
       "pendingCreate": "Criando imóvel...",
       "successUpdate": "Imóvel atualizado com sucesso!",
@@ -1267,7 +1268,8 @@
       "phone": "Tel. {{phone}}",
       "since": "Responsável desde {{date}}",
       "close": "Fechar",
-      "transferHint": "O imóvel já pertence a outro corretor: só a gestão pode transferir."
+      "confirm": "Salvar mesmo assim",
+      "transferHint": "Se for outro imóvel, você pode salvar mesmo assim. A transferência do existente é feita pela gestão."
     },
     "createPlaceholder": "Quem está cadastrando"
   }

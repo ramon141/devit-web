@@ -6,6 +6,7 @@ import {
   CalendarCheck,
   CalendarClock,
   Clock3,
+  FileClock,
   FileWarning,
   PieChart,
   Timer,
@@ -35,4 +36,5 @@ export const WIDGET_CATALOG: WidgetCatalogEntry[] = [
   { id: 'agentRanking', icon: Trophy },
   { id: 'appointmentsStatus', icon: Calendar },
   { id: 'upcomingRenewals', icon: CalendarClock },
+  { id: 'expiringMediations', icon: FileClock },
 ]
