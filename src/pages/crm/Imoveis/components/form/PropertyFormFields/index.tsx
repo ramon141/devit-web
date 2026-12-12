@@ -9,6 +9,8 @@ import { cn } from '@/shared/lib/utils'
 import { Tabs, TabsContent } from '@/components/ui/display/tabs'
 import { usePropertyRequiredFields, type RequiredField } from '@/pages/crm/Imoveis/hooks/form/usePropertyRequiredFields'
 import PropertySectionsSidebar from '@/pages/crm/Imoveis/components/form/PropertySectionsSidebar'
+import PropertyFloatingMenu from '@/pages/crm/Imoveis/components/form/PropertyFloatingMenu'
+import { useFloatingMenuPreference } from '@/pages/crm/Imoveis/hooks/form/useFloatingMenuPreference'
 import PropertyGeneralTab from '@/pages/crm/Imoveis/components/tabs/PropertyGeneralTab'
 import PropertyPriceTab from '@/pages/crm/Imoveis/components/tabs/PropertyPriceTab'
 import PropertyLocationTab from '@/pages/crm/Imoveis/components/tabs/PropertyLocationTab'
@@ -65,6 +67,7 @@ function PropertyFormFields({
   const navigate = useNavigate()
   const saveMode = usePropertySaveMode()
   const [previewOpen, setPreviewOpen] = useState(false)
+  const { floating, setFloating } = useFloatingMenuPreference()
   const canSeeInternalNote =
     !propertyId || Auth.isAdmin() || responsibleBrokerId === UserInfo.getUserId()
 
@@ -244,7 +247,13 @@ function PropertyFormFields({
         onCancel={() => navigate('/gestionale/proprieta')}
         onSave={handleSidebarSave}
         onPreview={() => setPreviewOpen(true)}
+        floating={floating}
+        onFloatingChange={setFloating}
       />
+
+      {floating && (
+        <PropertyFloatingMenu sections={sections} activeValue={activeTab} onSelect={onActiveTabChange} />
+      )}
 
       <PropertySitePreviewModal
         open={previewOpen}

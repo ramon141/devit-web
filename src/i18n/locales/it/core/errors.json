@@ -141,5 +141,10 @@
   "error_message_weak_password": "La password deve contenere almeno 8 caratteri, con maiuscola, minuscola, numero e carattere speciale",
   "error_message_password_reset_service_invalid_token": "Link di reimpostazione non valido o scaduto",
   "error_message_challenge_failed": "Verifica anti-robot non superata. Riprova.",
-  "error_message_missing_content": "Inserisci il contenuto della campagna"
+  "error_message_missing_content": "Inserisci il contenuto della campagna",
+  "error_message_mediation_not_expiring": "Nessun mandato in scadenza per questo immobile.",
+  "error_message_mediation_contact_denied": "Solo il consulente responsabile o un amministratore può contattare il proprietario.",
+  "error_message_mediation_email_missing": "Il proprietario non ha un indirizzo e-mail registrato.",
+  "error_message_mediation_phone_missing": "Il proprietario non ha un numero di telefono registrato.",
+  "error_message_mediation_send_failed": "Invio non riuscito. Riprova tra qualche istante."
 }

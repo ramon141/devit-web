@@ -212,7 +212,8 @@
       "waitlist": "Lista de espera",
       "photos": "Fotos",
       "documents": "Documentos"
-    }
+    },
+    "floatingMenu": "Menu que acompanha o mouse"
   },
   "scheda": {
     "registryNote": "Informação de registro interno: fica guardada no imóvel, mas não altera o site nem os relatórios.",
@@ -254,7 +255,7 @@
       "agentLabel": "Agente responsável",
       "agentPlaceholder": "Nenhum",
       "mediationTypeLabel": "Tipo de mediação",
-      "mediationTypeHint": "Indica o tipo de acordo com o proprietário para a venda ou o aluguel. Exclusiva: só esta imobiliária pode oferecer o imóvel. Não exclusiva: outras imobiliárias ou o proprietário também podem. Verbal: acordo não escrito. Informação: imóvel apenas indicado, sem um mandato formal. Parceria: o trabalho é feito junto com outra imobiliária.",
+      "mediationTypeHint": "Indica o tipo de acordo com o proprietário para a venda ou o aluguel. Contrato em regime de exclusividade: só esta imobiliária pode oferecer o imóvel. Contrato sem exclusividade: outras imobiliárias ou o proprietário também podem. Verbal: acordo não escrito. Notícia: imóvel apenas indicado, sem um mandato formal. Parceria: o trabalho é feito junto com outra imobiliária.",
       "mediationTypePlaceholder": "Nenhum",
       "subtypeSelectPlaceholder": "Selecione a tipologia",
       "subtypeLabel": "Tipologia",
@@ -890,11 +891,11 @@
       "gold": "Gold"
     },
     "mediation": {
-      "exclusive": "Exclusiva",
+      "exclusive": "Contrato em regime de exclusividade",
       "verbal": "Verbal",
-      "information": "Informação",
+      "information": "Notícia",
       "partnership": "Parceria",
-      "open": "Não exclusiva"
+      "open": "Contrato sem exclusividade"
     },
     "availability": {
       "available": "Livre",

@@ -166,5 +166,25 @@
       "title": "Contratos de aluguel a vencer",
       "content": "Contratos de aluguel que chegam ao fim (fim da vigência, não data de cobrança) nos próximos 30 dias."
     }
+  },
+  "expiringMediations": {
+    "title": "Contratos a vencer",
+    "empty": "Nenhum contrato vence nos próximos 30 dias.",
+    "expires": "Vence em {{date}} (daqui a {{count}} dias)",
+    "renewable": "Renovação automática",
+    "renewableMonths": "Renovação automática de {{months}} meses",
+    "notRenewable": "Sem renovação",
+    "ask": "Perguntar ao proprietário",
+    "noOwner": "Sem proprietário",
+    "dialogTitle": "Perguntar se quer renovar",
+    "channel": "Canal",
+    "email": "E-mail",
+    "whatsapp": "WhatsApp",
+    "message": "Mensagem",
+    "cancel": "Cancelar",
+    "send": "Enviar",
+    "pending": "Enviando...",
+    "success": "Pergunta enviada ao proprietário.",
+    "error": "Envio não realizado."
   }
 }

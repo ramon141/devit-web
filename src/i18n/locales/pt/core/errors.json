@@ -141,5 +141,10 @@
   "error_message_weak_password": "A senha deve ter ao menos 8 caracteres, com maiúscula, minúscula, número e caractere especial.",
   "error_message_password_reset_service_invalid_token": "Link de redefinição inválido ou expirado.",
   "error_message_challenge_failed": "Verificação anti-robô não aprovada. Tente novamente.",
-  "error_message_missing_content": "Informe o conteúdo da campanha."
+  "error_message_missing_content": "Informe o conteúdo da campanha.",
+  "error_message_mediation_not_expiring": "Nenhum contrato a vencer para este imóvel.",
+  "error_message_mediation_contact_denied": "Só o consultor responsável ou um administrador pode contatar o proprietário.",
+  "error_message_mediation_email_missing": "O proprietário não tem e-mail cadastrado.",
+  "error_message_mediation_phone_missing": "O proprietário não tem telefone cadastrado.",
+  "error_message_mediation_send_failed": "Envio não realizado. Tente novamente em instantes."
 }

@@ -8,6 +8,7 @@ import { useDashboardWidgets } from '@/pages/dashboard/Home/hooks/useDashboardWi
 import HomeWidgets from '@/pages/dashboard/Home/components/widgets/HomeWidgets'
 import WidgetSelectionFab from '@/pages/dashboard/Home/components/widgets/WidgetSelectionFab'
 import WidgetSelectionModal from '@/pages/dashboard/Home/components/widgets/WidgetSelectionModal'
+import ExpiringMediationsCard from '@/pages/dashboard/Home/components/expiringMediations/ExpiringMediationsCard'
 import DashboardWindowSelect from '@/pages/dashboard/Home/components/widgets/DashboardWindowSelect'
 
 const DORMANT_DAYS_KEY = 'dashboard.dormantDays'
@@ -62,6 +63,8 @@ function Home() {
       <div id="home-window-select" className="mb-4 flex justify-end">
         <DashboardWindowSelect value={dormantDays} onChange={handleWindowChange} />
       </div>
+
+      <ExpiringMediationsCard />
 
       <HomeWidgets
         layout={layout}

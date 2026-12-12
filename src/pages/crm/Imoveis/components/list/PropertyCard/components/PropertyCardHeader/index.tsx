@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/display/badge'
 import type { PropertyWithRelations } from '@/api/generated/models'
 import { getPurposeOptions, getStatusOptions } from '@/pages/crm/Imoveis/schemas/propertySchema'
 import { getPropertyStatusColor } from '@/pages/crm/Imoveis/schemas/propertyStatusColors'
+import { getMediationDaysLeft } from '@/shared/utils/property/mediationExpiry'
 import { getOptionLabel } from '@/shared/utils/convert/getOptionLabel'
 
 type PropertyCardHeaderProps = {
@@ -17,6 +18,7 @@ function isNew(createdAt?: string) {
 // Linha de identificação: finalidade, referência e situação
 function PropertyCardHeader({ property }: PropertyCardHeaderProps) {
   const { t } = useTranslation('imoveis')
+  const daysLeft = getMediationDaysLeft(property)
 
   return (
     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
@@ -25,9 +27,11 @@ function PropertyCardHeader({ property }: PropertyCardHeaderProps) {
         {getOptionLabel(getPurposeOptions(t), property.purpose)}
       </span>
 
-      <span className="font-medium text-muted-foreground">
+      <span className={daysLeft === null ? 'font-medium text-muted-foreground' : 'font-medium text-destructive'}>
         {t('card.reference', { code: property.code })}
       </span>
+
+      {daysLeft !== null && <Badge variant="destructive">{t('table.mediationExpiring', { count: daysLeft })}</Badge>}
 
       {isNew(property.createdAt) && <Badge variant="secondary">{t('card.new')}</Badge>}
 

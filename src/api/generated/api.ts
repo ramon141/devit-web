@@ -942,6 +942,18 @@ import type {
   PropertyLocationDetailControllerUpdateById422,
   PropertyLocationDetailPartial,
   PropertyLocationDetailWithRelations,
+  PropertyMediationExpiryControllerAskRenewal200,
+  PropertyMediationExpiryControllerAskRenewal400,
+  PropertyMediationExpiryControllerAskRenewal401,
+  PropertyMediationExpiryControllerAskRenewal403,
+  PropertyMediationExpiryControllerAskRenewal404,
+  PropertyMediationExpiryControllerAskRenewal415,
+  PropertyMediationExpiryControllerAskRenewal422,
+  PropertyMediationExpiryControllerAskRenewalBody,
+  PropertyMediationExpiryControllerExpiring200Item,
+  PropertyMediationExpiryControllerExpiring400,
+  PropertyMediationExpiryControllerExpiring401,
+  PropertyMediationExpiryControllerExpiring422,
   PropertyOwnerControllerDeleteById400,
   PropertyOwnerControllerDeleteById401,
   PropertyOwnerControllerDeleteById404,
@@ -1034,6 +1046,7 @@ import type {
   PublicAttachmentControllerRedirectToFile400,
   PublicAttachmentControllerRedirectToFile404,
   PublicAttachmentControllerRedirectToFile422,
+  PublicAttachmentControllerRedirectToFileParams,
   PublicHomeVideoControllerCurrent200,
   PublicHomeVideoControllerCurrent400,
   PublicHomeVideoControllerCurrent422,
@@ -7611,6 +7624,165 @@ export function useUserHomeWidgetControllerList<TData = Awaited<ReturnType<typeo
 
 
 
+/**
+ * @summary Contratos de mediação que vencem em breve
+ */
+export const propertyMediationExpiryControllerExpiring = (
+    
+ options?: SecondParameter<typeof mutator>,signal?: AbortSignal
+) => {
+      
+      
+      return mutator<PropertyMediationExpiryControllerExpiring200Item[]>(
+      {url: `/mediations/expiring`, method: 'GET', signal
+    },
+      options);
+    }
+  
+
+
+
+export const getPropertyMediationExpiryControllerExpiringQueryKey = () => {
+    return [
+    `/mediations/expiring`
+    ] as const;
+    }
+
+    
+export const getPropertyMediationExpiryControllerExpiringQueryOptions = <TData = Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>, TError = ErrorType<PropertyMediationExpiryControllerExpiring400 | PropertyMediationExpiryControllerExpiring401 | PropertyMediationExpiryControllerExpiring422>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPropertyMediationExpiryControllerExpiringQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>> = ({ signal }) => propertyMediationExpiryControllerExpiring(requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PropertyMediationExpiryControllerExpiringQueryResult = NonNullable<Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>>
+export type PropertyMediationExpiryControllerExpiringQueryError = ErrorType<PropertyMediationExpiryControllerExpiring400 | PropertyMediationExpiryControllerExpiring401 | PropertyMediationExpiryControllerExpiring422>
+
+
+export function usePropertyMediationExpiryControllerExpiring<TData = Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>, TError = ErrorType<PropertyMediationExpiryControllerExpiring400 | PropertyMediationExpiryControllerExpiring401 | PropertyMediationExpiryControllerExpiring422>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>,
+          TError,
+          Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePropertyMediationExpiryControllerExpiring<TData = Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>, TError = ErrorType<PropertyMediationExpiryControllerExpiring400 | PropertyMediationExpiryControllerExpiring401 | PropertyMediationExpiryControllerExpiring422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>,
+          TError,
+          Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePropertyMediationExpiryControllerExpiring<TData = Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>, TError = ErrorType<PropertyMediationExpiryControllerExpiring400 | PropertyMediationExpiryControllerExpiring401 | PropertyMediationExpiryControllerExpiring422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Contratos de mediação que vencem em breve
+ */
+
+export function usePropertyMediationExpiryControllerExpiring<TData = Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>, TError = ErrorType<PropertyMediationExpiryControllerExpiring400 | PropertyMediationExpiryControllerExpiring401 | PropertyMediationExpiryControllerExpiring422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof propertyMediationExpiryControllerExpiring>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPropertyMediationExpiryControllerExpiringQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Perguntar ao proprietário se renova
+ */
+export const propertyMediationExpiryControllerAskRenewal = (
+    propertyId: string,
+    propertyMediationExpiryControllerAskRenewalBody: BodyType<PropertyMediationExpiryControllerAskRenewalBody>,
+ options?: SecondParameter<typeof mutator>,signal?: AbortSignal
+) => {
+      
+      
+      return mutator<PropertyMediationExpiryControllerAskRenewal200>(
+      {url: `/mediations/${propertyId}/ask-renewal`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: propertyMediationExpiryControllerAskRenewalBody, signal
+    },
+      options);
+    }
+  
+
+
+export const getPropertyMediationExpiryControllerAskRenewalMutationOptions = <TError = ErrorType<PropertyMediationExpiryControllerAskRenewal400 | PropertyMediationExpiryControllerAskRenewal401 | PropertyMediationExpiryControllerAskRenewal403 | PropertyMediationExpiryControllerAskRenewal404 | PropertyMediationExpiryControllerAskRenewal415 | PropertyMediationExpiryControllerAskRenewal422>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof propertyMediationExpiryControllerAskRenewal>>, TError,{propertyId: string;data: BodyType<PropertyMediationExpiryControllerAskRenewalBody>}, TContext>, request?: SecondParameter<typeof mutator>}
+): UseMutationOptions<Awaited<ReturnType<typeof propertyMediationExpiryControllerAskRenewal>>, TError,{propertyId: string;data: BodyType<PropertyMediationExpiryControllerAskRenewalBody>}, TContext> => {
+
+const mutationKey = ['propertyMediationExpiryControllerAskRenewal'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof propertyMediationExpiryControllerAskRenewal>>, {propertyId: string;data: BodyType<PropertyMediationExpiryControllerAskRenewalBody>}> = (props) => {
+          const {propertyId,data} = props ?? {};
+
+          return  propertyMediationExpiryControllerAskRenewal(propertyId,data,requestOptions)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PropertyMediationExpiryControllerAskRenewalMutationResult = NonNullable<Awaited<ReturnType<typeof propertyMediationExpiryControllerAskRenewal>>>
+    export type PropertyMediationExpiryControllerAskRenewalMutationBody = BodyType<PropertyMediationExpiryControllerAskRenewalBody>
+    export type PropertyMediationExpiryControllerAskRenewalMutationError = ErrorType<PropertyMediationExpiryControllerAskRenewal400 | PropertyMediationExpiryControllerAskRenewal401 | PropertyMediationExpiryControllerAskRenewal403 | PropertyMediationExpiryControllerAskRenewal404 | PropertyMediationExpiryControllerAskRenewal415 | PropertyMediationExpiryControllerAskRenewal422>
+
+    /**
+ * @summary Perguntar ao proprietário se renova
+ */
+export const usePropertyMediationExpiryControllerAskRenewal = <TError = ErrorType<PropertyMediationExpiryControllerAskRenewal400 | PropertyMediationExpiryControllerAskRenewal401 | PropertyMediationExpiryControllerAskRenewal403 | PropertyMediationExpiryControllerAskRenewal404 | PropertyMediationExpiryControllerAskRenewal415 | PropertyMediationExpiryControllerAskRenewal422>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof propertyMediationExpiryControllerAskRenewal>>, TError,{propertyId: string;data: BodyType<PropertyMediationExpiryControllerAskRenewalBody>}, TContext>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof propertyMediationExpiryControllerAskRenewal>>,
+        TError,
+        {propertyId: string;data: BodyType<PropertyMediationExpiryControllerAskRenewalBody>},
+        TContext
+      > => {
+
+      const mutationOptions = getPropertyMediationExpiryControllerAskRenewalMutationOptions(options);
+
+      return useMutation(mutationOptions, queryClient);
+    }
+    
 /**
  * @summary Count Neighborhoods
  */
@@ -15270,12 +15442,14 @@ export function usePropertyTypeControllerFind<TData = Awaited<ReturnType<typeof 
  */
 export const publicAttachmentControllerRedirectToFile = (
     id: string,
+    params?: PublicAttachmentControllerRedirectToFileParams,
  options?: SecondParameter<typeof mutator>,signal?: AbortSignal
 ) => {
       
       
       return mutator<unknown>(
-      {url: `/public/attachments/${id}`, method: 'GET', signal
+      {url: `/public/attachments/${id}`, method: 'GET',
+        params, signal
     },
       options);
     }
@@ -15283,23 +15457,25 @@ export const publicAttachmentControllerRedirectToFile = (
 
 
 
-export const getPublicAttachmentControllerRedirectToFileQueryKey = (id?: string,) => {
+export const getPublicAttachmentControllerRedirectToFileQueryKey = (id?: string,
+    params?: PublicAttachmentControllerRedirectToFileParams,) => {
     return [
-    `/public/attachments/${id}`
+    `/public/attachments/${id}`, ...(params ? [params]: [])
     ] as const;
     }
 
     
-export const getPublicAttachmentControllerRedirectToFileQueryOptions = <TData = Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>, TError = ErrorType<unknown | PublicAttachmentControllerRedirectToFile400 | PublicAttachmentControllerRedirectToFile404 | PublicAttachmentControllerRedirectToFile422>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+export const getPublicAttachmentControllerRedirectToFileQueryOptions = <TData = Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>, TError = ErrorType<unknown | PublicAttachmentControllerRedirectToFile400 | PublicAttachmentControllerRedirectToFile404 | PublicAttachmentControllerRedirectToFile422>>(id: string,
+    params?: PublicAttachmentControllerRedirectToFileParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getPublicAttachmentControllerRedirectToFileQueryKey(id);
+  const queryKey =  queryOptions?.queryKey ?? getPublicAttachmentControllerRedirectToFileQueryKey(id,params);
 
   
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>> = ({ signal }) => publicAttachmentControllerRedirectToFile(id, requestOptions, signal);
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>> = ({ signal }) => publicAttachmentControllerRedirectToFile(id,params, requestOptions, signal);
 
       
 
@@ -15313,7 +15489,8 @@ export type PublicAttachmentControllerRedirectToFileQueryError = ErrorType<unkno
 
 
 export function usePublicAttachmentControllerRedirectToFile<TData = Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>, TError = ErrorType<unknown | PublicAttachmentControllerRedirectToFile400 | PublicAttachmentControllerRedirectToFile404 | PublicAttachmentControllerRedirectToFile422>>(
- id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>, TError, TData>> & Pick<
+ id: string,
+    params: undefined |  PublicAttachmentControllerRedirectToFileParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>,
           TError,
@@ -15323,7 +15500,8 @@ export function usePublicAttachmentControllerRedirectToFile<TData = Awaited<Retu
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function usePublicAttachmentControllerRedirectToFile<TData = Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>, TError = ErrorType<unknown | PublicAttachmentControllerRedirectToFile400 | PublicAttachmentControllerRedirectToFile404 | PublicAttachmentControllerRedirectToFile422>>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>, TError, TData>> & Pick<
+ id: string,
+    params?: PublicAttachmentControllerRedirectToFileParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>,
           TError,
@@ -15333,7 +15511,8 @@ export function usePublicAttachmentControllerRedirectToFile<TData = Awaited<Retu
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function usePublicAttachmentControllerRedirectToFile<TData = Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>, TError = ErrorType<unknown | PublicAttachmentControllerRedirectToFile400 | PublicAttachmentControllerRedirectToFile404 | PublicAttachmentControllerRedirectToFile422>>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ id: string,
+    params?: PublicAttachmentControllerRedirectToFileParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
@@ -15341,11 +15520,12 @@ export function usePublicAttachmentControllerRedirectToFile<TData = Awaited<Retu
  */
 
 export function usePublicAttachmentControllerRedirectToFile<TData = Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>, TError = ErrorType<unknown | PublicAttachmentControllerRedirectToFile400 | PublicAttachmentControllerRedirectToFile404 | PublicAttachmentControllerRedirectToFile422>>(
- id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ id: string,
+    params?: PublicAttachmentControllerRedirectToFileParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicAttachmentControllerRedirectToFile>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
  , queryClient?: QueryClient 
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getPublicAttachmentControllerRedirectToFileQueryOptions(id,options)
+  const queryOptions = getPublicAttachmentControllerRedirectToFileQueryOptions(id,params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

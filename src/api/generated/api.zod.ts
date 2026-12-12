@@ -750,6 +750,7 @@ export const marketingCampaignControllerSendBody = zod.strictObject({
   "leadIds": zod.array(zod.uuid()).max(marketingCampaignControllerSendBodyLeadIdsMax).nullish(),
   "subject": zod.string().max(marketingCampaignControllerSendBodySubjectMax).nullish(),
   "content": zod.string().min(1).max(marketingCampaignControllerSendBodyContentMax).optional(),
+  "senderOffice": zod.union([zod.literal('naples'),zod.literal('portici'),zod.literal(null)]).nullish(),
   "layout": zod.enum(['compatible']).nullish(),
   "leadProperties": zod.array(zod.strictObject({
   "leadId": zod.uuid(),
@@ -775,6 +776,20 @@ export const userHomeWidgetControllerReplaceBody = zod.strictObject({
   "size": zod.enum(['small', 'medium', 'large']).optional(),
   "collapsed": zod.boolean().optional()
 })).max(userHomeWidgetControllerReplaceBodyWidgetsMax)
+})
+
+
+/**
+ * @summary Perguntar ao proprietário se renova
+ */
+export const propertyMediationExpiryControllerAskRenewalBodyMessageMax = 4000;
+
+
+
+export const propertyMediationExpiryControllerAskRenewalBody = zod.strictObject({
+  "channel": zod.enum(['email', 'whatsapp']),
+  "senderOffice": zod.union([zod.literal('naples'),zod.literal('portici'),zod.literal(null)]).nullish(),
+  "message": zod.string().max(propertyMediationExpiryControllerAskRenewalBodyMessageMax).optional()
 })
 
 

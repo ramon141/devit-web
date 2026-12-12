@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { CheckCircle2Icon, CircleIcon, EyeIcon, LockIcon, SaveIcon, XIcon, type LucideIcon } from 'lucide-react'
+import { Switch } from '@/components/ui/form/switch'
 import { Button } from '@/components/ui/display/button'
 import { cn } from '@/shared/lib/utils'
 import type { RequiredField } from '@/pages/crm/Imoveis/hooks/form/usePropertyRequiredFields'
@@ -21,6 +22,8 @@ type PropertySectionsSidebarProps = {
   onCancel: () => void
   onSave: () => void
   onPreview: () => void
+  floating: boolean
+  onFloatingChange: (value: boolean) => void
 }
 
 type SectionItemProps = {
@@ -149,6 +152,11 @@ function PropertySectionsSidebar(props: PropertySectionsSidebarProps) {
       </nav>
 
       <div className="grid gap-3">
+        <label className="hidden items-center justify-between gap-2 text-sm lg:flex">
+          {t('formFields.floatingMenu')}
+          <Switch checked={props.floating} onCheckedChange={props.onFloatingChange} />
+        </label>
+
         <div className="hidden lg:block">
           <RequiredProgress fields={requiredFields} onFocusField={props.onFocusField} />
         </div>

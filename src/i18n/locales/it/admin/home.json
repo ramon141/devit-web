@@ -166,5 +166,25 @@
       "title": "Contratti di locazione in scadenza",
       "content": "Contratti di locazione che terminano (fine validità, non data di incasso) nei prossimi 30 giorni."
     }
+  },
+  "expiringMediations": {
+    "title": "Contratti in scadenza",
+    "empty": "Nessun mandato in scadenza nei prossimi 30 giorni.",
+    "expires": "Scade il {{date}} (tra {{count}} giorni)",
+    "renewable": "Rinnovo automatico",
+    "renewableMonths": "Rinnovo automatico di {{months}} mesi",
+    "notRenewable": "Senza rinnovo",
+    "ask": "Chiedi al proprietario",
+    "noOwner": "Senza proprietario",
+    "dialogTitle": "Chiedi se desidera rinnovare",
+    "channel": "Canale",
+    "email": "E-mail",
+    "whatsapp": "WhatsApp",
+    "message": "Messaggio",
+    "cancel": "Annulla",
+    "send": "Invia",
+    "pending": "Invio in corso...",
+    "success": "Domanda inviata al proprietario.",
+    "error": "Invio non riuscito."
   }
 }

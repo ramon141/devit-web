@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/form/input'
 import { Textarea } from '@/components/ui/form/textarea'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/display/card'
 import FormFieldWrapper from '@/components/form/FormFieldWrapper'
+import SenderOfficeField from '@/components/fields/SenderOfficeField'
 import SelectField from '@/components/fields/SelectField'
 import EmailDesignEditor from '@/components/fields/EmailDesignEditor'
 import RecipientGroupDialog from '@/pages/crm/Marketing/components/campaigns/RecipientGroupDialog'
@@ -135,6 +136,10 @@ function SendCampagnaTab() {
               placeholder={t('sendCampaign.templatePlaceholder')}
             />
           </FormFieldWrapper>
+
+          {campaign.isEmail && (
+            <SenderOfficeField value={campaign.senderOffice} onChange={campaign.setSenderOffice} />
+          )}
 
           <FormFieldWrapper label={t('sendCampaign.subjectLabel')}>
             <Input value={campaign.subject} onChange={(event) => campaign.setSubject(event.target.value)} />

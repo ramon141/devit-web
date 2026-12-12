@@ -212,7 +212,8 @@
       "waitlist": "Lista d'attesa",
       "photos": "Foto",
       "documents": "Documenti"
-    }
+    },
+    "floatingMenu": "Menu che segue il mouse"
   },
   "scheda": {
     "registryNote": "Informazione di registro interno: resta salvata nell'immobile, ma non modifica il sito né i report.",
@@ -254,7 +255,7 @@
       "agentLabel": "Agente responsabile",
       "agentPlaceholder": "Nessuno",
       "mediationTypeLabel": "Tipo di mediazione",
-      "mediationTypeHint": "Indica il tipo di accordo con il proprietario per la vendita o l'affitto. Esclusiva: solo questa agenzia può proporre l'immobile. Non esclusiva: possono farlo anche altre agenzie o il proprietario. Verbale: accordo non scritto. Informazione: immobile solo segnalato, senza un incarico formale. Collaborazione: si lavora insieme a un'altra agenzia.",
+      "mediationTypeHint": "Indica il tipo di accordo con il proprietario per la vendita o l'affitto. Contratto in regime di esclusiva: solo questa agenzia può proporre l'immobile. Contratto senza esclusiva: possono farlo anche altre agenzie o il proprietario. Verbale: accordo non scritto. Notizia: immobile solo segnalato, senza un incarico formale. Collaborazione: si lavora insieme a un'altra agenzia.",
       "mediationTypePlaceholder": "Nessuno",
       "subtypeSelectPlaceholder": "Seleziona la tipologia",
       "subtypeLabel": "Tipologia",
@@ -890,11 +891,11 @@
       "gold": "Gold"
     },
     "mediation": {
-      "exclusive": "Esclusiva",
+      "exclusive": "Contratto in regime di esclusiva",
       "verbal": "Verbale",
-      "information": "Informazione",
+      "information": "Notizia",
       "partnership": "Collaborazione",
-      "open": "Non esclusiva"
+      "open": "Contratto senza esclusiva"
     },
     "availability": {
       "available": "Libero",

@@ -213,5 +213,11 @@
   },
   "siteField": {
     "tooltip": "Sarà visibile sul sito"
+  },
+  "senderOffice": {
+    "label": "E-mail mittente",
+    "default": "Indirizzo predefinito",
+    "naples": "Ufficio di Napoli",
+    "portici": "Ufficio di Portici"
   }
 }

@@ -131,6 +131,8 @@ import type {
   PropertyLandDetailWithRelations,
   PropertyLocationDetail,
   PropertyLocationDetailWithRelations,
+  PropertyMediationExpiryControllerAskRenewal200,
+  PropertyMediationExpiryControllerExpiring200Item,
   PropertyOwnerWithRelations,
   PropertyPhoto,
   PropertyPhotoWithRelations,
@@ -299,6 +301,10 @@ export const getMarketingCampaignControllerListResponseMock = (): MarketingCampa
 export const getUserHomeWidgetControllerReplaceResponseMock = (overrideResponse: Partial< UserHomeWidgetControllerReplace200 > = {}): UserHomeWidgetControllerReplace200 => ({widgets: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({widgetKey: faker.string.alpha({length: {min: 1, max: 60}}), size: faker.helpers.arrayElement(['small','medium','large'] as const), collapsed: faker.datatype.boolean()})), ...overrideResponse})
 
 export const getUserHomeWidgetControllerListResponseMock = (overrideResponse: Partial< UserHomeWidgetControllerList200 > = {}): UserHomeWidgetControllerList200 => ({widgets: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({widgetKey: faker.string.alpha({length: {min: 1, max: 60}}), size: faker.helpers.arrayElement(['small','medium','large'] as const), collapsed: faker.datatype.boolean()})), ...overrideResponse})
+
+export const getPropertyMediationExpiryControllerExpiringResponseMock = (): PropertyMediationExpiryControllerExpiring200Item[] => (Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({propertyId: faker.string.alpha({length: {min: 10, max: 20}}), code: faker.string.alpha({length: {min: 10, max: 20}}), title: faker.string.alpha({length: {min: 10, max: 20}}), expiresAt: faker.date.past().toISOString().split('T')[0], daysLeft: faker.number.int({min: undefined, max: undefined}), renewable: faker.datatype.boolean(), renewalMonths: faker.helpers.arrayElement([faker.number.int({min: undefined, max: undefined}), null]), brokerId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), ownerName: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), ownerEmail: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), ownerPhone: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), message: faker.string.alpha({length: {min: 10, max: 20}})})))
+
+export const getPropertyMediationExpiryControllerAskRenewalResponseMock = (overrideResponse: Partial< PropertyMediationExpiryControllerAskRenewal200 > = {}): PropertyMediationExpiryControllerAskRenewal200 => ({communicationLogId: faker.string.alpha({length: {min: 10, max: 20}}), ...overrideResponse})
 
 export const getNeighborhoodControllerCountResponseMock = (overrideResponse: Partial< LoopbackCount > = {}): LoopbackCount => ({count: faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), ...overrideResponse})
 
@@ -1497,6 +1503,30 @@ export const getUserHomeWidgetControllerListMockHandler = (overrideResponse?: Us
   }, options)
 }
 
+export const getPropertyMediationExpiryControllerExpiringMockHandler = (overrideResponse?: PropertyMediationExpiryControllerExpiring200Item[] | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<PropertyMediationExpiryControllerExpiring200Item[]> | PropertyMediationExpiryControllerExpiring200Item[]), options?: RequestHandlerOptions) => {
+  return http.get('*/mediations/expiring', async (info) => {
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getPropertyMediationExpiryControllerExpiringResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getPropertyMediationExpiryControllerAskRenewalMockHandler = (overrideResponse?: PropertyMediationExpiryControllerAskRenewal200 | ((info: Parameters<Parameters<typeof http.post>[1]>[0]) => Promise<PropertyMediationExpiryControllerAskRenewal200> | PropertyMediationExpiryControllerAskRenewal200), options?: RequestHandlerOptions) => {
+  return http.post('*/mediations/:propertyId/ask-renewal', async (info) => {
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getPropertyMediationExpiryControllerAskRenewalResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
 export const getNeighborhoodControllerCountMockHandler = (overrideResponse?: LoopbackCount | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<LoopbackCount> | LoopbackCount), options?: RequestHandlerOptions) => {
   return http.get('*/neighborhoods/count', async (info) => {
   
@@ -1905,7 +1935,7 @@ export const getPropertyWaitlistControllerCreateMockHandler = (overrideResponse?
     return new HttpResponse(JSON.stringify(overrideResponse !== undefined
     ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
     : getPropertyWaitlistControllerCreateResponseMock()),
-      { status: 200,
+      { status: 201,
         headers: { 'Content-Type': 'application/json' }
       })
   }, options)
@@ -3723,6 +3753,8 @@ export const getDevitApiMock = () => [
   getMarketingCampaignControllerListMockHandler(),
   getUserHomeWidgetControllerReplaceMockHandler(),
   getUserHomeWidgetControllerListMockHandler(),
+  getPropertyMediationExpiryControllerExpiringMockHandler(),
+  getPropertyMediationExpiryControllerAskRenewalMockHandler(),
   getNeighborhoodControllerCountMockHandler(),
   getNeighborhoodControllerUpdateByIdMockHandler(),
   getNeighborhoodControllerDeleteByIdMockHandler(),

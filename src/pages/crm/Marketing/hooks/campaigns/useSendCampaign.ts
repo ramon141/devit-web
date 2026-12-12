@@ -13,6 +13,7 @@ import {
   usePropertyControllerFind,
 } from '@/api/generated/api'
 import { MarketingCampaignControllerSendBodyChannel } from '@/api/generated/models/marketingCampaignControllerSendBodyChannel'
+import { useSenderOffice } from '@/pages/crm/Marketing/hooks/campaigns/useSenderOffice'
 import { useDebouncedValue } from '@/shared/hooks/ui/useDebouncedValue'
 import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
 import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/utils/errors/getErrorMessageFromRequest'
@@ -200,6 +201,8 @@ export function useSendCampaign() {
     return exported?.html ?? ''
   }
 
+  const { senderOffice, setSenderOffice } = useSenderOffice(prefill.leads)
+
   async function onSend(onSent: (result: { sent: number; failed: number; skipped: number }) => void) {
     const finalContent = await resolveContent()
 
@@ -209,6 +212,7 @@ export function useSendCampaign() {
         personIds: allowedPersonIds,
         leadIds: allowedLeadIds.length ? allowedLeadIds : undefined,
         subject: subject || undefined,
+        senderOffice: isEmail && senderOffice ? senderOffice : undefined,
         content: finalContent,
         propertyIds: propertyIds.length ? propertyIds : undefined,
       },
@@ -259,6 +263,8 @@ export function useSendCampaign() {
     loadingPeople,
     loadingLeads,
     loadingProperties,
+    senderOffice,
+    setSenderOffice,
     onSend,
     isSending: sending,
     canSend:

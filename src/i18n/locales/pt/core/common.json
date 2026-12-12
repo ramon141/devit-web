@@ -213,5 +213,11 @@
   },
   "siteField": {
     "tooltip": "Será exibido no site"
+  },
+  "senderOffice": {
+    "label": "E-mail remetente",
+    "default": "Endereço padrão",
+    "naples": "Escritório de Nápoles",
+    "portici": "Escritório de Portici"
   }
 }
