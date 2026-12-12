@@ -251,9 +251,11 @@ export function usePropertyForm({ property, initialCategoryId, onSaved }: UsePro
         return property ? t('toasts.saveProperty.successUpdate') : t('toasts.saveProperty.successCreate')
       },
       error: (error: AxiosError<ApiErrorResponse>) => {
-        setDuplicateInfo(extractDuplicateInfo(error))
+        const duplicate = extractDuplicateInfo(error)
+        setDuplicateInfo(duplicate)
 
-        return getErrorMessageFromRequest(error, t('toasts.saveProperty.error'))
+        // a janela de duplicidade já explica o motivo; texto vazio não abre o aviso do canto
+        return duplicate ? '' : getErrorMessageFromRequest(error, t('toasts.saveProperty.error'))
       },
     })
   }
