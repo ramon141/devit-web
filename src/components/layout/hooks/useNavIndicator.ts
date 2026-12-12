@@ -1,22 +1,10 @@
 import { useCallback, useEffect, useRef } from 'react'
 
-const ACTIVE_SELECTOR = '[aria-current="page"], [data-nav-active="true"]'
+const ACTIVE_SELECTOR = '[aria-current="page"]'
 const TRACK_DURATION_MS = 700
 
-// Quando o item ativo está dentro de um grupo fechado, o destaque vai para o item pai
-function findTarget(nav: HTMLElement): HTMLElement | null {
-  const active = nav.querySelector<HTMLElement>(ACTIVE_SELECTOR)
-  const group = active?.closest<HTMLElement>('[data-nav-group]')
-
-  if (group && group.dataset.open === 'false') {
-    return group.querySelector<HTMLElement>('[data-nav-parent]')
-  }
-
-  return active
-}
-
 function moveIndicator(nav: HTMLElement, indicator: HTMLElement) {
-  const target = findTarget(nav)
+  const target = nav.querySelector<HTMLElement>(ACTIVE_SELECTOR)
 
   if (!target) {
     indicator.style.opacity = '0'
@@ -55,7 +43,7 @@ export function useNavIndicator(trackKey: string) {
     }
   }, [])
 
-  // Acompanha a posição durante as animações de abrir/fechar a sidebar e os grupos
+  // Acompanha a posição durante as animações de abrir/fechar a sidebar
   useEffect(() => {
     const start = performance.now()
     let frame = 0

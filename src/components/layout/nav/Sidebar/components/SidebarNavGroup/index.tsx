@@ -1,5 +1,3 @@
-import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
 import { NavLink } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/lib/utils'
@@ -7,16 +5,10 @@ import type { NavItem } from '@/components/layout/utils/nav-items'
 
 type SidebarNavGroupProps = {
   item: NavItem
-  isChildActive: boolean
   onNavigate?: () => void
 }
 
-type SidebarNavChildrenProps = {
-  item: NavItem
-  onNavigate?: () => void
-}
-
-function SidebarNavChildren({ item, onNavigate }: SidebarNavChildrenProps) {
+function SidebarNavChildren({ item, onNavigate }: SidebarNavGroupProps) {
   const { t } = useTranslation('common')
 
   return (
@@ -44,51 +36,18 @@ function SidebarNavChildren({ item, onNavigate }: SidebarNavChildrenProps) {
   )
 }
 
-// Grupo com submenu (Clientes, Operações, Administração) na sidebar expandida
-function SidebarNavGroup({ item, isChildActive, onNavigate }: SidebarNavGroupProps) {
+// Grupo com submenu (Clientes, Operações, Administração): sempre aberto, rola com o menu
+function SidebarNavGroup({ item, onNavigate }: SidebarNavGroupProps) {
   const { t } = useTranslation('common')
-  const [open, setOpen] = useState(isChildActive)
-  const [prevChildActive, setPrevChildActive] = useState(isChildActive)
-
-  // Abre o grupo quando uma rota filha passa a ficar ativa
-  if (prevChildActive !== isChildActive) {
-    setPrevChildActive(isChildActive)
-    if (isChildActive) setOpen(true)
-  }
-
-  // Grupo fechado com filho ativo: o destaque amarelo fica no item pai
-  const parentActive = isChildActive && !open
 
   return (
-    <div className="w-full" data-nav-group data-open={open}>
-      <button
-        type="button"
-        data-nav-parent
-        onClick={() => setOpen((value) => !value)}
-        className={cn(
-          'relative z-10 flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
-          parentActive
-            ? 'text-primary-foreground'
-            : 'text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
-        )}
-      >
-        <span className="flex items-center gap-3">
-          <item.icon className="size-4.5 shrink-0" />
-          <span className="whitespace-nowrap">{t(item.label)}</span>
-        </span>
-        <ChevronDown className={cn('size-4 shrink-0 transition-transform', open && 'rotate-180')} />
-      </button>
-
-      <div
-        className={cn(
-          'grid transition-[grid-template-rows] duration-300 ease-in-out',
-          open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-        )}
-      >
-        <div className="overflow-hidden">
-          <SidebarNavChildren item={item} onNavigate={onNavigate} />
-        </div>
+    <div className="w-full">
+      <div className="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-sidebar-foreground/70">
+        <item.icon className="size-4.5 shrink-0" />
+        <span className="whitespace-nowrap">{t(item.label)}</span>
       </div>
+
+      <SidebarNavChildren item={item} onNavigate={onNavigate} />
     </div>
   )
 }
