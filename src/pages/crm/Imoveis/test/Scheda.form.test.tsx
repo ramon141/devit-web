@@ -86,6 +86,31 @@ describe('Imóveis: formulário em etapas', () => {
     expect(bodies[0]).toMatchObject({ publishedOnSite: false, useInChatbot: true })
   })
 
+  it('erro ao salvar o imóvel depois de o endereço gravar: o digitado continua', async () => {
+    let loads = 0
+    const property = editable({ title: 'Titolo salvato' })
+
+    const { queryClient } = renderEdit(property)
+
+    server.use(
+      // o imóvel volta diferente do banco, como quando o endereço já foi gravado
+      http.get('*/properties/:id', () => HttpResponse.json({ ...property, featured: ++loads > 1 })),
+      http.patch('*/addresses/:id', () => new HttpResponse(null, { status: 204 })),
+      http.patch('*/properties/:id', () => new HttpResponse(null, { status: 422 })),
+    )
+
+    const title = await screen.findByDisplayValue('Titolo salvato')
+    await userEvent.clear(title)
+    await userEvent.type(title, 'Titolo digitato')
+    await userEvent.click(screen.getByRole('button', { name: 'Salva' }))
+
+    // no app, a gravação do endereço recarrega tudo (MutationCache)
+    await queryClient.invalidateQueries()
+    await waitFor(() => expect(loads).toBeGreaterThan(1))
+    await new Promise((resolve) => setTimeout(resolve, 200))
+    expect(title).toHaveValue('Titolo digitato')
+  })
+
   it('T120 falha de rede ao salvar: aviso de falha e dados digitados continuam', async () => {
     server.use(apiNetworkError('*/addresses/:id', 'patch'))
     renderEdit(editable({ title: 'Bilocale Vomero' }))

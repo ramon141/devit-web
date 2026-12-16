@@ -59,6 +59,8 @@ export function usePropertyLocationDetailForm(propertyId: string) {
   const { mutateAsync: update, isPending: updating } = usePropertyLocationDetailControllerUpdateById()
 
   const form = useForm<LocationDetailFormValues>({
+    // recarregar os dados não apaga o que a pessoa digitou e ainda não salvou
+    resetOptions: { keepDirtyValues: true },
     resolver: zodResolver(createLocationDetailSchema(t)),
     defaultValues: emptyValues,
   })

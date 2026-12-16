@@ -116,6 +116,7 @@
   "error_message_person_not_found": "Pessoa não encontrada.",
   "error_message_category_duplicate": "Já existe uma categoria com este nome ou slug.",
   "error_message_zone_duplicate_name": "Já existe uma zona com este nome nesta cidade.",
+  "error_message_zone_has_neighborhoods": "Não é possível excluir a zona: exclua primeiro os bairros dela.",
   "error_message_blank_name": "O nome não pode ficar vazio.",
   "error_message_future_birth_date": "A data de nascimento não pode estar no futuro.",
   "error_message_future_first_contact": "A data do primeiro contato não pode estar no futuro.",

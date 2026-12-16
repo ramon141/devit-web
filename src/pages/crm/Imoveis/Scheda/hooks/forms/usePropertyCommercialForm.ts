@@ -67,7 +67,11 @@ export function usePropertyCommercialForm(propertyId: string, onSaved?: () => vo
   const { mutateAsync: create, isPending: creating } = usePropertyCommercialDetailControllerCreate()
   const { mutateAsync: update, isPending: updating } = usePropertyCommercialDetailControllerUpdateById()
 
-  const form = useForm<CommercialFormValues>({ defaultValues: emptyValues })
+  const form = useForm<CommercialFormValues>({
+    defaultValues: emptyValues,
+    // recarregar os dados não apaga o que a pessoa digitou e ainda não salvou
+    resetOptions: { keepDirtyValues: true },
+  })
 
   useEffect(() => {
     if (!existing) return

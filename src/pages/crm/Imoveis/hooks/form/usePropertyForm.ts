@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -134,8 +134,15 @@ export function usePropertyForm({ property, initialCategoryId, onSaved }: UsePro
     reValidateMode: 'onChange',
   })
 
+  const loadedIdRef = useRef<string | undefined>(undefined)
+
   useEffect(() => {
-    if (property) form.reset(propertyToFormValues(property))
+    if (!property) return
+
+    // Recarga do mesmo imóvel (ex.: depois de um erro ao salvar) mantém o que foi digitado
+    const keepDirtyValues = loadedIdRef.current === property.id
+    loadedIdRef.current = property.id
+    form.reset(propertyToFormValues(property), { keepDirtyValues })
   }, [property, form])
 
   function invalidateList(savedId: string) {

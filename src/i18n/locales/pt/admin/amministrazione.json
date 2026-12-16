@@ -209,7 +209,7 @@
   "zoneTable": {
     "empty": "Nenhuma zona encontrada",
     "deleteTitle": "Excluir a zona?",
-    "deleteDescription": "Esta ação excluirá definitivamente \"{{name}}\" e seus bairros.",
+    "deleteDescription": "Esta ação excluirá definitivamente \"{{name}}\". Só é possível se a zona não tiver bairros.",
     "deleteConfirm": "Excluir"
   },
   "zoneTableColumns": {

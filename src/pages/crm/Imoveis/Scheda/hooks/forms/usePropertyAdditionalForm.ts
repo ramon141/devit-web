@@ -37,7 +37,11 @@ export function usePropertyAdditionalForm(propertyId: string) {
   const { mutateAsync: create, isPending: creating } = usePropertyAdditionalDetailControllerCreate()
   const { mutateAsync: update, isPending: updating } = usePropertyAdditionalDetailControllerUpdateById()
 
-  const form = useForm<AdditionalFormValues>({ defaultValues: emptyValues })
+  const form = useForm<AdditionalFormValues>({
+    defaultValues: emptyValues,
+    // recarregar os dados não apaga o que a pessoa digitou e ainda não salvou
+    resetOptions: { keepDirtyValues: true },
+  })
 
   useEffect(() => {
     if (!existing) return

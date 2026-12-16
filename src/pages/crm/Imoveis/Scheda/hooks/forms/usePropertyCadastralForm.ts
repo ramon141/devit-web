@@ -50,7 +50,11 @@ export function usePropertyCadastralForm(propertyId: string) {
   const { mutateAsync: create, isPending: creating } = usePropertyCadastralInfoControllerCreate()
   const { mutateAsync: update, isPending: updating } = usePropertyCadastralInfoControllerUpdateById()
 
-  const form = useForm<CadastralFormValues>({ defaultValues: emptyValues })
+  const form = useForm<CadastralFormValues>({
+    defaultValues: emptyValues,
+    // recarregar os dados não apaga o que a pessoa digitou e ainda não salvou
+    resetOptions: { keepDirtyValues: true },
+  })
 
   useEffect(() => {
     if (!existing) return

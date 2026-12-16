@@ -47,7 +47,11 @@ export function usePropertyPriceDetailForm(propertyId: string) {
   const { mutateAsync: create, isPending: creating } = usePropertyDetailControllerCreate()
   const { mutateAsync: update, isPending: updating } = usePropertyDetailControllerUpdateById()
 
-  const form = useForm<PriceDetailFormValues>({ defaultValues: emptyValues })
+  const form = useForm<PriceDetailFormValues>({
+    defaultValues: emptyValues,
+    // recarregar os dados não apaga o que a pessoa digitou e ainda não salvou
+    resetOptions: { keepDirtyValues: true },
+  })
 
   useEffect(() => {
     if (!existing) return

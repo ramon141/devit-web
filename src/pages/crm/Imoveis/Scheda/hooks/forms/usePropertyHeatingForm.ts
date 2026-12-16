@@ -45,7 +45,11 @@ export function usePropertyHeatingForm(propertyId: string, onSaved?: () => void)
   const { mutateAsync: create, isPending: creating } = usePropertyHeatingDetailControllerCreate()
   const { mutateAsync: update, isPending: updating } = usePropertyHeatingDetailControllerUpdateById()
 
-  const form = useForm<HeatingFormValues>({ defaultValues: emptyValues })
+  const form = useForm<HeatingFormValues>({
+    defaultValues: emptyValues,
+    // recarregar os dados não apaga o que a pessoa digitou e ainda não salvou
+    resetOptions: { keepDirtyValues: true },
+  })
 
   useEffect(() => {
     if (!existing) return

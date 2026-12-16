@@ -50,7 +50,11 @@ export function usePropertyIndustrialForm(propertyId: string, onSaved?: () => vo
   const { mutateAsync: create, isPending: creating } = usePropertyIndustrialDetailControllerCreate()
   const { mutateAsync: update, isPending: updating } = usePropertyIndustrialDetailControllerUpdateById()
 
-  const form = useForm<IndustrialFormValues>({ defaultValues: emptyValues })
+  const form = useForm<IndustrialFormValues>({
+    defaultValues: emptyValues,
+    // recarregar os dados não apaga o que a pessoa digitou e ainda não salvou
+    resetOptions: { keepDirtyValues: true },
+  })
 
   useEffect(() => {
     if (!existing) return

@@ -80,7 +80,11 @@ export function usePropertyDetailForm(propertyId: string, onSaved?: () => void) 
   const { mutateAsync: create, isPending: creating } = usePropertyDetailControllerCreate()
   const { mutateAsync: update, isPending: updating } = usePropertyDetailControllerUpdateById()
 
-  const form = useForm<DettagliFormValues>({ defaultValues: emptyValues })
+  const form = useForm<DettagliFormValues>({
+    defaultValues: emptyValues,
+    // recarregar os dados não apaga o que a pessoa digitou e ainda não salvou
+    resetOptions: { keepDirtyValues: true },
+  })
 
   useEffect(() => {
     if (!existing) return

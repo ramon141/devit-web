@@ -104,6 +104,7 @@ function PropertyScheda() {
         ) : (
           <PropertySaveModeContext.Provider value={saveMode}>
             <PropertyFormFields
+              key={id ?? 'new'}
               form={form}
               onSubmit={onSubmit}
               isSubmitting={isSubmitting}
