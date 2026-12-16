@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { DownloadIcon } from 'lucide-react'
 import ConfirmDeleteButton from '@/components/feedback/ConfirmDeleteButton'
 import { Button } from '@/components/ui/display/button'
+import { Switch } from '@/components/ui/form/switch'
 import FileUpload from '@/components/files/FileUpload'
 import { formatDateTime } from '@/shared/utils/format/formatDate'
 import { usePropertyDocuments } from '@/pages/crm/Imoveis/Scheda/hooks/usePropertyDocuments'
@@ -13,7 +14,7 @@ type PropertyDocumentiTabProps = {
 
 function PropertyDocumentiTab({ propertyId }: PropertyDocumentiTabProps) {
   const { t } = useTranslation('imoveis')
-  const { documents, uploadFiles, removeDocument } = usePropertyDocuments(propertyId)
+  const { documents, uploadFiles, removeDocument, setPublicOnSite } = usePropertyDocuments(propertyId)
   const [pendingFiles, setPendingFiles] = useState<File[]>([])
 
   function handleChange(files: File[]) {
@@ -47,7 +48,17 @@ function PropertyDocumentiTab({ propertyId }: PropertyDocumentiTabProps) {
               )}
             </div>
 
-            <div className="flex shrink-0 gap-1">
+            <div className="flex shrink-0 items-center gap-1">
+              {/* só documento já salvo pode ser publicado */}
+              {'publicOnSite' in doc && (
+                <label className="mr-2 flex items-center gap-2 text-xs">
+                  <Switch
+                    checked={doc.publicOnSite ?? false}
+                    onCheckedChange={(checked) => doc.id && setPublicOnSite(doc.id, checked)}
+                  />
+                  {t('scheda.documentiTab.publicOnSite')}
+                </label>
+              )}
               {doc.attachment?.url && (
                 <Button variant="ghost" size="icon-sm" nativeButton={false} render={<a href={doc.attachment.url} target="_blank" rel="noreferrer" />}>
                   <DownloadIcon className="size-4" />

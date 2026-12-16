@@ -18,4 +18,20 @@ export type ChatbotPropertyControllerFindById200AdditionalDetail = {
   habitability?: string | null;
   /** @nullable */
   windowFrames?: string | null;
+  /** @nullable */
+  energyClass?: string | null;
+  /** @nullable */
+  kitchenType?: string | null;
+  /** @nullable */
+  buildingClass?: string | null;
+  hasIncome?: boolean;
+  equipmentIncluded?: boolean;
+  /** @nullable */
+  separateBoxAreaSqm?: number | null;
+  /** @nullable */
+  separateBoxPrice?: number | null;
+  /** @nullable */
+  boxCapacity?: string | null;
+  /** @nullable */
+  boxDoorWidthM?: number | null;
 } | null;

@@ -25,6 +25,7 @@ export type PreviewFormValues = Pick<
   | 'region'
   | 'street'
   | 'neighborhoodId'
+  | 'postalCode'
 >
 
 export type PreviewDetail = {
@@ -38,6 +39,7 @@ export type PreviewDetail = {
   priceFrom?: boolean | null
   boxIncludedInPrice?: boolean | null
   hiddenOnInternet?: boolean | null
+  mediationType?: string | null
   condition?: string | null
   furnished?: string | null
   exposure?: string | null
@@ -48,9 +50,21 @@ export type PreviewAdditionalDetail = {
   quality?: string | null
   habitability?: string | null
   windowFrames?: string | null
+  energyClass?: string | null
+  kitchenType?: string | null
+  buildingClass?: string | null
+  hasIncome?: boolean | null
+  equipmentIncluded?: boolean | null
+  separateBoxAreaSqm?: number | string | null
+  separateBoxPrice?: number | string | null
+  boxCapacity?: string | null
+  boxDoorWidthM?: number | string | null
 }
 
 export type PreviewLocationDetail = {
+  latitude?: number | string | null
+  longitude?: number | string | null
+  showExactLocation?: boolean | null
   floorNumber?: number | null
   totalFloors?: number | null
   hasElevator?: boolean | null
@@ -66,7 +80,26 @@ export type PreviewPhoto = {
 
 export type PreviewFeature = { category: string; featureKey: string }
 
+export type PreviewTechnical = {
+  heating?: { heatingType?: string | null; fuel?: string | null }
+  commercial?: {
+    scope?: string | null
+    monthlyRent?: number | string | null
+    coveredAreaSqm?: number | string | null
+    uncoveredAreaSqm?: number | string | null
+  }
+  industrial?: { heightM?: number | string | null }
+  land?: { agriculturalAreaSqm?: number | string | null }
+}
+
+export type PreviewRoom = { roomType: string; quantity?: number | null; areaSqm?: number | string | null }
+
+export type PreviewDocument = { label?: string | null; url: string }
+
 export type SitePreviewInput = {
+  technical?: PreviewTechnical
+  rooms?: PreviewRoom[]
+  documents?: PreviewDocument[]
   values: PreviewFormValues
   category?: { name: string; slug: string }
   neighborhood?: { name: string; zoneName?: string }

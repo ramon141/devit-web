@@ -22,5 +22,6 @@ export function getRoomTypeOptions(t: TFunction<'imoveis'>) {
     { value: PropertyRoomRoomType.carriage_house, label: t('options.roomType.carriageHouse') },
     { value: PropertyRoomRoomType.stable, label: t('options.roomType.stable') },
     { value: PropertyRoomRoomType.veranda, label: t('options.roomType.veranda') },
+    { value: PropertyRoomRoomType.roof_terrace, label: t('options.roomType.roofTerrace') },
   ]
 }

@@ -14,6 +14,7 @@ export const PropertyLocationDetailFilterFieldsOneOfTwoItem = {
   id: 'id',
   latitude: 'latitude',
   longitude: 'longitude',
+  showExactLocation: 'showExactLocation',
   position: 'position',
   distanceToWaterM: 'distanceToWaterM',
   floorNumber: 'floorNumber',

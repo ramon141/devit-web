@@ -156,6 +156,7 @@
       "creating": "Criando compromisso...",
       "updateSuccess": "Compromisso atualizado com sucesso!",
       "createSuccess": "Compromisso criado com sucesso!",
+      "filesFailed": "Compromisso salvo, mas estes arquivos não foram enviados: {{files}}. Adicione-os nos detalhes.",
       "error": "Erro ao salvar o compromisso"
     },
     "outcome": {

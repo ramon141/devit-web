@@ -15,7 +15,8 @@ const API_DETAIL_KEYS: Record<keyof SiteDetail, true> = {
   purpose: true, price: true, areaSqm: true, bedrooms: true, bathrooms: true, featured: true,
   coverPhotoUrl: true, category: true, description: true, condoFee: true, parkingSpots: true,
   zone: true, address: true, photos: true, documents: true, features: true, detail: true,
-  additionalDetail: true, locationDetail: true,
+  additionalDetail: true, rooms: true, exclusive: true, technical: true,
+  locationDetail: true,
 }
 
 const SECRET = 'SEGREDO-NAO-PODE-APARECER'
@@ -60,7 +61,7 @@ describe('buildSitePreview', () => {
     expect(preview.address).toMatchObject({ street: 'Via Picenna', city: 'Napoli', neighborhood: 'Centro' })
   })
 
-  it('não deixa sair número, complemento, CAP, legenda, documentos nem coordenada', () => {
+  it('não deixa sair número, complemento, legenda, documentos não publicados nem coordenada', () => {
     const preview = buildSitePreview(
       buildInput({
         values: { ...validValues, street: 'Via Picenna' },
@@ -71,7 +72,6 @@ describe('buildSitePreview', () => {
 
     expect(preview.address?.number).toBeNull()
     expect(preview.address?.complement).toBeNull()
-    expect(preview.address?.postalCode).toBeNull()
     expect(preview.photos?.[0]?.caption).toBeNull()
     expect(preview.documents).toEqual([])
     expect(preview.locationDetail).toMatchObject({
@@ -82,7 +82,7 @@ describe('buildSitePreview', () => {
     })
   })
 
-  it('campos privados do formulário (descrição interna, número, CAP) não entram no resultado', () => {
+  it('campos privados do formulário (descrição interna, número) não entram no resultado', () => {
     const preview = buildSitePreview(
       buildInput({
         values: {
@@ -90,7 +90,6 @@ describe('buildSitePreview', () => {
           internalDescription: SECRET,
           number: SECRET,
           complement: SECRET,
-          postalCode: SECRET,
           ownerId: SECRET,
         } as SitePreviewInput['values'],
       })

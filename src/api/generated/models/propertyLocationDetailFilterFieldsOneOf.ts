@@ -10,6 +10,7 @@ export type PropertyLocationDetailFilterFieldsOneOf = {
   id?: boolean;
   latitude?: boolean;
   longitude?: boolean;
+  showExactLocation?: boolean;
   position?: boolean;
   distanceToWaterM?: boolean;
   floorNumber?: boolean;

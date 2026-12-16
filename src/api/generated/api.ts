@@ -44,6 +44,7 @@ import type {
   AddressControllerUpdateById409,
   AddressControllerUpdateById415,
   AddressControllerUpdateById422,
+  AddressControllerUpdateByIdParams,
   AddressPartialExcludingCreatedAtUpdatedAt,
   AddressWithRelations,
   AgendaReportControllerStatusSummary200Item,
@@ -742,6 +743,7 @@ import type {
   PropertyControllerCreate409,
   PropertyControllerCreate415,
   PropertyControllerCreate422,
+  PropertyControllerCreateParams,
   PropertyControllerDeleteById400,
   PropertyControllerDeleteById401,
   PropertyControllerDeleteById404,
@@ -773,6 +775,7 @@ import type {
   PropertyControllerUpdateById409,
   PropertyControllerUpdateById415,
   PropertyControllerUpdateById422,
+  PropertyControllerUpdateByIdParams,
   PropertyDetail,
   PropertyDetailControllerCreate400,
   PropertyDetailControllerCreate401,
@@ -802,6 +805,12 @@ import type {
   PropertyDocumentControllerFind401,
   PropertyDocumentControllerFind422,
   PropertyDocumentControllerFindParams,
+  PropertyDocumentControllerUpdateById400,
+  PropertyDocumentControllerUpdateById401,
+  PropertyDocumentControllerUpdateById404,
+  PropertyDocumentControllerUpdateById415,
+  PropertyDocumentControllerUpdateById422,
+  PropertyDocumentControllerUpdateByIdBody,
   PropertyDocumentWithRelations,
   PropertyDuplicateControllerDuplicate400,
   PropertyDuplicateControllerDuplicate401,
@@ -1389,13 +1398,15 @@ type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 export const addressControllerUpdateById = (
     id: string,
     addressPartialExcludingCreatedAtUpdatedAt: BodyType<AddressPartialExcludingCreatedAtUpdatedAt>,
+    params?: AddressControllerUpdateByIdParams,
  options?: SecondParameter<typeof mutator>,) => {
       
       
       return mutator<unknown>(
       {url: `/addresses/${id}`, method: 'PATCH',
       headers: {'Content-Type': 'application/json', },
-      data: addressPartialExcludingCreatedAtUpdatedAt
+      data: addressPartialExcludingCreatedAtUpdatedAt,
+        params
     },
       options);
     }
@@ -1403,8 +1414,8 @@ export const addressControllerUpdateById = (
 
 
 export const getAddressControllerUpdateByIdMutationOptions = <TError = ErrorType<AddressControllerUpdateById400 | AddressControllerUpdateById401 | AddressControllerUpdateById404 | AddressControllerUpdateById409 | AddressControllerUpdateById415 | AddressControllerUpdateById422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addressControllerUpdateById>>, TError,{id: string;data: BodyType<AddressPartialExcludingCreatedAtUpdatedAt>}, TContext>, request?: SecondParameter<typeof mutator>}
-): UseMutationOptions<Awaited<ReturnType<typeof addressControllerUpdateById>>, TError,{id: string;data: BodyType<AddressPartialExcludingCreatedAtUpdatedAt>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addressControllerUpdateById>>, TError,{id: string;data: BodyType<AddressPartialExcludingCreatedAtUpdatedAt>;params?: AddressControllerUpdateByIdParams}, TContext>, request?: SecondParameter<typeof mutator>}
+): UseMutationOptions<Awaited<ReturnType<typeof addressControllerUpdateById>>, TError,{id: string;data: BodyType<AddressPartialExcludingCreatedAtUpdatedAt>;params?: AddressControllerUpdateByIdParams}, TContext> => {
 
 const mutationKey = ['addressControllerUpdateById'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -1416,10 +1427,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addressControllerUpdateById>>, {id: string;data: BodyType<AddressPartialExcludingCreatedAtUpdatedAt>}> = (props) => {
-          const {id,data} = props ?? {};
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof addressControllerUpdateById>>, {id: string;data: BodyType<AddressPartialExcludingCreatedAtUpdatedAt>;params?: AddressControllerUpdateByIdParams}> = (props) => {
+          const {id,data,params} = props ?? {};
 
-          return  addressControllerUpdateById(id,data,requestOptions)
+          return  addressControllerUpdateById(id,data,params,requestOptions)
         }
 
         
@@ -1435,11 +1446,11 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
  * @summary Update a Address by id
  */
 export const useAddressControllerUpdateById = <TError = ErrorType<AddressControllerUpdateById400 | AddressControllerUpdateById401 | AddressControllerUpdateById404 | AddressControllerUpdateById409 | AddressControllerUpdateById415 | AddressControllerUpdateById422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addressControllerUpdateById>>, TError,{id: string;data: BodyType<AddressPartialExcludingCreatedAtUpdatedAt>}, TContext>, request?: SecondParameter<typeof mutator>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof addressControllerUpdateById>>, TError,{id: string;data: BodyType<AddressPartialExcludingCreatedAtUpdatedAt>;params?: AddressControllerUpdateByIdParams}, TContext>, request?: SecondParameter<typeof mutator>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof addressControllerUpdateById>>,
         TError,
-        {id: string;data: BodyType<AddressPartialExcludingCreatedAtUpdatedAt>},
+        {id: string;data: BodyType<AddressPartialExcludingCreatedAtUpdatedAt>;params?: AddressControllerUpdateByIdParams},
         TContext
       > => {
 
@@ -10866,13 +10877,15 @@ export function usePropertyWaitlistControllerList<TData = Awaited<ReturnType<typ
 export const propertyControllerUpdateById = (
     id: string,
     propertyPartialExcludingCreatedAtUpdatedAtResponsibleSince: BodyType<PropertyPartialExcludingCreatedAtUpdatedAtResponsibleSince>,
+    params?: PropertyControllerUpdateByIdParams,
  options?: SecondParameter<typeof mutator>,) => {
       
       
       return mutator<unknown>(
       {url: `/properties/${id}`, method: 'PATCH',
       headers: {'Content-Type': 'application/json', },
-      data: propertyPartialExcludingCreatedAtUpdatedAtResponsibleSince
+      data: propertyPartialExcludingCreatedAtUpdatedAtResponsibleSince,
+        params
     },
       options);
     }
@@ -10880,8 +10893,8 @@ export const propertyControllerUpdateById = (
 
 
 export const getPropertyControllerUpdateByIdMutationOptions = <TError = ErrorType<PropertyControllerUpdateById400 | PropertyControllerUpdateById401 | PropertyControllerUpdateById403 | PropertyControllerUpdateById404 | PropertyControllerUpdateById409 | PropertyControllerUpdateById415 | PropertyControllerUpdateById422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof propertyControllerUpdateById>>, TError,{id: string;data: BodyType<PropertyPartialExcludingCreatedAtUpdatedAtResponsibleSince>}, TContext>, request?: SecondParameter<typeof mutator>}
-): UseMutationOptions<Awaited<ReturnType<typeof propertyControllerUpdateById>>, TError,{id: string;data: BodyType<PropertyPartialExcludingCreatedAtUpdatedAtResponsibleSince>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof propertyControllerUpdateById>>, TError,{id: string;data: BodyType<PropertyPartialExcludingCreatedAtUpdatedAtResponsibleSince>;params?: PropertyControllerUpdateByIdParams}, TContext>, request?: SecondParameter<typeof mutator>}
+): UseMutationOptions<Awaited<ReturnType<typeof propertyControllerUpdateById>>, TError,{id: string;data: BodyType<PropertyPartialExcludingCreatedAtUpdatedAtResponsibleSince>;params?: PropertyControllerUpdateByIdParams}, TContext> => {
 
 const mutationKey = ['propertyControllerUpdateById'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -10893,10 +10906,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof propertyControllerUpdateById>>, {id: string;data: BodyType<PropertyPartialExcludingCreatedAtUpdatedAtResponsibleSince>}> = (props) => {
-          const {id,data} = props ?? {};
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof propertyControllerUpdateById>>, {id: string;data: BodyType<PropertyPartialExcludingCreatedAtUpdatedAtResponsibleSince>;params?: PropertyControllerUpdateByIdParams}> = (props) => {
+          const {id,data,params} = props ?? {};
 
-          return  propertyControllerUpdateById(id,data,requestOptions)
+          return  propertyControllerUpdateById(id,data,params,requestOptions)
         }
 
         
@@ -10912,11 +10925,11 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
  * @summary Update a Property by id
  */
 export const usePropertyControllerUpdateById = <TError = ErrorType<PropertyControllerUpdateById400 | PropertyControllerUpdateById401 | PropertyControllerUpdateById403 | PropertyControllerUpdateById404 | PropertyControllerUpdateById409 | PropertyControllerUpdateById415 | PropertyControllerUpdateById422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof propertyControllerUpdateById>>, TError,{id: string;data: BodyType<PropertyPartialExcludingCreatedAtUpdatedAtResponsibleSince>}, TContext>, request?: SecondParameter<typeof mutator>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof propertyControllerUpdateById>>, TError,{id: string;data: BodyType<PropertyPartialExcludingCreatedAtUpdatedAtResponsibleSince>;params?: PropertyControllerUpdateByIdParams}, TContext>, request?: SecondParameter<typeof mutator>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof propertyControllerUpdateById>>,
         TError,
-        {id: string;data: BodyType<PropertyPartialExcludingCreatedAtUpdatedAtResponsibleSince>},
+        {id: string;data: BodyType<PropertyPartialExcludingCreatedAtUpdatedAtResponsibleSince>;params?: PropertyControllerUpdateByIdParams},
         TContext
       > => {
 
@@ -11093,6 +11106,7 @@ export const usePropertyControllerDeleteById = <TError = ErrorType<PropertyContr
  */
 export const propertyControllerCreate = (
     newProperty: BodyType<NewProperty>,
+    params?: PropertyControllerCreateParams,
  options?: SecondParameter<typeof mutator>,signal?: AbortSignal
 ) => {
       
@@ -11100,7 +11114,8 @@ export const propertyControllerCreate = (
       return mutator<Property>(
       {url: `/properties`, method: 'POST',
       headers: {'Content-Type': 'application/json', },
-      data: newProperty, signal
+      data: newProperty,
+        params, signal
     },
       options);
     }
@@ -11108,8 +11123,8 @@ export const propertyControllerCreate = (
 
 
 export const getPropertyControllerCreateMutationOptions = <TError = ErrorType<PropertyControllerCreate400 | PropertyControllerCreate401 | PropertyControllerCreate403 | PropertyControllerCreate409 | PropertyControllerCreate415 | PropertyControllerCreate422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof propertyControllerCreate>>, TError,{data: BodyType<NewProperty>}, TContext>, request?: SecondParameter<typeof mutator>}
-): UseMutationOptions<Awaited<ReturnType<typeof propertyControllerCreate>>, TError,{data: BodyType<NewProperty>}, TContext> => {
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof propertyControllerCreate>>, TError,{data: BodyType<NewProperty>;params?: PropertyControllerCreateParams}, TContext>, request?: SecondParameter<typeof mutator>}
+): UseMutationOptions<Awaited<ReturnType<typeof propertyControllerCreate>>, TError,{data: BodyType<NewProperty>;params?: PropertyControllerCreateParams}, TContext> => {
 
 const mutationKey = ['propertyControllerCreate'];
 const {mutation: mutationOptions, request: requestOptions} = options ?
@@ -11121,10 +11136,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof propertyControllerCreate>>, {data: BodyType<NewProperty>}> = (props) => {
-          const {data} = props ?? {};
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof propertyControllerCreate>>, {data: BodyType<NewProperty>;params?: PropertyControllerCreateParams}> = (props) => {
+          const {data,params} = props ?? {};
 
-          return  propertyControllerCreate(data,requestOptions)
+          return  propertyControllerCreate(data,params,requestOptions)
         }
 
         
@@ -11140,11 +11155,11 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
  * @summary Create a new Property
  */
 export const usePropertyControllerCreate = <TError = ErrorType<PropertyControllerCreate400 | PropertyControllerCreate401 | PropertyControllerCreate403 | PropertyControllerCreate409 | PropertyControllerCreate415 | PropertyControllerCreate422>,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof propertyControllerCreate>>, TError,{data: BodyType<NewProperty>}, TContext>, request?: SecondParameter<typeof mutator>}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof propertyControllerCreate>>, TError,{data: BodyType<NewProperty>;params?: PropertyControllerCreateParams}, TContext>, request?: SecondParameter<typeof mutator>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof propertyControllerCreate>>,
         TError,
-        {data: BodyType<NewProperty>},
+        {data: BodyType<NewProperty>;params?: PropertyControllerCreateParams},
         TContext
       > => {
 
@@ -12523,6 +12538,71 @@ export function usePropertyDetailControllerFind<TData = Awaited<ReturnType<typeo
 
 
 
+/**
+ * @summary Update a Property Document (label or site visibility)
+ */
+export const propertyDocumentControllerUpdateById = (
+    id: string,
+    propertyDocumentControllerUpdateByIdBody: BodyType<PropertyDocumentControllerUpdateByIdBody>,
+ options?: SecondParameter<typeof mutator>,) => {
+      
+      
+      return mutator<unknown>(
+      {url: `/property-documents/${id}`, method: 'PATCH',
+      headers: {'Content-Type': 'application/json', },
+      data: propertyDocumentControllerUpdateByIdBody
+    },
+      options);
+    }
+  
+
+
+export const getPropertyDocumentControllerUpdateByIdMutationOptions = <TError = ErrorType<PropertyDocumentControllerUpdateById400 | PropertyDocumentControllerUpdateById401 | PropertyDocumentControllerUpdateById404 | PropertyDocumentControllerUpdateById415 | PropertyDocumentControllerUpdateById422>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof propertyDocumentControllerUpdateById>>, TError,{id: string;data: BodyType<PropertyDocumentControllerUpdateByIdBody>}, TContext>, request?: SecondParameter<typeof mutator>}
+): UseMutationOptions<Awaited<ReturnType<typeof propertyDocumentControllerUpdateById>>, TError,{id: string;data: BodyType<PropertyDocumentControllerUpdateByIdBody>}, TContext> => {
+
+const mutationKey = ['propertyDocumentControllerUpdateById'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof propertyDocumentControllerUpdateById>>, {id: string;data: BodyType<PropertyDocumentControllerUpdateByIdBody>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  propertyDocumentControllerUpdateById(id,data,requestOptions)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PropertyDocumentControllerUpdateByIdMutationResult = NonNullable<Awaited<ReturnType<typeof propertyDocumentControllerUpdateById>>>
+    export type PropertyDocumentControllerUpdateByIdMutationBody = BodyType<PropertyDocumentControllerUpdateByIdBody>
+    export type PropertyDocumentControllerUpdateByIdMutationError = ErrorType<PropertyDocumentControllerUpdateById400 | PropertyDocumentControllerUpdateById401 | PropertyDocumentControllerUpdateById404 | PropertyDocumentControllerUpdateById415 | PropertyDocumentControllerUpdateById422>
+
+    /**
+ * @summary Update a Property Document (label or site visibility)
+ */
+export const usePropertyDocumentControllerUpdateById = <TError = ErrorType<PropertyDocumentControllerUpdateById400 | PropertyDocumentControllerUpdateById401 | PropertyDocumentControllerUpdateById404 | PropertyDocumentControllerUpdateById415 | PropertyDocumentControllerUpdateById422>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof propertyDocumentControllerUpdateById>>, TError,{id: string;data: BodyType<PropertyDocumentControllerUpdateByIdBody>}, TContext>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof propertyDocumentControllerUpdateById>>,
+        TError,
+        {id: string;data: BodyType<PropertyDocumentControllerUpdateByIdBody>},
+        TContext
+      > => {
+
+      const mutationOptions = getPropertyDocumentControllerUpdateByIdMutationOptions(options);
+
+      return useMutation(mutationOptions, queryClient);
+    }
+    
 /**
  * @summary Delete a Property Document by id
  */
@@ -16327,7 +16407,7 @@ export function usePublicPropertyControllerFindFeatured<TData = Awaited<ReturnTy
 
 
 /**
- * @summary Pontos do mapa: imóveis publicados com coordenada, só a área aproximada
+ * @summary Pontos do mapa: imóveis publicados com coordenada (exata só quando autorizada)
  */
 export const publicPropertyMapControllerFind = (
     
@@ -16398,7 +16478,7 @@ export function usePublicPropertyMapControllerFind<TData = Awaited<ReturnType<ty
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * @summary Pontos do mapa: imóveis publicados com coordenada, só a área aproximada
+ * @summary Pontos do mapa: imóveis publicados com coordenada (exata só quando autorizada)
  */
 
 export function usePublicPropertyMapControllerFind<TData = Awaited<ReturnType<typeof publicPropertyMapControllerFind>>, TError = ErrorType<PublicPropertyMapControllerFind400 | PublicPropertyMapControllerFind422>>(

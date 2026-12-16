@@ -89,6 +89,7 @@ export function useMapPins() {
           lat: toNumber(pin.latitude) ?? 0,
           lng: toNumber(pin.longitude) ?? 0,
           radiusMeters: toNumber(pin.radiusMeters) ?? 0,
+          exactLocation: pin.exactLocation ?? false,
           cover: pin.coverPhotoUrl ?? undefined,
         }
       }),

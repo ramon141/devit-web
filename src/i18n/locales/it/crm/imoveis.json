@@ -320,7 +320,16 @@
       "qualityLabel": "Qualità",
       "habitabilityLabel": "Abitabilità",
       "windowFramesLabel": "Infissi",
-      "save": "Salva caratteristiche"
+      "save": "Salva caratteristiche",
+      "energyClassLabel": "Classe energetica",
+      "kitchenTypeLabel": "Tipo di cucina",
+      "buildingClassLabel": "Classe dell’immobile",
+      "boxCapacityLabel": "Capienza del box",
+      "boxDoorWidthLabel": "Larghezza porta box (m)",
+      "separateBoxAreaLabel": "Box venduto a parte (m²)",
+      "separateBoxPriceLabel": "Prezzo del box a parte (€)",
+      "hasIncome": "Immobile a reddito",
+      "equipmentIncluded": "Attrezzatura compresa"
     },
     "cadastralSection": {
       "title": "Dati catastali",
@@ -404,6 +413,8 @@
       "hasElevator": "Ascensore",
       "hasArchitecturalBarriers": "Barriere architettoniche",
       "save": "Salva posizione",
+      "showExactLocation": "Mostra la posizione esatta sul sito",
+      "showExactLocationHint": "Attivo: le mappe del sito mostrano il punto esatto, con accesso a Google Maps. Disattivo: mostrano solo la zona approssimativa.",
       "mapHint": "Clicca sulla mappa (o trascina il segnaposto) per impostare latitudine e longitudine.",
       "latitudeInvalid": "La latitudine deve essere compresa tra -90 e 90",
       "longitudeInvalid": "La longitudine deve essere compresa tra -180 e 180",
@@ -723,7 +734,9 @@
       "errorUpload": "Errore durante il caricamento dei documenti",
       "pendingDelete": "Rimozione documento in corso...",
       "successDelete": "Documento rimosso",
-      "errorDelete": "Errore durante la rimozione del documento"
+      "errorDelete": "Errore durante la rimozione del documento",
+      "publicOnSite": "Mostra sul sito",
+      "errorVisibility": "Errore nel salvare la visibilità del documento"
     }
   },
   "toasts": {
@@ -935,7 +948,8 @@
       "loft": "Sottotetto",
       "carriageHouse": "Rimessa",
       "stable": "Stalla",
-      "veranda": "Veranda"
+      "veranda": "Veranda",
+      "roofTerrace": "Lastrico solare"
     },
     "features": {
       "lifestyle": {
@@ -961,7 +975,8 @@
         "suspendedToilets": "Sanitari sospesi",
         "hydroTub": "Vasca idromassaggio",
         "tvAntenna": "Antenna TV",
-        "cableTv": "TV via cavo"
+        "cableTv": "TV via cavo",
+        "armoredDoor": "Porta blindata"
       },
       "neighborhood": {
         "kindergarten": "Asilo nido",
@@ -995,6 +1010,17 @@
         "electricity": "Luce",
         "gas": "Gas"
       }
+    },
+    "kitchenType": {
+      "habitable": "Cucina abitabile",
+      "open": "Cucina a vista",
+      "kitchenette": "Angolo cottura"
+    },
+    "buildingClass": {
+      "luxury": "Di lusso",
+      "signorile": "Signorile",
+      "medium": "Media",
+      "economic": "Economica"
     }
   },
   "categoryKind": {

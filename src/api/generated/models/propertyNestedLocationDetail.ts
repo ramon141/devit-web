@@ -22,6 +22,8 @@ export interface PropertyNestedLocationDetail {
    * @nullable
    */
   longitude?: number | null;
+  /** @nullable */
+  showExactLocation?: boolean | null;
   /**
    * @maxLength 60
    * @nullable

@@ -156,6 +156,7 @@
       "creating": "Creazione impegno...",
       "updateSuccess": "Impegno aggiornato con successo!",
       "createSuccess": "Impegno creato con successo!",
+      "filesFailed": "Impegno salvato, ma questi file non sono stati caricati: {{files}}. Aggiungili dal dettaglio.",
       "error": "Errore durante il salvataggio dell’impegno"
     },
     "outcome": {

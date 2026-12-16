@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { screen, userEvent, waitFor, within } from '@/test'
+import { http, HttpResponse } from 'msw'
+import { screen, server, userEvent, waitFor, within } from '@/test'
 import {
   addFromSelect,
   addOutcome,
@@ -106,23 +107,31 @@ describe('Evento novo: vínculos antes de salvar', () => {
     expect(bodies[0]?.outcomes).toEqual([{ outcome: 'ok' }, { outcome: 'depois' }])
   })
 
-  it('T210 – (a) anexo escolhido é enviado junto ao salvar o evento', async () => {
+  it('T210 – (a) anexos são enviados um a um, depois de criar o evento', async () => {
     const bodies = trackCreatedEvents()
-    renderForm()
-    const file = new File(['%PDF-1.4 conteudo'], 'scheda.pdf', { type: 'application/pdf' })
+    const uploaded: string[] = []
+    server.use(
+      http.post('*/attachments', async ({ request }) => {
+        const body = (await request.json()) as { originalName: string }
+        uploaded.push(body.originalName)
 
-    await userEvent.setup().upload(getFileInput(), file)
-    expect(await screen.findByText('scheda.pdf')).toBeInTheDocument()
+        return HttpResponse.json({ id: body.originalName })
+      }),
+      http.post('*/calendar-event-attachments', () => HttpResponse.json({ id: 'v1' })),
+    )
+    renderForm()
+    const files = ['a.pdf', 'b.pdf'].map(
+      (name) => new File(['%PDF-1.4 conteudo'], name, { type: 'application/pdf' }),
+    )
+
+    await userEvent.setup().upload(getFileInput(), files)
+    expect(await screen.findByText('a.pdf')).toBeInTheDocument()
 
     await typeTitle('Visita')
     await save()
-    await waitForBodies(bodies)
+    await waitFor(() => expect(uploaded).toEqual(['a.pdf', 'b.pdf']))
 
-    expect(bodies[0]?.attachments).toHaveLength(1)
-    expect(bodies[0]?.attachments?.[0]).toMatchObject({
-      originalName: 'scheda.pdf',
-      mimeType: 'application/pdf',
-    })
+    expect(bodies[0]?.attachments).toBeUndefined()
   })
 
   it('T210 – (b) cancelar não envia nada ao servidor', async () => {

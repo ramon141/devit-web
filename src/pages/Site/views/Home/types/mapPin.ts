@@ -9,5 +9,6 @@ export type MapPin = {
   lat: number
   lng: number
   radiusMeters: number
+  exactLocation: boolean
   cover?: string
 }

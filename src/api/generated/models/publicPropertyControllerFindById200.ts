@@ -14,6 +14,8 @@ import type { PublicPropertyControllerFindById200FeaturesItem } from './publicPr
 import type { PublicPropertyControllerFindById200Detail } from './publicPropertyControllerFindById200Detail';
 import type { PublicPropertyControllerFindById200AdditionalDetail } from './publicPropertyControllerFindById200AdditionalDetail';
 import type { PublicPropertyControllerFindById200LocationDetail } from './publicPropertyControllerFindById200LocationDetail';
+import type { PublicPropertyControllerFindById200Technical } from './publicPropertyControllerFindById200Technical';
+import type { PublicPropertyControllerFindById200RoomsItem } from './publicPropertyControllerFindById200RoomsItem';
 
 export type PublicPropertyControllerFindById200 = {
   id?: string;
@@ -56,4 +58,7 @@ export type PublicPropertyControllerFindById200 = {
   additionalDetail?: PublicPropertyControllerFindById200AdditionalDetail;
   /** @nullable */
   locationDetail?: PublicPropertyControllerFindById200LocationDetail;
+  exclusive?: boolean;
+  technical?: PublicPropertyControllerFindById200Technical;
+  rooms?: PublicPropertyControllerFindById200RoomsItem[];
 };

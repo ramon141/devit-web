@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import L from 'leaflet'
 import { useLeafletMap } from '@/shared/hooks/ui/useLeafletMap'
+import { pinIcon } from '@/shared/lib/mapIcons'
 import type { MapPin } from '@/pages/Site/views/Home/types/mapPin'
 
 const AREA_FILL_OPACITY = 0.35
@@ -51,6 +52,15 @@ function MapPinsLayer({ pins, activeId, onSelect }: MapPinsLayerProps) {
 
     pins.forEach((pin) => {
       const active = pin.id === activeId
+
+      // Localização exata liberada no cadastro: marcador no ponto, sem área
+      if (pin.exactLocation) {
+        L.marker([pin.lat, pin.lng], { icon: pinIcon, title: pin.title })
+          .on('click', () => onSelect(active ? null : pin.id))
+          .addTo(layer)
+
+        return
+      }
 
       // Círculo em metros: acompanha o zoom e continua cobrindo o quarteirão
       const circle = L.circle([pin.lat, pin.lng], {

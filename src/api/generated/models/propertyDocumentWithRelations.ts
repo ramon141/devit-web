@@ -24,6 +24,8 @@ export interface PropertyDocumentWithRelations {
    * @nullable
    */
   displayOrder?: number | null;
+  /** @nullable */
+  publicOnSite?: boolean | null;
   createdAt: string;
   updatedAt: string;
   propertyId: string;

@@ -12,5 +12,14 @@ export type PropertyAdditionalDetailFilterFieldsOneOf = {
   quality?: boolean;
   habitability?: boolean;
   windowFrames?: boolean;
+  energyClass?: boolean;
+  kitchenType?: boolean;
+  buildingClass?: boolean;
+  hasIncome?: boolean;
+  equipmentIncluded?: boolean;
+  separateBoxAreaSqm?: boolean;
+  separateBoxPrice?: boolean;
+  boxCapacity?: boolean;
+  boxDoorWidthM?: boolean;
   propertyId?: boolean;
 };

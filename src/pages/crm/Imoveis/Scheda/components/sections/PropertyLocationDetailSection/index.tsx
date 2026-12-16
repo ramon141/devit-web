@@ -40,6 +40,18 @@ function PropertyLocationDetailSection({ form }: PropertyLocationDetailSectionPr
         onSelect={handleMapSelect}
       />
 
+      <div className="sm:col-span-2">
+        <Controller control={control} name="showExactLocation" render={({ field }) => (
+          <label className={toggleBoxClass}>
+            <Switch checked={field.value} onCheckedChange={field.onChange} />
+            {t('scheda.locationDetailSection.showExactLocation')}
+          </label>
+        )} />
+        <p className="mt-1 text-xs text-muted-foreground">
+          {t('scheda.locationDetailSection.showExactLocationHint')}
+        </p>
+      </div>
+
       <FormFieldWrapper
         label={t('scheda.locationDetailSection.latitudeLabel')}
         error={errors.latitude?.message}

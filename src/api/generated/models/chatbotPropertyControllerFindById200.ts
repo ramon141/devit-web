@@ -14,6 +14,8 @@ import type { ChatbotPropertyControllerFindById200FeaturesItem } from './chatbot
 import type { ChatbotPropertyControllerFindById200Detail } from './chatbotPropertyControllerFindById200Detail';
 import type { ChatbotPropertyControllerFindById200AdditionalDetail } from './chatbotPropertyControllerFindById200AdditionalDetail';
 import type { ChatbotPropertyControllerFindById200LocationDetail } from './chatbotPropertyControllerFindById200LocationDetail';
+import type { ChatbotPropertyControllerFindById200Technical } from './chatbotPropertyControllerFindById200Technical';
+import type { ChatbotPropertyControllerFindById200RoomsItem } from './chatbotPropertyControllerFindById200RoomsItem';
 
 export type ChatbotPropertyControllerFindById200 = {
   id?: string;
@@ -56,4 +58,7 @@ export type ChatbotPropertyControllerFindById200 = {
   additionalDetail?: ChatbotPropertyControllerFindById200AdditionalDetail;
   /** @nullable */
   locationDetail?: ChatbotPropertyControllerFindById200LocationDetail;
+  exclusive?: boolean;
+  technical?: ChatbotPropertyControllerFindById200Technical;
+  rooms?: ChatbotPropertyControllerFindById200RoomsItem[];
 };

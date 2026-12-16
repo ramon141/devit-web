@@ -6,6 +6,8 @@ import MapSection from '@/pages/Site/views/PropertyDetail/components/MapSection'
 import SectionTitle from '@/pages/Site/views/PropertyDetail/components/SectionTitle'
 import { buildExtraSpecs } from '@/pages/Site/views/PropertyDetail/utils/buildExtraSpecs'
 import { buildSpecs } from '@/pages/Site/views/PropertyDetail/utils/buildSpecs'
+import DocumentList from '@/pages/Site/views/PropertyDetail/components/DocumentList'
+import { buildListingSpecs } from '@/pages/Site/views/PropertyDetail/utils/buildListingSpecs'
 import { NegotiableNote, PriceFromPrefix } from '@/pages/Site/components/property/PriceNotes'
 
 // Título, preço, dados, descrição, características e mapa (a coluna principal da ficha)
@@ -20,6 +22,9 @@ function PropertySummary({ property }: { property: SiteDetail }) {
     <div>
       <p className="font-site-mono text-[0.72rem] uppercase tracking-[0.16em] text-site-muted">
         {place} · {dict.property.reference} {property.code}
+        {property.exclusive && (
+          <span className="ml-3 rounded-full bg-site-accent px-3 py-1 text-site-ink">{dict.listing.labels.exclusive}</span>
+        )}
       </p>
 
       <h1 className="mt-4 text-[clamp(2rem,4.4vw,3.2rem)]">{property.title}</h1>
@@ -35,11 +40,11 @@ function PropertySummary({ property }: { property: SiteDetail }) {
 
       <section className="mt-10" aria-labelledby="specs">
         <SectionTitle id="specs">{dict.property.details}</SectionTitle>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
-          {[...buildSpecs(property, locale, dict), ...buildExtraSpecs(property, dict)].map((spec) => (
-            <div key={spec.label}>
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3">
+          {[...buildSpecs(property, locale, dict), ...buildExtraSpecs(property, dict), ...buildListingSpecs(property, locale, dict)].map((spec, index) => (
+            <div key={`${spec.label}-${index}`} className="min-w-0">
               <dt className="text-[0.78rem] text-site-muted">{spec.label}</dt>
-              <dd className="mt-1 font-site-display text-[1.4rem] leading-none">{spec.value}</dd>
+              <dd className="mt-1 break-words font-site-display text-[1.15rem] leading-tight sm:text-[1.3rem]">{spec.value}</dd>
             </div>
           ))}
         </dl>
@@ -62,6 +67,8 @@ function PropertySummary({ property }: { property: SiteDetail }) {
           <FeatureTags features={features} />
         </section>
       )}
+
+      <DocumentList documents={property.documents ?? []} />
 
       <MapSection property={property} />
     </div>

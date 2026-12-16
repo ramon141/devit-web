@@ -10,6 +10,7 @@ export type PropertyDocumentFilterFieldsOneOf = {
   id?: boolean;
   label?: boolean;
   displayOrder?: boolean;
+  publicOnSite?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
   propertyId?: boolean;

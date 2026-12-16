@@ -27,4 +27,5 @@ export type ChatbotPropertyControllerFindByCode200LocationDetail = {
   longitude?: number | null;
   /** @nullable */
   radiusMeters?: number | null;
+  exactLocation?: boolean;
 } | null;

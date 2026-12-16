@@ -213,5 +213,77 @@
     "from": "a partir de",
     "mq": "m²",
     "breadcrumb": "Trilha de navegação"
+  },
+  "listing": {
+    "kitchen": {
+      "habitable": "Cozinha ampla",
+      "open": "Cozinha integrada",
+      "kitchenette": "Cozinha compacta"
+    },
+    "building": {
+      "luxury": "De luxo",
+      "signorile": "Alto padrão",
+      "medium": "Médio padrão",
+      "economic": "Econômico"
+    },
+    "heating": {
+      "autonomous": "Individual",
+      "centralized": "Central",
+      "none": "Sem aquecimento"
+    },
+    "scope": {
+      "property": "Só o imóvel",
+      "activity": "Só o negócio (sem o imóvel)",
+      "property_and_activity": "Negócio e imóvel"
+    },
+    "rooms": {
+      "balcony": "Varanda",
+      "terrace": "Terraço",
+      "roof_terrace": "Terraço de cobertura",
+      "cellar": "Adega",
+      "garden": "Jardim",
+      "land": "Terreno",
+      "veranda": "Varanda coberta",
+      "garage": "Box",
+      "warehouse": "Depósito",
+      "storage": "Despensa",
+      "attic": "Sótão",
+      "loft": "Mezanino",
+      "kitchen": "Cozinha",
+      "covered_parking": "Vaga coberta",
+      "uncovered_parking": "Vaga descoberta",
+      "motorcycle_spot": "Vaga de moto",
+      "camper_spot": "Vaga de trailer",
+      "boat_spot": "Vaga de barco",
+      "carriage_house": "Cocheira",
+      "stable": "Estábulo"
+    },
+    "labels": {
+      "category": "Tipo de imóvel",
+      "subtype": "Tipologia",
+      "postalCode": "CEP",
+      "coveredArea": "Área coberta",
+      "uncoveredArea": "Área descoberta",
+      "agriculturalArea": "Área agrícola",
+      "roomsCount": "Cômodos",
+      "exposure": "Exposição",
+      "separateBoxArea": "Box à parte",
+      "separateBoxPrice": "Preço do box",
+      "boxCapacity": "Capacidade do box",
+      "boxDoorWidth": "Largura da porta do box",
+      "ceilingHeight": "Pé-direito",
+      "heating": "Aquecimento",
+      "fuel": "Combustível",
+      "kitchenType": "Cozinha",
+      "buildingClass": "Classe do imóvel",
+      "commercialScope": "O que está incluído",
+      "monthlyRent": "Aluguel mensal",
+      "income": "Imóvel com renda",
+      "equipment": "Equipamentos",
+      "included": "Incluídos",
+      "exclusive": "Exclusivo",
+      "documents": "Documentos",
+      "download": "Baixar"
+    }
   }
 }

@@ -6,6 +6,7 @@ import {
   usePropertyDocumentControllerCreate,
   usePropertyDocumentControllerDeleteById,
   usePropertyDocumentControllerFind,
+  usePropertyDocumentControllerUpdateById,
 } from '@/api/generated/api'
 import { useAttachmentUpload } from '@/shared/hooks/ui/useAttachmentUpload'
 import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
@@ -23,6 +24,8 @@ export function usePropertyDocuments(propertyId: string) {
   const { uploadFile } = useAttachmentUpload()
   const { mutateAsync: createLink } = usePropertyDocumentControllerCreate()
   const { mutateAsync: deleteLink } = usePropertyDocumentControllerDeleteById()
+
+  const { mutateAsync: updateLink } = usePropertyDocumentControllerUpdateById()
 
   const { data: documents, isLoading } = usePropertyDocumentControllerFind(
     { filter: { where: { propertyId }, include: [{ relation: 'attachment' }] } },
@@ -97,5 +100,14 @@ export function usePropertyDocuments(propertyId: string) {
     })
   }
 
-  return { documents: propertyId ? (documents ?? []) : draftDocuments, isLoading, uploadFiles, removeDocument }
+  function setPublicOnSite(id: string, publicOnSite: boolean) {
+    promisePopup(updateLink({ id, data: { publicOnSite } }).then(invalidate), {
+      pending: '',
+      success: '',
+      error: (error: ApiError) =>
+        getErrorMessageFromRequest(error, t('scheda.documentiTab.errorVisibility')),
+    })
+  }
+
+  return { setPublicOnSite, documents: propertyId ? (documents ?? []) : draftDocuments, isLoading, uploadFiles, removeDocument }
 }

@@ -14,6 +14,7 @@ export const PropertyDocumentFilterFieldsOneOfTwoItem = {
   id: 'id',
   label: 'label',
   displayOrder: 'displayOrder',
+  publicOnSite: 'publicOnSite',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   propertyId: 'propertyId',

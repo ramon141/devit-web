@@ -213,5 +213,77 @@
     "from": "da",
     "mq": "m²",
     "breadcrumb": "Percorso di navigazione"
+  },
+  "listing": {
+    "kitchen": {
+      "habitable": "Cucina abitabile",
+      "open": "Cucina a vista",
+      "kitchenette": "Angolo cottura"
+    },
+    "building": {
+      "luxury": "Di lusso",
+      "signorile": "Signorile",
+      "medium": "Media",
+      "economic": "Economica"
+    },
+    "heating": {
+      "autonomous": "Autonomo",
+      "centralized": "Centralizzato",
+      "none": "Assente"
+    },
+    "scope": {
+      "property": "Solo immobile",
+      "activity": "Solo attività (senza mura)",
+      "property_and_activity": "Attività e mura"
+    },
+    "rooms": {
+      "balcony": "Balcone",
+      "terrace": "Terrazzo",
+      "roof_terrace": "Lastrico solare",
+      "cellar": "Cantina",
+      "garden": "Giardino",
+      "land": "Terreno",
+      "veranda": "Veranda",
+      "garage": "Box",
+      "warehouse": "Magazzino",
+      "storage": "Ripostiglio",
+      "attic": "Sottotetto",
+      "loft": "Soppalco",
+      "kitchen": "Cucina",
+      "covered_parking": "Posto auto coperto",
+      "uncovered_parking": "Posto auto scoperto",
+      "motorcycle_spot": "Posto moto",
+      "camper_spot": "Posto camper",
+      "boat_spot": "Posto barca",
+      "carriage_house": "Rimessa",
+      "stable": "Stalla"
+    },
+    "labels": {
+      "category": "Tipo di immobile",
+      "subtype": "Tipologia",
+      "postalCode": "CAP",
+      "coveredArea": "Superficie coperta",
+      "uncoveredArea": "Superficie scoperta",
+      "agriculturalArea": "Area agricola",
+      "roomsCount": "Locali",
+      "exposure": "Esposizione",
+      "separateBoxArea": "Box a parte",
+      "separateBoxPrice": "Prezzo del box",
+      "boxCapacity": "Capienza del box",
+      "boxDoorWidth": "Larghezza porta box",
+      "ceilingHeight": "Altezza interna",
+      "heating": "Riscaldamento",
+      "fuel": "Alimentazione",
+      "kitchenType": "Cucina",
+      "buildingClass": "Classe dell’immobile",
+      "commercialScope": "Cessione",
+      "monthlyRent": "Canone di locazione",
+      "income": "Immobile a reddito",
+      "equipment": "Attrezzatura",
+      "included": "Compresa",
+      "exclusive": "Esclusiva",
+      "documents": "Documenti",
+      "download": "Scarica"
+    }
   }
 }

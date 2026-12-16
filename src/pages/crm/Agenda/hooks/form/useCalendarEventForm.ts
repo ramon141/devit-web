@@ -15,27 +15,18 @@ import { DEFAULT_DURATION_MINUTES } from '@/shared/constants/domain/agenda'
 import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
 import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/utils/errors/getErrorMessageFromRequest'
 import { emptyStringsToNull } from '@/shared/utils/convert/emptyStringsToNull'
-import { fileToBase64 } from '@/shared/utils/convert/fileToBase64'
 import {
   createCalendarEventSchema,
   type CalendarEventFormValues,
 } from '@/pages/crm/Agenda/schemas/calendarEventSchema'
 import { useCalendarEventDraft } from '@/pages/crm/Agenda/hooks/form/useCalendarEventDraft'
+import { useUploadDraftAttachments } from '@/pages/crm/Agenda/hooks/form/useUploadDraftAttachments'
 
-async function buildDraftPayload(draft: ReturnType<typeof useCalendarEventDraft>) {
-  const attachments = await Promise.all(
-    draft.attachmentFiles.map(async (file) => ({
-      originalName: file.name,
-      mimeType: file.type,
-      bodyBase64: await fileToBase64(file),
-    }))
-  )
-
+function buildDraftPayload(draft: ReturnType<typeof useCalendarEventDraft>) {
   return {
     participants: draft.participants.map((participant) => ({ personId: participant.personId })),
     linkedProperties: draft.properties.map((property) => ({ propertyId: property.propertyId })),
     outcomes: draft.outcomes.map((outcome) => ({ outcome })),
-    attachments,
   }
 }
 
@@ -111,6 +102,7 @@ export function useCalendarEventForm({ open, event, defaultDate, onSaved }: UseC
   const { mutateAsync: create, isPending: creating } = useCalendarEventControllerCreate()
   const { mutateAsync: update, isPending: updating } = useCalendarEventControllerUpdateById()
   const draft = useCalendarEventDraft()
+  const uploadDraftAttachments = useUploadDraftAttachments()
 
   const form = useForm<CalendarEventFormValues>({
     resolver: zodResolver(createCalendarEventSchema(t)),
@@ -157,15 +149,19 @@ export function useCalendarEventForm({ open, event, defaultDate, onSaved }: UseC
       endAt: end.toISOString(),
     }
 
-    const promise = event?.id
-      ? update({ id: event.id, data })
-      : buildDraftPayload(draft).then((nested) => create({ data: { ...data, ...nested } }))
+    const promise: Promise<string[]> = event?.id
+      ? update({ id: event.id, data }).then(() => [])
+      : create({ data: { ...data, ...buildDraftPayload(draft) } }).then((created) =>
+        uploadDraftAttachments(created.id ?? '', draft.attachmentFiles)
+      )
 
     promisePopup(promise, {
       pending: event ? t('agenda:toasts.form.saving') : t('agenda:toasts.form.creating'),
-      success: () => {
+      success: (failed) => {
         queryClient.invalidateQueries({ queryKey: getCalendarEventControllerFindQueryKey() })
         onSaved()
+        if (failed.length) return t('agenda:toasts.form.filesFailed', { files: failed.join(', ') })
+
         return event ? t('agenda:toasts.form.updateSuccess') : t('agenda:toasts.form.createSuccess')
       },
       error: (error: AxiosError<ApiErrorResponse>) =>

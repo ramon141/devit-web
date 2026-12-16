@@ -117,10 +117,10 @@ export function usePropertyForm({ property, initialCategoryId, onSaved }: UsePro
   // Endereço repetido só avisa: depois da confirmação o mesmo envio vai com este parâmetro
   const { mutateAsync: updateAddress } = useMutation({
     mutationFn: ({ id, data, request }: { id: string; data: AddressPartialExcludingCreatedAtUpdatedAt; request: SaveRequest }) =>
-      addressControllerUpdateById(id, data, request),
+      addressControllerUpdateById(id, data, request.params),
   })
   const { mutateAsync: createProperty, isPending: creating } = useMutation({
-    mutationFn: ({ data, request }: { data: NewProperty; request: SaveRequest }) => propertyControllerCreate(data, request),
+    mutationFn: ({ data, request }: { data: NewProperty; request: SaveRequest }) => propertyControllerCreate(data, request.params),
   })
   const { mutateAsync: updateProperty, isPending: updating } = useMutation({
     mutationFn: ({ id, data }: { id: string; data: Parameters<typeof propertyControllerUpdateById>[1] }) =>

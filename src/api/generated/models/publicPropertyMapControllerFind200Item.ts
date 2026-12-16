@@ -19,6 +19,7 @@ export type PublicPropertyMapControllerFind200Item = {
   latitude?: number;
   longitude?: number;
   radiusMeters?: number;
+  exactLocation?: boolean;
   /** @nullable */
   coverPhotoUrl?: string | null;
   /** @nullable */

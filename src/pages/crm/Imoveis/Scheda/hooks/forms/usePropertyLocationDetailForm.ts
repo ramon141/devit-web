@@ -20,6 +20,7 @@ import { toNumberOrNull } from '@/shared/utils/convert/toNumberOrNull'
 export type LocationDetailFormValues = {
   latitude: string
   longitude: string
+  showExactLocation: boolean
   position: string
   distanceToWaterM: string
   floorNumber: string
@@ -34,6 +35,7 @@ export type LocationDetailFormValues = {
 const emptyValues: LocationDetailFormValues = {
   latitude: '',
   longitude: '',
+  showExactLocation: false,
   position: '',
   distanceToWaterM: '',
   floorNumber: '',
@@ -70,6 +72,7 @@ export function usePropertyLocationDetailForm(propertyId: string) {
     form.reset({
       latitude: existing.latitude != null ? String(existing.latitude) : '',
       longitude: existing.longitude != null ? String(existing.longitude) : '',
+      showExactLocation: existing.showExactLocation ?? false,
       position: existing.position ?? '',
       distanceToWaterM: existing.distanceToWaterM != null ? String(existing.distanceToWaterM) : '',
       floorNumber: existing.floorNumber != null ? String(existing.floorNumber) : '',
@@ -95,6 +98,7 @@ export function usePropertyLocationDetailForm(propertyId: string) {
       builtYear: toNumberOrNull(values.builtYear),
       totalUnitsInBuilding: toNumberOrNull(values.totalUnitsInBuilding),
       usableAreaSqm: toNumberOrNull(values.usableAreaSqm),
+      showExactLocation: values.showExactLocation,
       hasElevator: values.hasElevator,
       hasArchitecturalBarriers: values.hasArchitecturalBarriers
     }

@@ -1160,6 +1160,17 @@ export const propertyControllerUpdateByIdBodyAdditionalDetailHabitabilityMax = 4
 
 export const propertyControllerUpdateByIdBodyAdditionalDetailWindowFramesMax = 120;
 
+export const propertyControllerUpdateByIdBodyAdditionalDetailSeparateBoxAreaSqmMin = 0;
+export const propertyControllerUpdateByIdBodyAdditionalDetailSeparateBoxAreaSqmMax = 99999999;
+
+export const propertyControllerUpdateByIdBodyAdditionalDetailSeparateBoxPriceMin = 0;
+export const propertyControllerUpdateByIdBodyAdditionalDetailSeparateBoxPriceMax = 999999999999;
+
+export const propertyControllerUpdateByIdBodyAdditionalDetailBoxCapacityMax = 40;
+
+export const propertyControllerUpdateByIdBodyAdditionalDetailBoxDoorWidthMMin = 0;
+export const propertyControllerUpdateByIdBodyAdditionalDetailBoxDoorWidthMMax = 99;
+
 export const propertyControllerUpdateByIdBodyHeatingDetailFuelMax = 60;
 
 export const propertyControllerUpdateByIdBodyHeatingDetailSystemMax = 60;
@@ -1391,7 +1402,16 @@ export const propertyControllerUpdateByIdBody = zod.strictObject({
   "roomsCount": zod.number().min(propertyControllerUpdateByIdBodyAdditionalDetailRoomsCountMin).max(propertyControllerUpdateByIdBodyAdditionalDetailRoomsCountMax).nullish(),
   "quality": zod.string().max(propertyControllerUpdateByIdBodyAdditionalDetailQualityMax).nullish(),
   "habitability": zod.string().max(propertyControllerUpdateByIdBodyAdditionalDetailHabitabilityMax).nullish(),
-  "windowFrames": zod.string().max(propertyControllerUpdateByIdBodyAdditionalDetailWindowFramesMax).nullish()
+  "windowFrames": zod.string().max(propertyControllerUpdateByIdBodyAdditionalDetailWindowFramesMax).nullish(),
+  "energyClass": zod.union([zod.literal('A4'),zod.literal('A3'),zod.literal('A2'),zod.literal('A1'),zod.literal('B'),zod.literal('C'),zod.literal('D'),zod.literal('E'),zod.literal('F'),zod.literal('G'),zod.literal(null)]).nullish(),
+  "kitchenType": zod.union([zod.literal('habitable'),zod.literal('open'),zod.literal('kitchenette'),zod.literal(null)]).nullish(),
+  "buildingClass": zod.union([zod.literal('luxury'),zod.literal('signorile'),zod.literal('medium'),zod.literal('economic'),zod.literal(null)]).nullish(),
+  "hasIncome": zod.boolean().nullish(),
+  "equipmentIncluded": zod.boolean().nullish(),
+  "separateBoxAreaSqm": zod.number().min(propertyControllerUpdateByIdBodyAdditionalDetailSeparateBoxAreaSqmMin).max(propertyControllerUpdateByIdBodyAdditionalDetailSeparateBoxAreaSqmMax).nullish(),
+  "separateBoxPrice": zod.number().min(propertyControllerUpdateByIdBodyAdditionalDetailSeparateBoxPriceMin).max(propertyControllerUpdateByIdBodyAdditionalDetailSeparateBoxPriceMax).nullish(),
+  "boxCapacity": zod.string().max(propertyControllerUpdateByIdBodyAdditionalDetailBoxCapacityMax).nullish(),
+  "boxDoorWidthM": zod.number().min(propertyControllerUpdateByIdBodyAdditionalDetailBoxDoorWidthMMin).max(propertyControllerUpdateByIdBodyAdditionalDetailBoxDoorWidthMMax).nullish()
 }).optional().describe('Detalhes adicionais do imóvel'),
   "heatingDetail": zod.strictObject({
   "heatingType": zod.union([zod.literal('autonomous'),zod.literal('centralized'),zod.literal('none'),zod.literal(null)]).nullish(),
@@ -1453,6 +1473,7 @@ export const propertyControllerUpdateByIdBody = zod.strictObject({
   "locationDetail": zod.strictObject({
   "latitude": zod.number().min(propertyControllerUpdateByIdBodyLocationDetailLatitudeMin).max(propertyControllerUpdateByIdBodyLocationDetailLatitudeMax).nullish(),
   "longitude": zod.number().min(propertyControllerUpdateByIdBodyLocationDetailLongitudeMin).max(propertyControllerUpdateByIdBodyLocationDetailLongitudeMax).nullish(),
+  "showExactLocation": zod.boolean().nullish(),
   "position": zod.string().max(propertyControllerUpdateByIdBodyLocationDetailPositionMax).nullish(),
   "distanceToWaterM": zod.number().min(propertyControllerUpdateByIdBodyLocationDetailDistanceToWaterMMin).max(propertyControllerUpdateByIdBodyLocationDetailDistanceToWaterMMax).nullish(),
   "floorNumber": zod.number().min(propertyControllerUpdateByIdBodyLocationDetailFloorNumberMin).max(propertyControllerUpdateByIdBodyLocationDetailFloorNumberMax).nullish(),
@@ -1493,7 +1514,7 @@ export const propertyControllerUpdateByIdBody = zod.strictObject({
   "note": zod.string().nullish()
 }).describe('Taxas e despesas do imóvel')).optional().describe('Taxas e despesas do imóvel'),
   "rooms": zod.array(zod.strictObject({
-  "roomType": zod.enum(['kitchen', 'balcony', 'terrace', 'garden', 'land', 'garage', 'covered_parking', 'uncovered_parking', 'motorcycle_spot', 'camper_spot', 'boat_spot', 'cellar', 'warehouse', 'storage', 'attic', 'loft', 'carriage_house', 'stable', 'veranda']),
+  "roomType": zod.enum(['kitchen', 'balcony', 'terrace', 'garden', 'land', 'garage', 'covered_parking', 'uncovered_parking', 'motorcycle_spot', 'camper_spot', 'boat_spot', 'cellar', 'warehouse', 'storage', 'attic', 'loft', 'carriage_house', 'stable', 'veranda', 'roof_terrace']),
   "quantity": zod.number().min(propertyControllerUpdateByIdBodyRoomsItemQuantityMin).max(propertyControllerUpdateByIdBodyRoomsItemQuantityMax).nullish(),
   "widthM": zod.number().min(propertyControllerUpdateByIdBodyRoomsItemWidthMMin).max(propertyControllerUpdateByIdBodyRoomsItemWidthMMax).nullish(),
   "lengthM": zod.number().min(propertyControllerUpdateByIdBodyRoomsItemLengthMMin).max(propertyControllerUpdateByIdBodyRoomsItemLengthMMax).nullish(),
@@ -1581,6 +1602,17 @@ export const propertyControllerCreateBodyAdditionalDetailQualityMax = 40;
 export const propertyControllerCreateBodyAdditionalDetailHabitabilityMax = 40;
 
 export const propertyControllerCreateBodyAdditionalDetailWindowFramesMax = 120;
+
+export const propertyControllerCreateBodyAdditionalDetailSeparateBoxAreaSqmMin = 0;
+export const propertyControllerCreateBodyAdditionalDetailSeparateBoxAreaSqmMax = 99999999;
+
+export const propertyControllerCreateBodyAdditionalDetailSeparateBoxPriceMin = 0;
+export const propertyControllerCreateBodyAdditionalDetailSeparateBoxPriceMax = 999999999999;
+
+export const propertyControllerCreateBodyAdditionalDetailBoxCapacityMax = 40;
+
+export const propertyControllerCreateBodyAdditionalDetailBoxDoorWidthMMin = 0;
+export const propertyControllerCreateBodyAdditionalDetailBoxDoorWidthMMax = 99;
 
 export const propertyControllerCreateBodyHeatingDetailFuelMax = 60;
 
@@ -1812,7 +1844,16 @@ export const propertyControllerCreateBody = zod.strictObject({
   "roomsCount": zod.number().min(propertyControllerCreateBodyAdditionalDetailRoomsCountMin).max(propertyControllerCreateBodyAdditionalDetailRoomsCountMax).nullish(),
   "quality": zod.string().max(propertyControllerCreateBodyAdditionalDetailQualityMax).nullish(),
   "habitability": zod.string().max(propertyControllerCreateBodyAdditionalDetailHabitabilityMax).nullish(),
-  "windowFrames": zod.string().max(propertyControllerCreateBodyAdditionalDetailWindowFramesMax).nullish()
+  "windowFrames": zod.string().max(propertyControllerCreateBodyAdditionalDetailWindowFramesMax).nullish(),
+  "energyClass": zod.union([zod.literal('A4'),zod.literal('A3'),zod.literal('A2'),zod.literal('A1'),zod.literal('B'),zod.literal('C'),zod.literal('D'),zod.literal('E'),zod.literal('F'),zod.literal('G'),zod.literal(null)]).nullish(),
+  "kitchenType": zod.union([zod.literal('habitable'),zod.literal('open'),zod.literal('kitchenette'),zod.literal(null)]).nullish(),
+  "buildingClass": zod.union([zod.literal('luxury'),zod.literal('signorile'),zod.literal('medium'),zod.literal('economic'),zod.literal(null)]).nullish(),
+  "hasIncome": zod.boolean().nullish(),
+  "equipmentIncluded": zod.boolean().nullish(),
+  "separateBoxAreaSqm": zod.number().min(propertyControllerCreateBodyAdditionalDetailSeparateBoxAreaSqmMin).max(propertyControllerCreateBodyAdditionalDetailSeparateBoxAreaSqmMax).nullish(),
+  "separateBoxPrice": zod.number().min(propertyControllerCreateBodyAdditionalDetailSeparateBoxPriceMin).max(propertyControllerCreateBodyAdditionalDetailSeparateBoxPriceMax).nullish(),
+  "boxCapacity": zod.string().max(propertyControllerCreateBodyAdditionalDetailBoxCapacityMax).nullish(),
+  "boxDoorWidthM": zod.number().min(propertyControllerCreateBodyAdditionalDetailBoxDoorWidthMMin).max(propertyControllerCreateBodyAdditionalDetailBoxDoorWidthMMax).nullish()
 }).optional().describe('Detalhes adicionais do imóvel'),
   "heatingDetail": zod.strictObject({
   "heatingType": zod.union([zod.literal('autonomous'),zod.literal('centralized'),zod.literal('none'),zod.literal(null)]).nullish(),
@@ -1874,6 +1915,7 @@ export const propertyControllerCreateBody = zod.strictObject({
   "locationDetail": zod.strictObject({
   "latitude": zod.number().min(propertyControllerCreateBodyLocationDetailLatitudeMin).max(propertyControllerCreateBodyLocationDetailLatitudeMax).nullish(),
   "longitude": zod.number().min(propertyControllerCreateBodyLocationDetailLongitudeMin).max(propertyControllerCreateBodyLocationDetailLongitudeMax).nullish(),
+  "showExactLocation": zod.boolean().nullish(),
   "position": zod.string().max(propertyControllerCreateBodyLocationDetailPositionMax).nullish(),
   "distanceToWaterM": zod.number().min(propertyControllerCreateBodyLocationDetailDistanceToWaterMMin).max(propertyControllerCreateBodyLocationDetailDistanceToWaterMMax).nullish(),
   "floorNumber": zod.number().min(propertyControllerCreateBodyLocationDetailFloorNumberMin).max(propertyControllerCreateBodyLocationDetailFloorNumberMax).nullish(),
@@ -1914,7 +1956,7 @@ export const propertyControllerCreateBody = zod.strictObject({
   "note": zod.string().nullish()
 }).describe('Taxas e despesas do imóvel')).optional().describe('Taxas e despesas do imóvel'),
   "rooms": zod.array(zod.strictObject({
-  "roomType": zod.enum(['kitchen', 'balcony', 'terrace', 'garden', 'land', 'garage', 'covered_parking', 'uncovered_parking', 'motorcycle_spot', 'camper_spot', 'boat_spot', 'cellar', 'warehouse', 'storage', 'attic', 'loft', 'carriage_house', 'stable', 'veranda']),
+  "roomType": zod.enum(['kitchen', 'balcony', 'terrace', 'garden', 'land', 'garage', 'covered_parking', 'uncovered_parking', 'motorcycle_spot', 'camper_spot', 'boat_spot', 'cellar', 'warehouse', 'storage', 'attic', 'loft', 'carriage_house', 'stable', 'veranda', 'roof_terrace']),
   "quantity": zod.number().min(propertyControllerCreateBodyRoomsItemQuantityMin).max(propertyControllerCreateBodyRoomsItemQuantityMax).nullish(),
   "widthM": zod.number().min(propertyControllerCreateBodyRoomsItemWidthMMin).max(propertyControllerCreateBodyRoomsItemWidthMMax).nullish(),
   "lengthM": zod.number().min(propertyControllerCreateBodyRoomsItemLengthMMin).max(propertyControllerCreateBodyRoomsItemLengthMMax).nullish(),
@@ -1941,6 +1983,17 @@ export const propertyAdditionalDetailControllerUpdateByIdBodyHabitabilityMax = 4
 
 export const propertyAdditionalDetailControllerUpdateByIdBodyWindowFramesMax = 120;
 
+export const propertyAdditionalDetailControllerUpdateByIdBodySeparateBoxAreaSqmMin = 0;
+export const propertyAdditionalDetailControllerUpdateByIdBodySeparateBoxAreaSqmMax = 99999999;
+
+export const propertyAdditionalDetailControllerUpdateByIdBodySeparateBoxPriceMin = 0;
+export const propertyAdditionalDetailControllerUpdateByIdBodySeparateBoxPriceMax = 999999999999;
+
+export const propertyAdditionalDetailControllerUpdateByIdBodyBoxCapacityMax = 40;
+
+export const propertyAdditionalDetailControllerUpdateByIdBodyBoxDoorWidthMMin = 0;
+export const propertyAdditionalDetailControllerUpdateByIdBodyBoxDoorWidthMMax = 99;
+
 
 
 export const propertyAdditionalDetailControllerUpdateByIdBody = zod.strictObject({
@@ -1949,6 +2002,15 @@ export const propertyAdditionalDetailControllerUpdateByIdBody = zod.strictObject
   "quality": zod.string().max(propertyAdditionalDetailControllerUpdateByIdBodyQualityMax).nullish(),
   "habitability": zod.string().max(propertyAdditionalDetailControllerUpdateByIdBodyHabitabilityMax).nullish(),
   "windowFrames": zod.string().max(propertyAdditionalDetailControllerUpdateByIdBodyWindowFramesMax).nullish(),
+  "energyClass": zod.union([zod.literal('A4'),zod.literal('A3'),zod.literal('A2'),zod.literal('A1'),zod.literal('B'),zod.literal('C'),zod.literal('D'),zod.literal('E'),zod.literal('F'),zod.literal('G'),zod.literal(null)]).nullish(),
+  "kitchenType": zod.union([zod.literal('habitable'),zod.literal('open'),zod.literal('kitchenette'),zod.literal(null)]).nullish(),
+  "buildingClass": zod.union([zod.literal('luxury'),zod.literal('signorile'),zod.literal('medium'),zod.literal('economic'),zod.literal(null)]).nullish(),
+  "hasIncome": zod.boolean().nullish(),
+  "equipmentIncluded": zod.boolean().nullish(),
+  "separateBoxAreaSqm": zod.number().min(propertyAdditionalDetailControllerUpdateByIdBodySeparateBoxAreaSqmMin).max(propertyAdditionalDetailControllerUpdateByIdBodySeparateBoxAreaSqmMax).nullish(),
+  "separateBoxPrice": zod.number().min(propertyAdditionalDetailControllerUpdateByIdBodySeparateBoxPriceMin).max(propertyAdditionalDetailControllerUpdateByIdBodySeparateBoxPriceMax).nullish(),
+  "boxCapacity": zod.string().max(propertyAdditionalDetailControllerUpdateByIdBodyBoxCapacityMax).nullish(),
+  "boxDoorWidthM": zod.number().min(propertyAdditionalDetailControllerUpdateByIdBodyBoxDoorWidthMMin).max(propertyAdditionalDetailControllerUpdateByIdBodyBoxDoorWidthMMax).nullish(),
   "propertyId": zod.string().optional()
 }).describe('(tsType: Partial<PropertyAdditionalDetail>, schemaOptions: { partial: true })')
 
@@ -1965,6 +2027,17 @@ export const propertyAdditionalDetailControllerCreateBodyHabitabilityMax = 40;
 
 export const propertyAdditionalDetailControllerCreateBodyWindowFramesMax = 120;
 
+export const propertyAdditionalDetailControllerCreateBodySeparateBoxAreaSqmMin = 0;
+export const propertyAdditionalDetailControllerCreateBodySeparateBoxAreaSqmMax = 99999999;
+
+export const propertyAdditionalDetailControllerCreateBodySeparateBoxPriceMin = 0;
+export const propertyAdditionalDetailControllerCreateBodySeparateBoxPriceMax = 999999999999;
+
+export const propertyAdditionalDetailControllerCreateBodyBoxCapacityMax = 40;
+
+export const propertyAdditionalDetailControllerCreateBodyBoxDoorWidthMMin = 0;
+export const propertyAdditionalDetailControllerCreateBodyBoxDoorWidthMMax = 99;
+
 
 
 export const propertyAdditionalDetailControllerCreateBody = zod.strictObject({
@@ -1972,6 +2045,15 @@ export const propertyAdditionalDetailControllerCreateBody = zod.strictObject({
   "quality": zod.string().max(propertyAdditionalDetailControllerCreateBodyQualityMax).nullish(),
   "habitability": zod.string().max(propertyAdditionalDetailControllerCreateBodyHabitabilityMax).nullish(),
   "windowFrames": zod.string().max(propertyAdditionalDetailControllerCreateBodyWindowFramesMax).nullish(),
+  "energyClass": zod.union([zod.literal('A4'),zod.literal('A3'),zod.literal('A2'),zod.literal('A1'),zod.literal('B'),zod.literal('C'),zod.literal('D'),zod.literal('E'),zod.literal('F'),zod.literal('G'),zod.literal(null)]).nullish(),
+  "kitchenType": zod.union([zod.literal('habitable'),zod.literal('open'),zod.literal('kitchenette'),zod.literal(null)]).nullish(),
+  "buildingClass": zod.union([zod.literal('luxury'),zod.literal('signorile'),zod.literal('medium'),zod.literal('economic'),zod.literal(null)]).nullish(),
+  "hasIncome": zod.boolean().nullish(),
+  "equipmentIncluded": zod.boolean().nullish(),
+  "separateBoxAreaSqm": zod.number().min(propertyAdditionalDetailControllerCreateBodySeparateBoxAreaSqmMin).max(propertyAdditionalDetailControllerCreateBodySeparateBoxAreaSqmMax).nullish(),
+  "separateBoxPrice": zod.number().min(propertyAdditionalDetailControllerCreateBodySeparateBoxPriceMin).max(propertyAdditionalDetailControllerCreateBodySeparateBoxPriceMax).nullish(),
+  "boxCapacity": zod.string().max(propertyAdditionalDetailControllerCreateBodyBoxCapacityMax).nullish(),
+  "boxDoorWidthM": zod.number().min(propertyAdditionalDetailControllerCreateBodyBoxDoorWidthMMin).max(propertyAdditionalDetailControllerCreateBodyBoxDoorWidthMMax).nullish(),
   "propertyId": zod.string()
 }).describe('(tsType: Omit<PropertyAdditionalDetail, \'id\'>, schemaOptions: { title: \'NewPropertyAdditionalDetail\', exclude: [ \'id\' ] })')
 
@@ -2329,6 +2411,19 @@ export const propertyDetailControllerCreateBody = zod.strictObject({
 
 
 /**
+ * @summary Update a Property Document (label or site visibility)
+ */
+export const propertyDocumentControllerUpdateByIdBodyLabelMax = 160;
+
+
+
+export const propertyDocumentControllerUpdateByIdBody = zod.strictObject({
+  "publicOnSite": zod.boolean().optional(),
+  "label": zod.string().max(propertyDocumentControllerUpdateByIdBodyLabelMax).optional()
+})
+
+
+/**
  * @summary Create a new Property Document
  */
 export const propertyDocumentControllerCreateBodyLabelMax = 160;
@@ -2341,6 +2436,7 @@ export const propertyDocumentControllerCreateBodyDisplayOrderMax = 32767;
 export const propertyDocumentControllerCreateBody = zod.strictObject({
   "label": zod.string().max(propertyDocumentControllerCreateBodyLabelMax).nullish(),
   "displayOrder": zod.number().min(propertyDocumentControllerCreateBodyDisplayOrderMin).max(propertyDocumentControllerCreateBodyDisplayOrderMax).nullish(),
+  "publicOnSite": zod.boolean().nullish(),
   "propertyId": zod.string(),
   "attachmentId": zod.string()
 }).describe('(tsType: Omit<PropertyDocument, \'id\' | \'createdAt\' | \'updatedAt\'>, schemaOptions: { title: \'NewPropertyDocument\', exclude: [ \'id\', \'createdAt\', \'updatedAt\' ] })')
@@ -2645,6 +2741,7 @@ export const propertyLocationDetailControllerUpdateByIdBody = zod.strictObject({
   "id": zod.string().optional(),
   "latitude": zod.number().min(propertyLocationDetailControllerUpdateByIdBodyLatitudeMin).max(propertyLocationDetailControllerUpdateByIdBodyLatitudeMax).nullish(),
   "longitude": zod.number().min(propertyLocationDetailControllerUpdateByIdBodyLongitudeMin).max(propertyLocationDetailControllerUpdateByIdBodyLongitudeMax).nullish(),
+  "showExactLocation": zod.boolean().nullish(),
   "position": zod.string().max(propertyLocationDetailControllerUpdateByIdBodyPositionMax).nullish(),
   "distanceToWaterM": zod.number().min(propertyLocationDetailControllerUpdateByIdBodyDistanceToWaterMMin).max(propertyLocationDetailControllerUpdateByIdBodyDistanceToWaterMMax).nullish(),
   "floorNumber": zod.number().min(propertyLocationDetailControllerUpdateByIdBodyFloorNumberMin).max(propertyLocationDetailControllerUpdateByIdBodyFloorNumberMax).nullish(),
@@ -2693,6 +2790,7 @@ export const propertyLocationDetailControllerCreateBodyUsableAreaSqmMax = 999999
 export const propertyLocationDetailControllerCreateBody = zod.strictObject({
   "latitude": zod.number().min(propertyLocationDetailControllerCreateBodyLatitudeMin).max(propertyLocationDetailControllerCreateBodyLatitudeMax).nullish(),
   "longitude": zod.number().min(propertyLocationDetailControllerCreateBodyLongitudeMin).max(propertyLocationDetailControllerCreateBodyLongitudeMax).nullish(),
+  "showExactLocation": zod.boolean().nullish(),
   "position": zod.string().max(propertyLocationDetailControllerCreateBodyPositionMax).nullish(),
   "distanceToWaterM": zod.number().min(propertyLocationDetailControllerCreateBodyDistanceToWaterMMin).max(propertyLocationDetailControllerCreateBodyDistanceToWaterMMax).nullish(),
   "floorNumber": zod.number().min(propertyLocationDetailControllerCreateBodyFloorNumberMin).max(propertyLocationDetailControllerCreateBodyFloorNumberMax).nullish(),
@@ -2766,7 +2864,7 @@ export const propertyRoomControllerCreateBodyEquipmentMax = 80;
 
 
 export const propertyRoomControllerCreateBody = zod.strictObject({
-  "roomType": zod.enum(['kitchen', 'balcony', 'terrace', 'garden', 'land', 'garage', 'covered_parking', 'uncovered_parking', 'motorcycle_spot', 'camper_spot', 'boat_spot', 'cellar', 'warehouse', 'storage', 'attic', 'loft', 'carriage_house', 'stable', 'veranda']),
+  "roomType": zod.enum(['kitchen', 'balcony', 'terrace', 'garden', 'land', 'garage', 'covered_parking', 'uncovered_parking', 'motorcycle_spot', 'camper_spot', 'boat_spot', 'cellar', 'warehouse', 'storage', 'attic', 'loft', 'carriage_house', 'stable', 'veranda', 'roof_terrace']),
   "quantity": zod.number().min(propertyRoomControllerCreateBodyQuantityMin).max(propertyRoomControllerCreateBodyQuantityMax).nullish(),
   "widthM": zod.number().min(propertyRoomControllerCreateBodyWidthMMin).max(propertyRoomControllerCreateBodyWidthMMax).nullish(),
   "lengthM": zod.number().min(propertyRoomControllerCreateBodyLengthMMin).max(propertyRoomControllerCreateBodyLengthMMax).nullish(),

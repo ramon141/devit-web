@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { useSiteDict } from '@/shared/lib/site/dict'
 import { purposeLabel } from '@/shared/lib/site/property'
+import { googleMapsUrl } from '@/shared/lib/site/geo'
 import type { MapPin } from '@/pages/Site/views/Home/types/mapPin'
 
 const LINK = 'font-semibold text-site-ink underline decoration-site-accent decoration-2 underline-offset-4'
@@ -35,6 +36,11 @@ function MapPinCard({ pin, onClose }: { pin: MapPin; onClose: () => void }) {
           <Link to={pin.href} className={LINK}>
             {dict.map.open} →
           </Link>
+          {pin.exactLocation && (
+            <a href={googleMapsUrl(pin.lat, pin.lng)} target="_blank" rel="noopener" className={LINK}>
+              {dict.map.openGoogle} ↗
+            </a>
+          )}
         </div>
       </div>
 

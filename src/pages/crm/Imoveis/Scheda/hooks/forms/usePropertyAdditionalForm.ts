@@ -15,14 +15,45 @@ import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/util
 import { emptyStringsToNull } from '@/shared/utils/convert/emptyStringsToNull'
 import { toNumberOrNull } from '@/shared/utils/convert/toNumberOrNull'
 
+import type {
+  PropertyAdditionalDetailPartialBuildingClass,
+  PropertyAdditionalDetailPartialEnergyClass,
+  PropertyAdditionalDetailPartialKitchenType,
+} from '@/api/generated/models'
+
 export type AdditionalFormValues = {
   roomsCount: string
   quality: string
   habitability: string
   windowFrames: string
+  energyClass: string
+  kitchenType: string
+  buildingClass: string
+  boxCapacity: string
+  boxDoorWidthM: string
+  separateBoxAreaSqm: string
+  separateBoxPrice: string
+  hasIncome: boolean
+  equipmentIncluded: boolean
 }
 
-const emptyValues: AdditionalFormValues = { roomsCount: '', quality: '', habitability: '', windowFrames: '' }
+const emptyValues: AdditionalFormValues = {
+  roomsCount: '',
+  quality: '',
+  habitability: '',
+  windowFrames: '',
+  energyClass: '',
+  kitchenType: '',
+  buildingClass: '',
+  boxCapacity: '',
+  boxDoorWidthM: '',
+  separateBoxAreaSqm: '',
+  separateBoxPrice: '',
+  hasIncome: false,
+  equipmentIncluded: false,
+}
+
+const toText = (value?: number | null) => (value != null ? String(value) : '')
 
 export function usePropertyAdditionalForm(propertyId: string) {
   const { t } = useTranslation('imoveis')
@@ -50,13 +81,31 @@ export function usePropertyAdditionalForm(propertyId: string) {
       quality: existing.quality ?? '',
       habitability: existing.habitability ?? '',
       windowFrames: existing.windowFrames ?? '',
+      energyClass: existing.energyClass ?? '',
+      kitchenType: existing.kitchenType ?? '',
+      buildingClass: existing.buildingClass ?? '',
+      boxCapacity: existing.boxCapacity ?? '',
+      boxDoorWidthM: toText(existing.boxDoorWidthM),
+      separateBoxAreaSqm: toText(existing.separateBoxAreaSqm),
+      separateBoxPrice: toText(existing.separateBoxPrice),
+      hasIncome: existing.hasIncome ?? false,
+      equipmentIncluded: existing.equipmentIncluded ?? false,
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [existing])
 
   function onSubmit(values: AdditionalFormValues) {
     const cleaned = emptyStringsToNull(values)
-    const data = { ...cleaned, roomsCount: toNumberOrNull(values.roomsCount) }
+    const data = {
+      ...cleaned,
+      energyClass: cleaned.energyClass as PropertyAdditionalDetailPartialEnergyClass,
+      kitchenType: cleaned.kitchenType as PropertyAdditionalDetailPartialKitchenType,
+      buildingClass: cleaned.buildingClass as PropertyAdditionalDetailPartialBuildingClass,
+      roomsCount: toNumberOrNull(values.roomsCount),
+      boxDoorWidthM: toNumberOrNull(values.boxDoorWidthM),
+      separateBoxAreaSqm: toNumberOrNull(values.separateBoxAreaSqm),
+      separateBoxPrice: toNumberOrNull(values.separateBoxPrice),
+    }
 
     // Sem imóvel ainda: guarda no rascunho para ir junto no POST /properties
     const promise = !propertyId

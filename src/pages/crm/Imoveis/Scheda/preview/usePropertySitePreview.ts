@@ -3,6 +3,12 @@ import {
   useNeighborhoodControllerFind,
   usePropertyAdditionalDetailControllerFind,
   usePropertyCategoryControllerFind,
+  usePropertyCommercialDetailControllerFind,
+  usePropertyDocumentControllerFind,
+  usePropertyHeatingDetailControllerFind,
+  usePropertyIndustrialDetailControllerFind,
+  usePropertyLandDetailControllerFind,
+  usePropertyRoomControllerFind,
   usePropertyDetailControllerFind,
   usePropertyFeatureControllerFind,
   usePropertyLocationDetailControllerFind,
@@ -42,6 +48,21 @@ export function usePropertySitePreview(form: UseFormReturn<PropertyFormValues>, 
     enabled
   )
 
+  const { data: heatings } = usePropertyHeatingDetailControllerFind({ filter: { where } }, enabled)
+  const { data: commercials } = usePropertyCommercialDetailControllerFind({ filter: { where } }, enabled)
+  const { data: industrials } = usePropertyIndustrialDetailControllerFind({ filter: { where } }, enabled)
+  const { data: lands } = usePropertyLandDetailControllerFind({ filter: { where } }, enabled)
+  const { data: rooms } = usePropertyRoomControllerFind({ filter: { where } }, enabled)
+
+  const { data: documents } = usePropertyDocumentControllerFind(
+    { filter: { where, include: [{ relation: 'attachment' }] } },
+    enabled
+  )
+
+  const publicDocuments = (documents ?? [])
+    .filter((document) => document.publicOnSite)
+    .map((document) => ({ label: document.label, url: document.attachment?.url ?? '' }))
+
   const category = categories?.find((item) => item.id === values.categoryId)
   const neighborhood = neighborhoods?.find((item) => item.id === values.neighborhoodId)
 
@@ -64,6 +85,14 @@ export function usePropertySitePreview(form: UseFormReturn<PropertyFormValues>, 
     detail: propertyId ? details?.[0] : draft.detail,
     additionalDetail: propertyId ? additionals?.[0] : draft.additionalDetail,
     locationDetail: propertyId ? locations?.[0] : draft.locationDetail,
+    technical: {
+      heating: propertyId ? heatings?.[0] : draft.heatingDetail,
+      commercial: propertyId ? commercials?.[0] : draft.commercialDetail,
+      industrial: propertyId ? industrials?.[0] : draft.industrialDetail,
+      land: propertyId ? lands?.[0] : draft.landDetail,
+    },
+    rooms: propertyId ? (rooms ?? []) : draft.rooms,
+    documents: publicDocuments.filter((document) => document.url),
     features: propertyId ? (features ?? []) : draft.features,
     photos: (propertyId ? savedPhotos : draftPhotos).filter((photo) => photo.url),
   })

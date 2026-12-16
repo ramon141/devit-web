@@ -15,6 +15,7 @@ export function getAmenityOptions(t: TFunction<'imoveis'>) {
   return [
     { key: 'air_conditioning', label: t('options.features.amenity.airConditioning') },
     { key: 'fireplace', label: t('options.features.amenity.fireplace') },
+    { key: 'armored_door', label: t('options.features.amenity.armoredDoor') },
     { key: 'safe', label: t('options.features.amenity.safe') },
     { key: 'adsl_fastweb', label: t('options.features.amenity.adslFastweb') },
     { key: 'shower', label: t('options.features.amenity.shower') },

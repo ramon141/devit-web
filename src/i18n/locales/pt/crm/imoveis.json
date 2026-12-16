@@ -320,7 +320,16 @@
       "qualityLabel": "Qualidade",
       "habitabilityLabel": "Habitabilidade",
       "windowFramesLabel": "Esquadrias",
-      "save": "Salvar características"
+      "save": "Salvar características",
+      "energyClassLabel": "Classe energética",
+      "kitchenTypeLabel": "Tipo de cozinha",
+      "buildingClassLabel": "Classe do imóvel",
+      "boxCapacityLabel": "Capacidade do box",
+      "boxDoorWidthLabel": "Largura da porta do box (m)",
+      "separateBoxAreaLabel": "Box vendido à parte (m²)",
+      "separateBoxPriceLabel": "Preço do box à parte (€)",
+      "hasIncome": "Imóvel com renda",
+      "equipmentIncluded": "Equipamentos incluídos"
     },
     "cadastralSection": {
       "title": "Dados cadastrais",
@@ -404,6 +413,8 @@
       "hasElevator": "Elevador",
       "hasArchitecturalBarriers": "Barreiras arquitetônicas",
       "save": "Salvar localização",
+      "showExactLocation": "Mostrar localização exata no site",
+      "showExactLocationHint": "Ligado: os mapas do site mostram o ponto exato, com acesso ao Google Maps. Desligado: mostram só a área aproximada.",
       "mapHint": "Clique no mapa (ou arraste o marcador) para definir latitude e longitude.",
       "latitudeInvalid": "A latitude deve estar entre -90 e 90",
       "longitudeInvalid": "A longitude deve estar entre -180 e 180",
@@ -723,7 +734,9 @@
       "errorUpload": "Erro ao enviar os documentos",
       "pendingDelete": "Removendo documento...",
       "successDelete": "Documento removido",
-      "errorDelete": "Erro ao remover o documento"
+      "errorDelete": "Erro ao remover o documento",
+      "publicOnSite": "Mostrar no site",
+      "errorVisibility": "Erro ao salvar a visibilidade do documento"
     }
   },
   "toasts": {
@@ -935,7 +948,8 @@
       "loft": "Loft",
       "carriageHouse": "Cocheira",
       "stable": "Estábulo",
-      "veranda": "Varanda"
+      "veranda": "Varanda",
+      "roofTerrace": "Terraço de cobertura"
     },
     "features": {
       "lifestyle": {
@@ -961,7 +975,8 @@
         "suspendedToilets": "Vasos sanitários suspensos",
         "hydroTub": "Banheira de hidromassagem",
         "tvAntenna": "Antena de TV",
-        "cableTv": "TV a cabo"
+        "cableTv": "TV a cabo",
+        "armoredDoor": "Porta blindada"
       },
       "neighborhood": {
         "kindergarten": "Creche",
@@ -995,6 +1010,17 @@
         "electricity": "Energia elétrica",
         "gas": "Gás"
       }
+    },
+    "kitchenType": {
+      "habitable": "Cozinha ampla",
+      "open": "Cozinha integrada",
+      "kitchenette": "Cozinha compacta"
+    },
+    "buildingClass": {
+      "luxury": "De luxo",
+      "signorile": "Alto padrão",
+      "medium": "Médio padrão",
+      "economic": "Econômico"
     }
   },
   "categoryKind": {

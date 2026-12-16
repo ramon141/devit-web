@@ -30,4 +30,5 @@ export const PropertyRoomRoomType = {
   carriage_house: 'carriage_house',
   stable: 'stable',
   veranda: 'veranda',
+  roof_terrace: 'roof_terrace',
 } as const;

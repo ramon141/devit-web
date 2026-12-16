@@ -21,6 +21,8 @@ export interface NewPropertyDocument {
    * @nullable
    */
   displayOrder?: number | null;
+  /** @nullable */
+  publicOnSite?: boolean | null;
   propertyId: string;
   attachmentId: string;
 }

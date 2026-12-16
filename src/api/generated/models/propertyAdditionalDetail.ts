@@ -5,6 +5,9 @@
  * Devit API
  * OpenAPI spec version: 0.0.1
  */
+import type { PropertyAdditionalDetailEnergyClass } from './propertyAdditionalDetailEnergyClass';
+import type { PropertyAdditionalDetailKitchenType } from './propertyAdditionalDetailKitchenType';
+import type { PropertyAdditionalDetailBuildingClass } from './propertyAdditionalDetailBuildingClass';
 
 export interface PropertyAdditionalDetail {
   id?: string;
@@ -29,5 +32,38 @@ export interface PropertyAdditionalDetail {
    * @nullable
    */
   windowFrames?: string | null;
+  /** @nullable */
+  energyClass?: PropertyAdditionalDetailEnergyClass;
+  /** @nullable */
+  kitchenType?: PropertyAdditionalDetailKitchenType;
+  /** @nullable */
+  buildingClass?: PropertyAdditionalDetailBuildingClass;
+  /** @nullable */
+  hasIncome?: boolean | null;
+  /** @nullable */
+  equipmentIncluded?: boolean | null;
+  /**
+   * @minimum 0
+   * @maximum 99999999
+   * @nullable
+   */
+  separateBoxAreaSqm?: number | null;
+  /**
+   * @minimum 0
+   * @maximum 999999999999
+   * @nullable
+   */
+  separateBoxPrice?: number | null;
+  /**
+   * @maxLength 40
+   * @nullable
+   */
+  boxCapacity?: string | null;
+  /**
+   * @minimum 0
+   * @maximum 99
+   * @nullable
+   */
+  boxDoorWidthM?: number | null;
   propertyId: string;
 }
