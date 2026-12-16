@@ -219,5 +219,9 @@
     "default": "Endereço padrão",
     "naples": "Escritório de Nápoles",
     "portici": "Escritório de Portici"
+  },
+  "update": {
+    "message": "Há uma nova versão disponível. Salve o trabalho e atualize.",
+    "action": "Atualizar"
   }
 }

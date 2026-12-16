@@ -2,8 +2,7 @@ import { Suspense, useState } from 'react'
 import { Outlet } from 'react-router'
 import { useIsDesktop } from '@/shared/hooks/ui/useIsDesktop'
 import { usePageHeader } from '@/app/hooks/usePageHeader'
-import DesktopLayout from '@/components/layout/shell/DesktopLayout'
-import MobileLayout from '@/components/layout/shell/MobileLayout'
+import ShellLayout from '@/components/layout/shell/ShellLayout'
 import WelcomeScreen from '@/components/feedback/WelcomeScreen'
 import { consumeWelcomeScreenPending } from '@/shared/lib/welcomeScreenFlag'
 
@@ -14,24 +13,15 @@ function Shell() {
   const { header } = usePageHeader()
   const [showWelcome, setShowWelcome] = useState(consumeWelcomeScreenPending)
 
-  const content = isDesktop ? (
-    <DesktopLayout title={header.title} description={header.description}>
-      <Suspense fallback={null}>
-        <Outlet />
-      </Suspense>
-    </DesktopLayout>
-  ) : (
-    <MobileLayout title={header.title}>
-      <Suspense fallback={null}>
-        <Outlet />
-      </Suspense>
-    </MobileLayout>
-  )
-
   return (
     <>
       {showWelcome && <WelcomeScreen onComplete={() => setShowWelcome(false)} />}
-      {content}
+
+      <ShellLayout isDesktop={isDesktop} title={header.title} description={header.description}>
+        <Suspense fallback={null}>
+          <Outlet />
+        </Suspense>
+      </ShellLayout>
     </>
   )
 }

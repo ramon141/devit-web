@@ -1,6 +1,5 @@
 export { default as AppLayout } from '@/components/layout/shell/AppLayout'
-export { default as DesktopLayout } from '@/components/layout/shell/DesktopLayout'
-export { default as MobileLayout } from '@/components/layout/shell/MobileLayout'
+export { default as ShellLayout } from '@/components/layout/shell/ShellLayout'
 export { default as Sidebar } from '@/components/layout/nav/Sidebar'
 export { default as SidebarNav } from '@/components/layout/nav/Sidebar/components/SidebarNav'
 export { default as MobileDrawer } from '@/components/layout/nav/MobileDrawer'

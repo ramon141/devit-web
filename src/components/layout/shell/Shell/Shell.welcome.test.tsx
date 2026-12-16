@@ -6,10 +6,7 @@ import Shell from '@/components/layout/shell/Shell'
 
 // Os layouts reais carregam o menu, a busca e as notificações (muito pesado para este teste);
 // aqui só interessa a decisão do Shell de mostrar ou não a boas-vindas.
-vi.mock('@/components/layout/shell/DesktopLayout', () => ({
-  default: ({ children }: { children: React.ReactNode }) => <main>{children}</main>,
-}))
-vi.mock('@/components/layout/shell/MobileLayout', () => ({
+vi.mock('@/components/layout/shell/ShellLayout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <main>{children}</main>,
 }))
 

@@ -219,5 +219,9 @@
     "default": "Indirizzo predefinito",
     "naples": "Ufficio di Napoli",
     "portici": "Ufficio di Portici"
+  },
+  "update": {
+    "message": "È disponibile una nuova versione. Salva il lavoro e aggiorna.",
+    "action": "Aggiorna"
   }
 }

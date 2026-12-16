@@ -5,6 +5,7 @@ import { TooltipProvider } from '@/components/ui/overlay/tooltip'
 import { ToastProvider } from '@/app/contexts/ToastContext'
 import QueryErrorToaster from '@/app/components/QueryErrorToaster'
 import ToastViewport from '@/components/feedback/ToastViewport'
+import UpdateBanner from '@/app/components/UpdateBanner'
 
 const MAX_QUERY_RETRIES = 3
 
@@ -44,6 +45,7 @@ function App() {
           <QueryErrorToaster />
           <AppRoutes />
           <ToastViewport />
+          <UpdateBanner />
         </TooltipProvider>
       </ToastProvider>
     </QueryClientProvider>
