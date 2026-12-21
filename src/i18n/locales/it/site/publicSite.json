@@ -41,6 +41,8 @@
     "contract": "Contratto",
     "sale": "Vendita",
     "rent": "Affitto",
+    "city": "Città",
+    "allCities": "Tutte le città",
     "zone": "Zona",
     "allZones": "Tutte le zone",
     "allTypologies": "Tutte le tipologie",

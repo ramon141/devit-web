@@ -27,9 +27,7 @@ function clickDay(dateStr: string) {
 }
 
 describe('Agenda: formulário aberto pelo calendário', () => {
-  // possível bug: o formulário fica montado ao fechar; clicando no mesmo dia, título e
-  // resultados do evento anterior continuam preenchidos (o reset só roda se evento/data mudam)
-  it.fails('T211 – fechar sem salvar e abrir um novo deixa o formulário limpo', async () => {
+  it('T211 – fechar sem salvar e abrir um novo deixa o formulário limpo', async () => {
     renderWithToasts(<Agenda />)
     await waitFor(() => expect(calendar.props.current?.dateClick).toBeDefined())
 

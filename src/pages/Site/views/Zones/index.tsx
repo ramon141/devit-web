@@ -1,19 +1,23 @@
 import { Link } from 'react-router'
 import { formatNumber, useSiteDict } from '@/shared/lib/site/dict'
 import { SITE_PATHS } from '@/shared/lib/site/paths'
-import type { SiteZone } from '@/shared/lib/site/types'
+import type { SiteCity, SiteZone } from '@/shared/lib/site/types'
 import Room from '@/pages/Site/components/scene/Room'
 import { useMotionReady } from '@/pages/Site/hooks/useMotionReady'
 import { usePageMeta } from '@/pages/Site/hooks/usePageMeta'
-import { useZones } from '@/pages/Site/hooks/useSiteData'
+import { useCities, useZones } from '@/pages/Site/hooks/useSiteData'
 
-// Zonas agrupadas pela cidade, na ordem em que a API as devolve
-function groupByCity(zones: SiteZone[]) {
+// Por cidade: os bairros (zonas) quando a cidade é dividida em bairros; senão, a própria cidade
+function groupByCity(zones: SiteZone[], cities: SiteCity[]) {
   const groups = new Map<string, SiteZone[]>()
 
   for (const zone of zones) {
     const city = zone.city ?? ''
     groups.set(city, [...(groups.get(city) ?? []), zone])
+  }
+
+  for (const city of cities) {
+    if (!groups.has(city.name ?? '')) groups.set(city.name ?? '', [{ ...city, city: city.name }])
   }
 
   return [...groups.entries()]
@@ -22,6 +26,7 @@ function groupByCity(zones: SiteZone[]) {
 function Zones() {
   const { dict, locale } = useSiteDict()
   const { data } = useZones()
+  const { data: cities } = useCities()
 
   usePageMeta(dict.home.zonesTitle, dict.home.zonesLead)
   useMotionReady(!!data)
@@ -36,7 +41,7 @@ function Zones() {
         </div>
       </Room>
 
-      {groupByCity(data ?? []).map(([city, zones]) => (
+      {groupByCity(data ?? [], cities ?? []).map(([city, zones]) => (
         <Room key={city} className="mt-12 pt-2">
           <div className="container-devit">
             <h2 className="mb-6 border-b border-site-line pb-4 font-site-mono text-[0.72rem] uppercase tracking-[0.16em] text-site-ink">

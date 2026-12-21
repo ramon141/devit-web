@@ -10,17 +10,17 @@ import {
   useZoneControllerCreate,
   useZoneControllerUpdateById,
 } from '@/api/generated/api'
-import type { Zone } from '@/api/generated/models'
+import type { ZoneWithRelations } from '@/api/generated/models'
 import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
 import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/utils/errors/getErrorMessageFromRequest'
 import { emptyStringsToNull } from '@/shared/utils/convert/emptyStringsToNull'
 import { createZoneSchema, type ZoneFormValues } from '@/pages/Amministrazione/Zone/schemas/zoneSchema'
 
-const emptyValues: ZoneFormValues = { name: '', city: '', region: '', active: true }
+const emptyValues: ZoneFormValues = { name: '', cityId: '', region: '', active: true }
 
 type UseZoneFormProps = {
   open?: boolean
-  zone?: Zone | null
+  zone?: ZoneWithRelations | null
   onSaved: () => void
 }
 
@@ -42,7 +42,7 @@ export function useZoneForm({ open, zone, onSaved }: UseZoneFormProps) {
       zone
         ? {
             name: zone.name,
-            city: zone.city,
+            cityId: zone.cityId,
             region: zone.region ?? '',
             active: zone.active ?? true,
           }

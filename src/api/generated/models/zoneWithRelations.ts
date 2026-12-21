@@ -5,6 +5,7 @@
  * Devit API
  * OpenAPI spec version: 0.0.1
  */
+import type { City } from './city';
 
 /**
  * (tsType: ZoneWithRelations, schemaOptions: { includeRelations: true })
@@ -18,12 +19,6 @@ export interface ZoneWithRelations {
    */
   name: string;
   /**
-   * @minLength 1
-   * @maxLength 120
-   * @pattern \S
-   */
-  city: string;
-  /**
    * @maxLength 120
    * @nullable
    */
@@ -32,4 +27,7 @@ export interface ZoneWithRelations {
   active?: boolean | null;
   createdAt: string;
   updatedAt: string;
+  cityId: string;
+  cityRef?: City;
+  foreignKey?: unknown;
 }

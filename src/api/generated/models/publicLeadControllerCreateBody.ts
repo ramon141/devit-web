@@ -26,11 +26,8 @@ export type PublicLeadControllerCreateBody = {
    * @nullable
    */
   message?: string | null;
-  /**
-   * @maxLength 120
-   * @nullable
-   */
-  desiredCity?: string | null;
+  /** @nullable */
+  desiredCityId?: string | null;
   /** @nullable */
   maxBudget?: number | null;
   /**

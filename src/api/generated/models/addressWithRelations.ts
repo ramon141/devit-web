@@ -6,6 +6,7 @@
  * OpenAPI spec version: 0.0.1
  */
 import type { Neighborhood } from './neighborhood';
+import type { City } from './city';
 
 /**
  * (tsType: AddressWithRelations, schemaOptions: { includeRelations: true })
@@ -33,12 +34,6 @@ export interface AddressWithRelations {
    */
   complement?: string | null;
   /**
-   * @minLength 1
-   * @maxLength 120
-   * @pattern \S
-   */
-  city: string;
-  /**
    * @maxLength 120
    * @nullable
    */
@@ -53,6 +48,9 @@ export interface AddressWithRelations {
   updatedAt: string;
   /** @nullable */
   neighborhoodId?: string | null;
+  /** @nullable */
+  cityId?: string | null;
   neighborhoodRef?: Neighborhood;
   foreignKey?: unknown;
+  cityRef?: City;
 }

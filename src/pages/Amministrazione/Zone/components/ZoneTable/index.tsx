@@ -2,21 +2,21 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ConfirmPopup from '@/components/feedback/ConfirmPopup'
 import DataTable from '@/components/list/DataTable'
-import type { Zone } from '@/api/generated/models'
+import type { ZoneWithRelations } from '@/api/generated/models'
 import { useDeleteZone } from '@/pages/Amministrazione/Zone/hooks/useDeleteZone'
 import { buildZoneTableColumns } from '@/pages/Amministrazione/Zone/components/ZoneTable/components/ZoneTableColumns'
 
 type ZoneTableProps = {
-  zones: Zone[]
+  zones: ZoneWithRelations[]
   isLoading: boolean
-  onEdit: (zone: Zone) => void
-  onSelect: (zone: Zone) => void
+  onEdit: (zone: ZoneWithRelations) => void
+  onSelect: (zone: ZoneWithRelations) => void
   selectedZoneId?: string
 }
 
 function ZoneTable({ zones, isLoading, onEdit, onSelect, selectedZoneId }: ZoneTableProps) {
   const { t } = useTranslation('amministrazione')
-  const [deleteTarget, setDeleteTarget] = useState<Zone | null>(null)
+  const [deleteTarget, setDeleteTarget] = useState<ZoneWithRelations | null>(null)
   const { handleDelete } = useDeleteZone()
 
   function confirmDelete() {

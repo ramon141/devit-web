@@ -32,12 +32,6 @@ export interface AddressPartialExcludingCreatedAtUpdatedAt {
    */
   complement?: string | null;
   /**
-   * @minLength 1
-   * @maxLength 120
-   * @pattern \S
-   */
-  city?: string;
-  /**
    * @maxLength 120
    * @nullable
    */
@@ -50,4 +44,6 @@ export interface AddressPartialExcludingCreatedAtUpdatedAt {
   postalCode?: string | null;
   /** @nullable */
   neighborhoodId?: string | null;
+  /** @nullable */
+  cityId?: string | null;
 }

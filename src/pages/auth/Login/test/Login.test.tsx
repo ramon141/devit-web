@@ -150,14 +150,12 @@ describe('Login', () => {
     expect(count).toBe(1)
   })
 
-  it('T009 servidor fora do ar mostra aviso com o endereço e o formulário segue usável', async () => {
+  it('T009 servidor fora do ar mostra aviso e o formulário segue usável', async () => {
     server.use(apiNetworkError('*/auth/login'))
     renderLogin()
     await fillLogin('admin@devit.com', 'admin123')
 
-    expect(await screen.findByText(/L'API non risponde/)).toHaveTextContent(
-      'http://localhost:3006',
-    )
+    expect(await screen.findByText(/Il server non risponde/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: SUBMIT_LABEL })).toBeEnabled()
     expect(screen.getByPlaceholderText(EMAIL_PLACEHOLDER)).toBeEnabled()
   })

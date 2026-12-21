@@ -6,12 +6,13 @@ import FormFieldWrapper from '@/components/form/FormFieldWrapper'
 import FormSection from '@/components/form/FormSection'
 import type { PersonFormValues } from '@/pages/crm/Clientes/schemas/personSchema'
 import PersonNeighborhoodField from '@/pages/crm/Clientes/components/PersonNeighborhoodField'
+import PersonCityField from '@/pages/crm/Clientes/components/PersonCityField'
 
 type PersonAddressSectionProps = {
   form: UseFormReturn<PersonFormValues>
 }
 
-const TEXT_FIELDS = ['country', 'city', 'region', 'postalCode', 'street', 'number'] as const
+const TEXT_FIELDS = ['country', 'region', 'postalCode', 'street', 'number'] as const
 
 // Endereço do cliente; os campos de texto simples saem de uma lista
 function PersonAddressSection({ form }: PersonAddressSectionProps) {
@@ -31,6 +32,8 @@ function PersonAddressSection({ form }: PersonAddressSectionProps) {
           <Input {...register(name)} placeholder={t(`personFormFields.${name}Placeholder`)} />
         </FormFieldWrapper>
       ))}
+
+      <PersonCityField form={form} error={errors.city?.message} />
 
       <PersonNeighborhoodField form={form} error={errors.neighborhoodId?.message} />
 

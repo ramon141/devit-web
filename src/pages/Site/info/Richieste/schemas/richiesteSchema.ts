@@ -7,7 +7,7 @@ export function createRichiesteSchema(t: TFunction<'site'>) {
   return z
     .object({
       requestType: z.enum(['search', 'valuation']),
-      desiredCity: z.string().min(2, t('richiesteSchema.desiredCityMin')),
+      desiredCityId: z.string().optional(),
       maxBudget: z.string().optional(),
       name: z.string().min(2, t('richiesteSchema.nameMin')),
       email: z.string().email(t('richiesteSchema.emailInvalid')),

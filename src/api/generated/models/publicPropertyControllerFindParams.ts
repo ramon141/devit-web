@@ -8,7 +8,10 @@
 
 export type PublicPropertyControllerFindParams = {
 purpose?: string;
-city?: string;
+/**
+ * Código da cidade (lista em /public/cities)
+ */
+cityId?: string;
 zone?: string;
 keyword?: string;
 categorySlug?: string[];

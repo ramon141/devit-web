@@ -5,7 +5,7 @@ import ListToolbar from '@/components/list/ListToolbar'
 import TablePagination from '@/components/list/TablePagination'
 import JoyrideWrapper from '@/components/feedback/JoyrideWrapper'
 import TourFab from '@/components/feedback/TourFab'
-import type { Zone } from '@/api/generated/models'
+import type { ZoneWithRelations } from '@/api/generated/models'
 import { useEditModalState } from '@/shared/hooks/ui/useEditModalState'
 import { useZoneList } from '@/pages/Amministrazione/Zone/hooks/useZoneList'
 import { useZoneTour, MODAL_TOUR_START_STEP } from '@/pages/Amministrazione/Zone/hooks/useZoneTour'
@@ -18,8 +18,8 @@ function ZonePage() {
   const { t } = useTranslation('amministrazione')
   const { zones, isLoading, totalItems, pageSize, page, setPage, search, onSearchChange } =
     useZoneList()
-  const { open, setOpen, editing, openNew, openEdit } = useEditModalState<Zone>()
-  const [selectedZone, setSelectedZone] = useState<Zone | null>(null)
+  const { open, setOpen, editing, openNew, openEdit } = useEditModalState<ZoneWithRelations>()
+  const [selectedZone, setSelectedZone] = useState<ZoneWithRelations | null>(null)
   const { run, stepIndex, tourKey, steps, handleJoyrideCallback, startTour, stopTour } =
     useZoneTour()
 

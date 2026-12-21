@@ -16,10 +16,10 @@ export const AddressFilterFieldsOneOfTwoItem = {
   street: 'street',
   number: 'number',
   complement: 'complement',
-  city: 'city',
   region: 'region',
   postalCode: 'postalCode',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   neighborhoodId: 'neighborhoodId',
+  cityId: 'cityId',
 } as const;

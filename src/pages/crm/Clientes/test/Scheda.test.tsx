@@ -116,18 +116,18 @@ describe('Clientes - ficha da pessoa', () => {
 
     const user = userEvent.setup()
 
-    await screen.findByRole('tab', { name: 'Dati' })
+    await screen.findByRole('button', { name: 'Dati' })
 
-    await user.click(screen.getByRole('tab', { name: 'Agenda' }))
+    await user.click(screen.getByRole('button', { name: 'Agenda' }))
     expect(await screen.findByText('Visita Via Roma')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('tab', { name: 'Immobili' }))
+    await user.click(screen.getByRole('button', { name: 'Immobili' }))
     expect(await screen.findByText('Nessun immobile collegato.')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('tab', { name: 'Comunicazioni' }))
+    await user.click(screen.getByRole('button', { name: 'Comunicazioni' }))
     expect(await screen.findByText('Nessuna comunicazione registrata.')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('tab', { name: 'Allegati' }))
+    await user.click(screen.getByRole('button', { name: 'Allegati' }))
     expect(await screen.findByText('Nessun allegato.')).toBeInTheDocument()
 
     expect([...requestedPeople]).toEqual([PERSON_ID])

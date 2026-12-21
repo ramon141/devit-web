@@ -7,8 +7,8 @@ import {
 
 const t = i18n.getFixedT('it', 'amministrazione')
 
-function zoneErrors(name: string, city = 'Napoli') {
-  const result = createZoneSchema(t).safeParse({ name, city, region: '', active: true })
+function zoneErrors(name: string, cityId = 'c-napoli') {
+  const result = createZoneSchema(t).safeParse({ name, cityId, region: '', active: true })
 
   if (result.success) return {}
 
@@ -29,16 +29,15 @@ describe('Schema da zona', () => {
     expect(zoneErrors('a'.repeat(121)).name).toBe(t('zoneSchema.nameMax'))
   })
 
-  it('T253 cidade vazia ou de 1 letra é recusada', () => {
-    expect(zoneErrors('Centro', '').city).toBe(t('zoneSchema.cityMin'))
-    expect(zoneErrors('Centro', 'A').city).toBe(t('zoneSchema.cityMin'))
-    expect(zoneErrors('Centro', 'Na')).toEqual({})
+  it('T253 zona sem cidade escolhida é recusada', () => {
+    expect(zoneErrors('Centro', '').cityId).toBe(t('zoneSchema.cityMin'))
+    expect(zoneErrors('Centro', 'c-napoli')).toEqual({})
   })
 
   it('T262 espaços são removidos e nome de 1 letra com espaços é recusado', () => {
     const parsed = createZoneSchema(t).parse({
       name: '  Posillipo  ',
-      city: 'Napoli',
+      cityId: 'c-napoli',
       region: '',
       active: true,
     })

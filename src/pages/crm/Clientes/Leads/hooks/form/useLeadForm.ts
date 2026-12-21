@@ -18,6 +18,7 @@ import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/util
 import { emptyStringsToNull } from '@/shared/utils/convert/emptyStringsToNull'
 import { toISODateOrNull } from '@/shared/utils/convert/toISODateOrNull'
 import { toNumberOrNull } from '@/shared/utils/convert/toNumberOrNull'
+import { useLeadCities } from '@/pages/crm/Clientes/Leads/hooks/form/useLeadCities'
 import { useLeadNeighborhoods } from '@/pages/crm/Clientes/Leads/hooks/form/useLeadNeighborhoods'
 import { assigneeToPayload } from '@/pages/crm/Clientes/Leads/schemas/leadAssignee'
 import { buildLeadCriteriaPayload } from '@/pages/crm/Clientes/Leads/schemas/leadCriteriaPayload'
@@ -38,6 +39,7 @@ export function useLeadForm({ open, lead, onSaved }: UseLeadFormProps) {
   const { mutateAsync: update, isPending: updating } = useLeadControllerUpdateById()
   const { mutateAsync: runMatch } = useLeadMatchControllerRun()
   const { neighborhoodIds, sync } = useLeadNeighborhoods(lead?.id)
+  const { cityIds, sync: syncCities } = useLeadCities(lead?.id)
 
   const form = useForm<LeadFormValues>({
     resolver: zodResolver(createLeadSchema(t)),
@@ -45,22 +47,23 @@ export function useLeadForm({ open, lead, onSaved }: UseLeadFormProps) {
   })
 
   useEffect(() => {
-    form.reset(lead ? leadToFormValues(lead, neighborhoodIds) : emptyLeadFormValues)
-  }, [lead, neighborhoodIds, form, open])
+    form.reset(lead ? leadToFormValues(lead, neighborhoodIds, cityIds) : emptyLeadFormValues)
+  }, [lead, neighborhoodIds, cityIds, form, open])
 
   function invalidateList() {
     queryClient.invalidateQueries({ queryKey: getLeadControllerFindQueryKey() })
     queryClient.invalidateQueries({ queryKey: getLeadPropertyControllerFindQueryKey() })
   }
 
-  // Depois de gravar richiesta e zonas, cruza com os imóveis disponíveis
-  async function syncAndMatch(leadId: string, selectedNeighborhoodIds: string[]) {
+  // Depois de gravar richiesta, cidades e zonas, cruza com os imóveis disponíveis
+  async function syncAndMatch(leadId: string, selectedNeighborhoodIds: string[], selectedCityIds: string[]) {
     await sync(leadId, selectedNeighborhoodIds)
+    await syncCities(leadId, selectedCityIds)
     await runMatch({ id: leadId })
   }
 
   function onSubmit(values: LeadFormValues) {
-    const { neighborhoodIds: selectedNeighborhoodIds, ...leadValues } = values
+    const { neighborhoodIds: selectedNeighborhoodIds, cityIds: selectedCityIds, ...leadValues } = values
     const cleaned = emptyStringsToNull({ ...leadValues, phone: normalizePhone(leadValues.phone ?? '') })
 
     const data = {
@@ -73,8 +76,8 @@ export function useLeadForm({ open, lead, onSaved }: UseLeadFormProps) {
     }
 
     const promise = lead?.id
-      ? update({ id: lead.id, data }).then(() => syncAndMatch(lead.id ?? '', selectedNeighborhoodIds))
-      : create({ data }).then((created) => syncAndMatch(created.id ?? '', selectedNeighborhoodIds))
+      ? update({ id: lead.id, data }).then(() => syncAndMatch(lead.id ?? '', selectedNeighborhoodIds, selectedCityIds))
+      : create({ data }).then((created) => syncAndMatch(created.id ?? '', selectedNeighborhoodIds, selectedCityIds))
 
     promisePopup(promise, {
       pending: lead ? t('useLeadForm.pendingUpdate') : t('useLeadForm.pendingCreate'),

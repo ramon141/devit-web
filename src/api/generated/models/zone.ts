@@ -15,12 +15,6 @@ export interface Zone {
    */
   name: string;
   /**
-   * @minLength 1
-   * @maxLength 120
-   * @pattern \S
-   */
-  city: string;
-  /**
    * @maxLength 120
    * @nullable
    */
@@ -29,4 +23,5 @@ export interface Zone {
   active?: boolean | null;
   createdAt: string;
   updatedAt: string;
+  cityId: string;
 }

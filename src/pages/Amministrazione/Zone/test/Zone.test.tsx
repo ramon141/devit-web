@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  getCityControllerFindMockHandler,
   getNeighborhoodControllerFindMockHandler,
   getNeighborhoodControllerFindResponseMock,
   getZoneControllerCountMockHandler,
@@ -10,14 +11,37 @@ import {
 } from '@/api/generated/api.msw'
 import type { NeighborhoodWithRelations } from '@/api/generated/models'
 import type { JsonValue } from '@/test/mocks/requestBodyValidator'
-import { screen, server, userEvent, waitFor } from '@/test'
+import { screen, server, userEvent, waitFor, within } from '@/test'
 import { pasteInto, readJson, renderAdmin, typeInto, first } from '@/pages/Amministrazione/test/adminTestUtils'
 import Zone from '@/pages/Amministrazione/Zone'
 
 type NeighborhoodFilter = { where?: { zoneId?: string } }
 
+const NAPLES = {
+  id: 'c-napoli',
+  name: 'Napoli',
+  province: 'NA',
+  active: true,
+  createdAt: '2026-01-01T00:00:00.000Z',
+  updatedAt: '2026-01-01T00:00:00.000Z',
+}
+
 function zone(id: string, name: string) {
-  return { ...first(getZoneControllerFindResponseMock()), id, name, city: 'Napoli', active: true }
+  return {
+    ...first(getZoneControllerFindResponseMock()),
+    id,
+    name,
+    cityId: NAPLES.id,
+    cityRef: NAPLES,
+    active: true,
+  }
+}
+
+async function pickCity(user: ReturnType<typeof userEvent.setup>) {
+  const field = document.getElementById('modal-field-city') as HTMLElement
+
+  await user.click(within(field).getByRole('button'))
+  await user.click(await screen.findByRole('option', { name: 'Napoli' }))
 }
 
 function neighborhood(zoneId: string, name: string): NeighborhoodWithRelations {
@@ -47,6 +71,7 @@ function listZones() {
   server.use(
     getZoneControllerFindMockHandler([zone('zA', 'Zona Alfa'), zone('zB', 'Zona Beta')]),
     getZoneControllerCountMockHandler({ count: 2 }),
+    getCityControllerFindMockHandler([NAPLES]),
   )
 }
 
@@ -89,11 +114,11 @@ describe('Tela de zonas', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Nuova zona' }))
     await typeInto('Centro', '  Posillipo  ')
-    await typeInto('Napoli', 'Napoli')
+    await pickCity(user)
     await user.click(screen.getByRole('button', { name: 'Salva' }))
 
     expect(await screen.findByText('Zona creata con successo!')).toBeInTheDocument()
-    expect(body).toMatchObject({ name: 'Posillipo', city: 'Napoli' })
+    expect(body).toMatchObject({ name: 'Posillipo', cityId: 'c-napoli' })
   })
 
   it('T262 zona "  a  " é recusada por ter 1 letra e não é enviada', async () => {
@@ -104,7 +129,7 @@ describe('Tela de zonas', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Nuova zona' }))
     await typeInto('Centro', '  a  ')
-    await typeInto('Napoli', 'Napoli')
+    await pickCity(user)
     await user.click(screen.getByRole('button', { name: 'Salva' }))
 
     expect(await screen.findByText('Inserisci almeno 2 caratteri')).toBeInTheDocument()
@@ -119,7 +144,7 @@ describe('Tela de zonas', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Nuova zona' }))
     await pasteInto('Centro', 'a'.repeat(121))
-    await typeInto('Napoli', 'Napoli')
+    await pickCity(user)
     await user.click(screen.getByRole('button', { name: 'Salva' }))
 
     expect(await screen.findByText('Massimo 120 caratteri')).toBeInTheDocument()

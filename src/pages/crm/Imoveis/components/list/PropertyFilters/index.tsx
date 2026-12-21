@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { usePropertyCategoryControllerFind } from '@/api/generated/api'
 import type { PropertyFiltersValues } from '@/pages/crm/Imoveis/hooks/usePropertyList'
-import { usePropertyFacets } from '@/pages/crm/Imoveis/hooks/usePropertyFacets'
+import { useCityOptions } from '@/shared/hooks/city/useCityOptions'
 import PropertyFiltersCategoryPurposeStatus from '@/pages/crm/Imoveis/components/list/PropertyFilters/components/PropertyFiltersCategoryPurposeStatus'
 import PropertyFiltersPriceRangeToggle from '@/pages/crm/Imoveis/components/list/PropertyFilters/components/PropertyFiltersPriceRangeToggle'
 import PropertyFiltersOwnerOrderBy from '@/pages/crm/Imoveis/components/list/PropertyFilters/components/PropertyFiltersOwnerOrderBy'
@@ -20,7 +20,7 @@ type PropertyFiltersProps = {
 function PropertyFilters({ filters, onChange }: PropertyFiltersProps) {
   const [showAdvanced, setShowAdvanced] = useState(false)
   const { data: categories } = usePropertyCategoryControllerFind({ filter: { order: ['name ASC'] } }, STABLE_DATA)
-  const { cities } = usePropertyFacets()
+  const cities = useCityOptions()
 
   const categoryOptions = (categories ?? []).map((category) => ({
     value: category.id ?? '',

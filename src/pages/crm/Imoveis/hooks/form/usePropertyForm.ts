@@ -28,6 +28,7 @@ import { toNumberOrNull } from '@/shared/utils/convert/toNumberOrNull'
 import { extractDuplicateInfo, type PropertyDuplicateInfo } from '@/pages/crm/Imoveis/types/duplicate'
 import { uploadDraftFiles } from '@/pages/crm/Imoveis/utils/uploadDraftFiles'
 import { createPropertySchema, type PropertyFormValues } from '@/pages/crm/Imoveis/schemas/propertySchema'
+import { getAddressCityName } from '@/shared/constants/domain/cities'
 
 const emptyValues: PropertyFormValues = {
   code: '',
@@ -58,6 +59,7 @@ const emptyValues: PropertyFormValues = {
   complement: '',
   neighborhoodId: '',
   city: '',
+  cityId: '',
   region: '',
   postalCode: '',
 }
@@ -99,7 +101,8 @@ function propertyToFormValues(property: PropertyWithRelations): PropertyFormValu
     number: property.address?.number ?? '',
     complement: property.address?.complement ?? '',
     neighborhoodId: property.address?.neighborhoodId ?? '',
-    city: property.address?.city ?? '',
+    city: getAddressCityName(property.address),
+    cityId: property.address?.cityId ?? '',
     region: property.address?.region ?? '',
     postalCode: property.address?.postalCode ?? '',
   }
@@ -164,7 +167,7 @@ export function usePropertyForm({ property, initialCategoryId, onSaved }: UsePro
       number: cleaned.number,
       complement: cleaned.complement,
       neighborhoodId: cleaned.neighborhoodId,
-      city: values.city,
+      cityId: cleaned.cityId,
       region: cleaned.region,
       postalCode: cleaned.postalCode,
     }

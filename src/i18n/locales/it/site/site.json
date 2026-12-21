@@ -72,7 +72,6 @@
     "toastError": "Errore durante l’invio della richiesta"
   },
   "richiesteSchema": {
-    "desiredCityMin": "Inserisci la città",
     "nameMin": "Inserisci nome e cognome",
     "emailInvalid": "Inserisci un indirizzo email valido",
     "phoneMin": "Inserisci un numero di telefono valido",

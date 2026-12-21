@@ -117,6 +117,7 @@ export function createPersonSchema(t: TFunction<'clientes'>) {
       complement: z.string().optional(),
       neighborhoodId: z.string().optional(),
       city: z.string().trim().optional(),
+      cityId: z.string().optional(),
       region: z.string().optional(),
       postalCode: z
         .string()

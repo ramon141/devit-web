@@ -12,7 +12,8 @@ import {
 import { mergeLinks } from '@/pages/crm/Clientes/Scheda/utils/personLinks'
 import type { PersonLink } from '@/pages/crm/Clientes/Scheda/utils/personLinks'
 
-// Endereço e categoria alimentam o balão do código do imóvel
+// Endereço e categoria alimentam o balão do código do imóvel. A cidade não entra aqui: o endereço já
+// traz o código dela e o nome sai do cadastro de cidades (a API limita o aninhamento a 2 níveis)
 const PROPERTY_SCOPE = {
   include: [{ relation: 'address' as const }, { relation: 'category' as const }],
 }

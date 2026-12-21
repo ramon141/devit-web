@@ -17,6 +17,7 @@ import SchedaImmobili from '@/pages/crm/Clientes/Scheda/components/SchedaImmobil
 import SchedaAgenda from '@/pages/crm/Clientes/Scheda/components/SchedaAgenda'
 import SchedaComunicazioni from '@/pages/crm/Clientes/Scheda/components/SchedaComunicazioni'
 import SchedaFeedback from '@/pages/crm/Clientes/Scheda/components/SchedaFeedback'
+import { ADDRESS_WITH_CITY_INCLUDE } from '@/shared/constants/domain/cities'
 
 function Scheda() {
   const { t } = useTranslation('clientes')
@@ -27,7 +28,7 @@ function Scheda() {
   // aba Dati mostrava os campos de endereço vazios mesmo com dado salvo
   const { data: person, isLoading, isError } = usePersonControllerFindById(
     personId,
-    { filter: { include: ['address', 'createdBy', 'lastChangedBy'] } },
+    { filter: { include: [ADDRESS_WITH_CITY_INCLUDE, 'createdBy', 'lastChangedBy'] } },
     { query: { enabled: !!personId } }
   )
   const notFound = !isLoading && (isError || !person)

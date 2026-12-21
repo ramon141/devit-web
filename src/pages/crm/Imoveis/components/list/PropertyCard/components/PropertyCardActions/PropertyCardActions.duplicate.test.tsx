@@ -65,7 +65,7 @@ describe('Imóveis: duplicar', () => {
     await duplicate(makeProperty({ code: 'AP-100', title: 'Bilocale Vomero' }))
 
     await waitFor(() => expect(bodies).toHaveLength(1))
-    expect(bodies[0]?.code).toBe('AP-100-COPIA')
+    expect(bodies[0]?.code).toMatch(/^AP-100-[A-Z0-9]{6}$/)
     expect(bodies[0]?.title).toBe('Bilocale Vomero (copia)')
   })
 

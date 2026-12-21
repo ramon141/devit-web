@@ -48,7 +48,6 @@ export const LeadFilter1FieldsOneOfTwoItem = {
   lossReason: 'lossReason',
   notes: 'notes',
   requestType: 'requestType',
-  desiredCity: 'desiredCity',
   maxBudget: 'maxBudget',
   subject: 'subject',
   syncedAt: 'syncedAt',

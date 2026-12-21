@@ -2,6 +2,7 @@ import type { PatchInfo } from '@/pages/types/mswInfoTypes'
 import { describe, expect, it } from 'vitest'
 import {
   getAddressControllerCreateMockHandler,
+  getCityControllerFindMockHandler,
   getAddressControllerCreateResponseMock,
   getPersonControllerCreateMockHandler,
   getPersonControllerCreateResponseMock,
@@ -14,8 +15,26 @@ import { renderWithToasts } from '@/pages/crm/Clientes/test/clientesTestUtils'
 
 type Body = Record<string, string | boolean | null | undefined>
 
+const NAPLES = {
+  id: 'city-napoli',
+  name: 'Napoli',
+  province: 'NA',
+  active: true,
+  createdAt: '2026-01-01T00:00:00.000Z',
+  updatedAt: '2026-01-01T00:00:00.000Z',
+}
+
+async function pickCity(user: ReturnType<typeof userEvent.setup>, name: string) {
+  const field = document.getElementById('modal-field-city') as HTMLElement
+
+  await user.click(within(field).getByRole('button'))
+  await user.click(await screen.findByRole('option', { name }))
+}
+
 async function openNewForm() {
   const user = userEvent.setup()
+
+  server.use(getCityControllerFindMockHandler([NAPLES]))
 
   renderWithToasts(<Anagrafica />)
   await user.click(await screen.findByRole('button', { name: /Nuovo cliente/ }))
@@ -55,10 +74,10 @@ describe('Clientes - formulário de pessoa', () => {
     await user.type(screen.getByPlaceholderText('12'), '12')
     await user.click(screen.getByRole('button', { name: 'Salva' }))
 
-    const cityField = (await screen.findByPlaceholderText('Milano')).closest('div') as HTMLElement
+    const cityField = document.getElementById('modal-field-city') as HTMLElement
     const message = "Inserisci la città per salvare l'indirizzo"
 
-    expect(await within(cityField.parentElement as HTMLElement).findByText(message)).toBeVisible()
+    expect(await within(cityField).findByText(message)).toBeVisible()
     expect(bodies.person).toBeUndefined()
   })
 
@@ -69,11 +88,11 @@ describe('Clientes - formulário de pessoa', () => {
     const user = await openNewForm()
 
     await user.type(screen.getByPlaceholderText('Mario Rossi'), 'Mario Rossi')
-    await user.type(screen.getByPlaceholderText('Milano'), 'Napoli')
+    await pickCity(user, 'Napoli')
     await user.click(screen.getByRole('button', { name: 'Salva' }))
 
     await waitFor(() => expect(bodies.person).toBeDefined())
-    expect(bodies.address).toEqual({ city: 'Napoli' })
+    expect(bodies.address).toEqual({ cityId: 'city-napoli' })
     expect(bodies.person?.addressId).toBe('addr-1')
     expect(await screen.findByText('Cliente creato con successo!')).toBeInTheDocument()
   })

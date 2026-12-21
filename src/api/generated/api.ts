@@ -214,6 +214,10 @@ import type {
   ChatbotPropertyControllerFindById404,
   ChatbotPropertyControllerFindById422,
   ChatbotPropertyControllerFindParams,
+  City,
+  CityControllerFind400,
+  CityControllerFind401,
+  CityControllerFind422,
   ClientFeedback,
   ClientFeedbackControllerCount400,
   ClientFeedbackControllerCount401,
@@ -352,6 +356,20 @@ import type {
   HomeVideoControllerReplaceBody,
   HomeVideoControllerReplaceParams,
   Lead,
+  LeadCity,
+  LeadCityControllerCreate400,
+  LeadCityControllerCreate401,
+  LeadCityControllerCreate415,
+  LeadCityControllerCreate422,
+  LeadCityControllerDeleteById400,
+  LeadCityControllerDeleteById401,
+  LeadCityControllerDeleteById404,
+  LeadCityControllerDeleteById422,
+  LeadCityControllerFind400,
+  LeadCityControllerFind401,
+  LeadCityControllerFind422,
+  LeadCityControllerFindParams,
+  LeadCityWithRelations,
   LeadControllerCreate400,
   LeadControllerCreate401,
   LeadControllerCreate415,
@@ -507,6 +525,7 @@ import type {
   NewContractAttachment,
   NewContractTermination,
   NewLead,
+  NewLeadCity,
   NewLeadNeighborhood,
   NewNeighborhood,
   NewPerson,
@@ -1060,6 +1079,9 @@ import type {
   PublicAttachmentControllerRedirectToFile404,
   PublicAttachmentControllerRedirectToFile422,
   PublicAttachmentControllerRedirectToFileParams,
+  PublicCityControllerFind200Item,
+  PublicCityControllerFind400,
+  PublicCityControllerFind422,
   PublicHomeVideoControllerCurrent200,
   PublicHomeVideoControllerCurrent400,
   PublicHomeVideoControllerCurrent422,
@@ -4026,6 +4048,99 @@ export function useCalendarEventControllerFind<TData = Awaited<ReturnType<typeof
 
 
 /**
+ * @summary Listar as cidades ativas, em ordem alfabética
+ */
+export const cityControllerFind = (
+    
+ options?: SecondParameter<typeof mutator>,signal?: AbortSignal
+) => {
+      
+      
+      return mutator<City[]>(
+      {url: `/cities`, method: 'GET', signal
+    },
+      options);
+    }
+  
+
+
+
+export const getCityControllerFindQueryKey = () => {
+    return [
+    `/cities`
+    ] as const;
+    }
+
+    
+export const getCityControllerFindQueryOptions = <TData = Awaited<ReturnType<typeof cityControllerFind>>, TError = ErrorType<CityControllerFind400 | CityControllerFind401 | CityControllerFind422>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof cityControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getCityControllerFindQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof cityControllerFind>>> = ({ signal }) => cityControllerFind(requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof cityControllerFind>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type CityControllerFindQueryResult = NonNullable<Awaited<ReturnType<typeof cityControllerFind>>>
+export type CityControllerFindQueryError = ErrorType<CityControllerFind400 | CityControllerFind401 | CityControllerFind422>
+
+
+export function useCityControllerFind<TData = Awaited<ReturnType<typeof cityControllerFind>>, TError = ErrorType<CityControllerFind400 | CityControllerFind401 | CityControllerFind422>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof cityControllerFind>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof cityControllerFind>>,
+          TError,
+          Awaited<ReturnType<typeof cityControllerFind>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCityControllerFind<TData = Awaited<ReturnType<typeof cityControllerFind>>, TError = ErrorType<CityControllerFind400 | CityControllerFind401 | CityControllerFind422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof cityControllerFind>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof cityControllerFind>>,
+          TError,
+          Awaited<ReturnType<typeof cityControllerFind>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useCityControllerFind<TData = Awaited<ReturnType<typeof cityControllerFind>>, TError = ErrorType<CityControllerFind400 | CityControllerFind401 | CityControllerFind422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof cityControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Listar as cidades ativas, em ordem alfabética
+ */
+
+export function useCityControllerFind<TData = Awaited<ReturnType<typeof cityControllerFind>>, TError = ErrorType<CityControllerFind400 | CityControllerFind401 | CityControllerFind422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof cityControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getCityControllerFindQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
  * @summary Count Client Feedbacks
  */
 export const clientFeedbackControllerCount = (
@@ -5989,6 +6104,227 @@ export const useHomeVideoControllerRemove = <TError = ErrorType<HomeVideoControl
       return useMutation(mutationOptions, queryClient);
     }
     
+/**
+ * @summary Delete a Lead City by id
+ */
+export const leadCityControllerDeleteById = (
+    id: string,
+ options?: SecondParameter<typeof mutator>,) => {
+      
+      
+      return mutator<unknown>(
+      {url: `/lead-cities/${id}`, method: 'DELETE'
+    },
+      options);
+    }
+  
+
+
+export const getLeadCityControllerDeleteByIdMutationOptions = <TError = ErrorType<LeadCityControllerDeleteById400 | LeadCityControllerDeleteById401 | LeadCityControllerDeleteById404 | LeadCityControllerDeleteById422>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof leadCityControllerDeleteById>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof mutator>}
+): UseMutationOptions<Awaited<ReturnType<typeof leadCityControllerDeleteById>>, TError,{id: string}, TContext> => {
+
+const mutationKey = ['leadCityControllerDeleteById'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof leadCityControllerDeleteById>>, {id: string}> = (props) => {
+          const {id} = props ?? {};
+
+          return  leadCityControllerDeleteById(id,requestOptions)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type LeadCityControllerDeleteByIdMutationResult = NonNullable<Awaited<ReturnType<typeof leadCityControllerDeleteById>>>
+    
+    export type LeadCityControllerDeleteByIdMutationError = ErrorType<LeadCityControllerDeleteById400 | LeadCityControllerDeleteById401 | LeadCityControllerDeleteById404 | LeadCityControllerDeleteById422>
+
+    /**
+ * @summary Delete a Lead City by id
+ */
+export const useLeadCityControllerDeleteById = <TError = ErrorType<LeadCityControllerDeleteById400 | LeadCityControllerDeleteById401 | LeadCityControllerDeleteById404 | LeadCityControllerDeleteById422>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof leadCityControllerDeleteById>>, TError,{id: string}, TContext>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof leadCityControllerDeleteById>>,
+        TError,
+        {id: string},
+        TContext
+      > => {
+
+      const mutationOptions = getLeadCityControllerDeleteByIdMutationOptions(options);
+
+      return useMutation(mutationOptions, queryClient);
+    }
+    
+/**
+ * @summary Create a new Lead City
+ */
+export const leadCityControllerCreate = (
+    newLeadCity: BodyType<NewLeadCity>,
+ options?: SecondParameter<typeof mutator>,signal?: AbortSignal
+) => {
+      
+      
+      return mutator<LeadCity>(
+      {url: `/lead-cities`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: newLeadCity, signal
+    },
+      options);
+    }
+  
+
+
+export const getLeadCityControllerCreateMutationOptions = <TError = ErrorType<LeadCityControllerCreate400 | LeadCityControllerCreate401 | LeadCityControllerCreate415 | LeadCityControllerCreate422>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof leadCityControllerCreate>>, TError,{data: BodyType<NewLeadCity>}, TContext>, request?: SecondParameter<typeof mutator>}
+): UseMutationOptions<Awaited<ReturnType<typeof leadCityControllerCreate>>, TError,{data: BodyType<NewLeadCity>}, TContext> => {
+
+const mutationKey = ['leadCityControllerCreate'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+      
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof leadCityControllerCreate>>, {data: BodyType<NewLeadCity>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  leadCityControllerCreate(data,requestOptions)
+        }
+
+        
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type LeadCityControllerCreateMutationResult = NonNullable<Awaited<ReturnType<typeof leadCityControllerCreate>>>
+    export type LeadCityControllerCreateMutationBody = BodyType<NewLeadCity>
+    export type LeadCityControllerCreateMutationError = ErrorType<LeadCityControllerCreate400 | LeadCityControllerCreate401 | LeadCityControllerCreate415 | LeadCityControllerCreate422>
+
+    /**
+ * @summary Create a new Lead City
+ */
+export const useLeadCityControllerCreate = <TError = ErrorType<LeadCityControllerCreate400 | LeadCityControllerCreate401 | LeadCityControllerCreate415 | LeadCityControllerCreate422>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof leadCityControllerCreate>>, TError,{data: BodyType<NewLeadCity>}, TContext>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof leadCityControllerCreate>>,
+        TError,
+        {data: BodyType<NewLeadCity>},
+        TContext
+      > => {
+
+      const mutationOptions = getLeadCityControllerCreateMutationOptions(options);
+
+      return useMutation(mutationOptions, queryClient);
+    }
+    
+/**
+ * @summary List Lead Citys
+ */
+export const leadCityControllerFind = (
+    params?: LeadCityControllerFindParams,
+ options?: SecondParameter<typeof mutator>,signal?: AbortSignal
+) => {
+      
+      
+      return mutator<LeadCityWithRelations[]>(
+      {url: `/lead-cities`, method: 'GET',
+        params, signal
+    },
+      options);
+    }
+  
+
+
+
+export const getLeadCityControllerFindQueryKey = (params?: LeadCityControllerFindParams,) => {
+    return [
+    `/lead-cities`, ...(params ? [params]: [])
+    ] as const;
+    }
+
+    
+export const getLeadCityControllerFindQueryOptions = <TData = Awaited<ReturnType<typeof leadCityControllerFind>>, TError = ErrorType<LeadCityControllerFind400 | LeadCityControllerFind401 | LeadCityControllerFind422>>(params?: LeadCityControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof leadCityControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getLeadCityControllerFindQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof leadCityControllerFind>>> = ({ signal }) => leadCityControllerFind(params, requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof leadCityControllerFind>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type LeadCityControllerFindQueryResult = NonNullable<Awaited<ReturnType<typeof leadCityControllerFind>>>
+export type LeadCityControllerFindQueryError = ErrorType<LeadCityControllerFind400 | LeadCityControllerFind401 | LeadCityControllerFind422>
+
+
+export function useLeadCityControllerFind<TData = Awaited<ReturnType<typeof leadCityControllerFind>>, TError = ErrorType<LeadCityControllerFind400 | LeadCityControllerFind401 | LeadCityControllerFind422>>(
+ params: undefined |  LeadCityControllerFindParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof leadCityControllerFind>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof leadCityControllerFind>>,
+          TError,
+          Awaited<ReturnType<typeof leadCityControllerFind>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useLeadCityControllerFind<TData = Awaited<ReturnType<typeof leadCityControllerFind>>, TError = ErrorType<LeadCityControllerFind400 | LeadCityControllerFind401 | LeadCityControllerFind422>>(
+ params?: LeadCityControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof leadCityControllerFind>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof leadCityControllerFind>>,
+          TError,
+          Awaited<ReturnType<typeof leadCityControllerFind>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useLeadCityControllerFind<TData = Awaited<ReturnType<typeof leadCityControllerFind>>, TError = ErrorType<LeadCityControllerFind400 | LeadCityControllerFind401 | LeadCityControllerFind422>>(
+ params?: LeadCityControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof leadCityControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List Lead Citys
+ */
+
+export function useLeadCityControllerFind<TData = Awaited<ReturnType<typeof leadCityControllerFind>>, TError = ErrorType<LeadCityControllerFind400 | LeadCityControllerFind401 | LeadCityControllerFind422>>(
+ params?: LeadCityControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof leadCityControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getLeadCityControllerFindQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
 /**
  * @summary Delete a Lead Neighborhood by id
  */
@@ -16048,6 +16384,99 @@ export function useChatbotPropertyControllerFind<TData = Awaited<ReturnType<type
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getChatbotPropertyControllerFindQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Listar as cidades que têm imóveis publicados no site, com a contagem
+ */
+export const publicCityControllerFind = (
+    
+ options?: SecondParameter<typeof mutator>,signal?: AbortSignal
+) => {
+      
+      
+      return mutator<PublicCityControllerFind200Item[]>(
+      {url: `/public/cities`, method: 'GET', signal
+    },
+      options);
+    }
+  
+
+
+
+export const getPublicCityControllerFindQueryKey = () => {
+    return [
+    `/public/cities`
+    ] as const;
+    }
+
+    
+export const getPublicCityControllerFindQueryOptions = <TData = Awaited<ReturnType<typeof publicCityControllerFind>>, TError = ErrorType<PublicCityControllerFind400 | PublicCityControllerFind422>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicCityControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getPublicCityControllerFindQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof publicCityControllerFind>>> = ({ signal }) => publicCityControllerFind(requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof publicCityControllerFind>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type PublicCityControllerFindQueryResult = NonNullable<Awaited<ReturnType<typeof publicCityControllerFind>>>
+export type PublicCityControllerFindQueryError = ErrorType<PublicCityControllerFind400 | PublicCityControllerFind422>
+
+
+export function usePublicCityControllerFind<TData = Awaited<ReturnType<typeof publicCityControllerFind>>, TError = ErrorType<PublicCityControllerFind400 | PublicCityControllerFind422>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicCityControllerFind>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof publicCityControllerFind>>,
+          TError,
+          Awaited<ReturnType<typeof publicCityControllerFind>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePublicCityControllerFind<TData = Awaited<ReturnType<typeof publicCityControllerFind>>, TError = ErrorType<PublicCityControllerFind400 | PublicCityControllerFind422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicCityControllerFind>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof publicCityControllerFind>>,
+          TError,
+          Awaited<ReturnType<typeof publicCityControllerFind>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function usePublicCityControllerFind<TData = Awaited<ReturnType<typeof publicCityControllerFind>>, TError = ErrorType<PublicCityControllerFind400 | PublicCityControllerFind422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicCityControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Listar as cidades que têm imóveis publicados no site, com a contagem
+ */
+
+export function usePublicCityControllerFind<TData = Awaited<ReturnType<typeof publicCityControllerFind>>, TError = ErrorType<PublicCityControllerFind400 | PublicCityControllerFind422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof publicCityControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getPublicCityControllerFindQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

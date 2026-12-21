@@ -15,6 +15,7 @@ import type { PropertyCategory } from './propertyCategory';
 import type { LeadProperty } from './leadProperty';
 import type { PurchaseProposal } from './purchaseProposal';
 import type { LeadNeighborhood } from './leadNeighborhood';
+import type { LeadCity } from './leadCity';
 
 /**
  * (tsType: LeadWithRelations, schemaOptions: { includeRelations: true })
@@ -155,11 +156,6 @@ export interface LeadWithRelations {
   /** @nullable */
   requestType?: LeadWithRelationsRequestType;
   /**
-   * @maxLength 120
-   * @nullable
-   */
-  desiredCity?: string | null;
-  /**
    * @minimum 0
    * @maximum 999999999999
    * @nullable
@@ -193,4 +189,5 @@ export interface LeadWithRelations {
   leadProperties?: LeadProperty[];
   purchaseProposals?: PurchaseProposal[];
   leadNeighborhoods?: LeadNeighborhood[];
+  leadCities?: LeadCity[];
 }

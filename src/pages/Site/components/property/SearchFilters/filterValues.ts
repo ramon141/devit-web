@@ -4,6 +4,7 @@ import { DEFAULT_SORT, SORT_KEYS, type SortKey } from '@/shared/lib/site/types'
 // Campos do formulário; na URL usam estes nomes e são traduzidos para a API em toFindParams
 export type FilterValues = {
   contract: string
+  cityId: string
   zone: string
   category: string
   priceMin: string
@@ -18,6 +19,7 @@ export const PAGE_LIMIT = 12
 export function readFilters(params: URLSearchParams): FilterValues {
   return {
     contract: params.get('contract') ?? '',
+    cityId: params.get('cityId') ?? '',
     zone: params.get('zone') ?? '',
     category: params.get('category') ?? '',
     priceMin: params.get('priceMin') ?? '',
@@ -62,6 +64,7 @@ export function toFindParams(
 
   return {
     purpose: filters.contract || undefined,
+    cityId: filters.cityId || undefined,
     zone: filters.zone || undefined,
     categorySlug: filters.category ? [filters.category] : undefined,
     minPrice: positiveNumber(filters.priceMin),

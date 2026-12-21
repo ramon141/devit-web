@@ -12,4 +12,5 @@ export type AddressIncludeFilterItemsRelation = typeof AddressIncludeFilterItems
 // eslint-disable-next-line @typescript-eslint/no-redeclare
 export const AddressIncludeFilterItemsRelation = {
   neighborhoodRef: 'neighborhoodRef',
+  cityRef: 'cityRef',
 } as const;

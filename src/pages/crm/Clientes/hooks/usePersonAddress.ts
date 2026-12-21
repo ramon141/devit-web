@@ -26,7 +26,7 @@ function buildAddressData(values: PersonFormValues) {
     number: values.number || undefined,
     complement: values.complement || undefined,
     neighborhoodId: values.neighborhoodId || undefined,
-    city: values.city ?? '',
+    cityId: values.cityId || undefined,
     region: values.region || undefined,
     postalCode: values.postalCode || undefined,
   }
@@ -41,7 +41,7 @@ function buildPreviousAddressData(person: PersonWithRelations) {
     number: address?.number ?? undefined,
     complement: address?.complement ?? undefined,
     neighborhoodId: address?.neighborhoodId ?? undefined,
-    city: address?.city ?? '',
+    cityId: address?.cityId ?? undefined,
     region: address?.region ?? undefined,
     postalCode: address?.postalCode ?? undefined,
   }

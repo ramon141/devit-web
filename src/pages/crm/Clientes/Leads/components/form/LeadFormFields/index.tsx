@@ -108,10 +108,6 @@ function LeadFormFields({ form }: LeadFormFieldsProps) {
         />
       </FormFieldWrapper>
 
-      <FormFieldWrapper id="modal-field-desiredCity" label={t('leadFormFields.desiredCity')} error={errors.desiredCity?.message}>
-        <Input {...register('desiredCity')} />
-      </FormFieldWrapper>
-
       <FormFieldWrapper id="modal-field-subject" label={t('leadFormFields.subject')} error={errors.subject?.message}>
         <Input {...register('subject')} />
       </FormFieldWrapper>

@@ -72,7 +72,6 @@
     "toastError": "Erro ao enviar a solicitação"
   },
   "richiesteSchema": {
-    "desiredCityMin": "Digite a cidade",
     "nameMin": "Digite seu nome completo",
     "emailInvalid": "Digite um endereço de email válido",
     "phoneMin": "Digite um número de telefone válido",

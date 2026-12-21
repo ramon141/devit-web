@@ -31,12 +31,6 @@ export interface NewAddress {
    */
   complement?: string | null;
   /**
-   * @minLength 1
-   * @maxLength 120
-   * @pattern \S
-   */
-  city: string;
-  /**
    * @maxLength 120
    * @nullable
    */
@@ -49,4 +43,6 @@ export interface NewAddress {
   postalCode?: string | null;
   /** @nullable */
   neighborhoodId?: string | null;
+  /** @nullable */
+  cityId?: string | null;
 }

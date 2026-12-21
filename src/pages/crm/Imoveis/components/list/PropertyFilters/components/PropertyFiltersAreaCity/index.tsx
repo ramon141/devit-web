@@ -1,12 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { Input } from '@/components/ui/form/input'
 import SearchableSelect from '@/components/fields/SearchableSelect'
+import type { SearchableSelectOption } from '@/components/fields/SearchableSelect'
 import FormFieldWrapper from '@/components/form/FormFieldWrapper'
 import type { PropertyFiltersValues } from '@/pages/crm/Imoveis/hooks/usePropertyList'
 
 type PropertyFiltersAreaCityProps = {
   filters: PropertyFiltersValues
-  cities: string[]
+  cities: SearchableSelectOption[]
   update: (patch: Partial<PropertyFiltersValues>) => void
 }
 
@@ -35,9 +36,9 @@ function PropertyFiltersAreaCity({ filters, cities, update }: PropertyFiltersAre
 
       <SearchableSelect
         label={t('filters.cityLabel')}
-        value={filters.city}
-        onValueChange={(value) => update({ city: value })}
-        options={cities.map((city) => ({ value: city, label: city }))}
+        value={filters.cityId}
+        onValueChange={(value) => update({ cityId: value })}
+        options={cities}
         placeholder={t('filters.cityPlaceholder')}
       />
     </>

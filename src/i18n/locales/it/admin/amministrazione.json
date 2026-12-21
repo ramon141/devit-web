@@ -176,7 +176,7 @@
   "zoneSchema": {
     "nameMax": "Massimo 120 caratteri",
     "nameMin": "Inserisci almeno 2 caratteri",
-    "cityMin": "Inserisci almeno 2 caratteri"
+    "cityMin": "Seleziona una città"
   },
   "neighborhoodSchema": {
     "nameMax": "Massimo 120 caratteri",

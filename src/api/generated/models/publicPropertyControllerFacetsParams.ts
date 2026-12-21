@@ -7,7 +7,10 @@
  */
 
 export type PublicPropertyControllerFacetsParams = {
-city?: string;
+/**
+ * Código da cidade (lista em /public/cities)
+ */
+cityId?: string;
 keyword?: string;
 categorySlug?: string[];
 bedrooms?: number;

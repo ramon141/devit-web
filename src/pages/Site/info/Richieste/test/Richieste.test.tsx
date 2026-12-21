@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getPublicLeadControllerCreateMockHandler } from '@/api/generated/api.msw'
+import { getPublicCityControllerFindMockHandler, getPublicLeadControllerCreateMockHandler } from '@/api/generated/api.msw'
 import ToastViewport from '@/components/feedback/ToastViewport'
 import Richieste from '@/pages/Site/info/Richieste'
 import { renderWithProviders, screen, server, userEvent, waitFor } from '@/test'
@@ -9,7 +9,16 @@ type LeadBody = Record<string, string | number | null | undefined>
 const BUDGET_ERROR = 'Inserisci un budget valido maggiore di zero'
 
 // O ToastViewport fica no App; aqui é montado junto para ver os avisos
+const NAPLES = { id: 'c-napoli', slug: 'napoli', name: 'Napoli', province: 'NA', propertiesCount: 6 }
+
+async function pickCity(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getByRole('combobox'))
+  await user.click(await screen.findByRole('option', { name: 'Napoli' }))
+}
+
 function renderRichieste() {
+  server.use(getPublicCityControllerFindMockHandler([NAPLES]))
+
   return renderWithProviders(
     <>
       <Richieste />
@@ -21,7 +30,7 @@ function renderRichieste() {
 async function fillBase(budget: string) {
   const user = userEvent.setup()
 
-  await user.type(screen.getByLabelText("Città dell'immobile"), 'Napoli')
+  await pickCity(user)
 
   if (budget) await user.type(screen.getByLabelText('Prezzo max'), budget)
 
@@ -92,7 +101,7 @@ describe('Site público: pedido de busca e avaliação', () => {
 
     expect(screen.queryByLabelText('Prezzo max')).not.toBeInTheDocument()
 
-    await user.type(screen.getByLabelText("Città dell'immobile"), 'Napoli')
+    await pickCity(user)
     await user.type(screen.getByLabelText('Nome e cognome'), 'Mario Rossi')
     await user.type(screen.getByLabelText('Email'), 'mario@example.com')
     await user.type(screen.getByLabelText('Contatto telefonico'), '3331234567')

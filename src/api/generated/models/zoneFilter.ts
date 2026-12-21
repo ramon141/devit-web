@@ -8,6 +8,7 @@
 import type { ZoneFilterOrder } from './zoneFilterOrder';
 import type { ZoneFilterWhere } from './zoneFilterWhere';
 import type { ZoneFilterFields } from './zoneFilterFields';
+import type { ZoneFilterIncludeItem } from './zoneFilterIncludeItem';
 
 export interface ZoneFilter {
   /** @minimum 0 */
@@ -19,4 +20,5 @@ export interface ZoneFilter {
   order?: ZoneFilterOrder;
   where?: ZoneFilterWhere;
   fields?: ZoneFilterFields;
+  include?: ZoneFilterIncludeItem[];
 }

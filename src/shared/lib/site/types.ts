@@ -2,6 +2,7 @@ import type {
   PublicPropertyControllerFind200ItemsItem,
   PublicPropertyControllerFindById200,
   PublicPropertyMapControllerFind200Item,
+  PublicCityControllerFind200Item,
   PublicZoneControllerFind200Item,
 } from '@/api/generated/models'
 
@@ -15,6 +16,7 @@ export type Localized<T> = { it: T } & Partial<Record<Exclude<Locale, 'it'>, T>>
 export type SiteCard = PublicPropertyControllerFind200ItemsItem
 export type SiteDetail = PublicPropertyControllerFindById200
 export type SiteZone = PublicZoneControllerFind200Item
+export type SiteCity = PublicCityControllerFind200Item
 export type SiteMapPin = PublicPropertyMapControllerFind200Item
 
 export type Purpose = 'sale' | 'rent'

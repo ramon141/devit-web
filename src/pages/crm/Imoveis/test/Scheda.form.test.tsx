@@ -10,7 +10,8 @@ import PropertyScheda from '../Scheda'
 
 const ADDRESS = {
   id: 'addr-1',
-  city: 'Napoli',
+  cityId: 'city-napoli',
+  cityRef: { id: 'city-napoli', name: 'Napoli', active: true },
   createdAt: '2025-01-01T00:00:00Z',
   updatedAt: '2025-01-01T00:00:00Z',
 }
@@ -120,7 +121,7 @@ describe('Imóveis: formulário em etapas', () => {
     await userEvent.type(title, ' ristrutturato')
     await userEvent.click(screen.getByRole('button', { name: 'Salva' }))
 
-    expect(await screen.findByText(/L'API non risponde/)).toBeInTheDocument()
+    expect(await screen.findByText(/Il server non risponde/)).toBeInTheDocument()
     expect(screen.getByDisplayValue('Bilocale Vomero ristrutturato')).toBeInTheDocument()
   })
 })

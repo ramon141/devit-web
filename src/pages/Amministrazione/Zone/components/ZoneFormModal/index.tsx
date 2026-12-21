@@ -4,15 +4,16 @@ import { useTranslation } from 'react-i18next'
 import ModalRegister from '@/components/feedback/ModalRegister'
 import FormModalFooter from '@/components/form/FormModalFooter'
 import { Input } from '@/components/ui/form/input'
+import CitySelect from '@/components/fields/CitySelect'
 import { Switch } from '@/components/ui/form/switch'
 import FormFieldWrapper from '@/components/form/FormFieldWrapper'
-import type { Zone } from '@/api/generated/models'
+import type { ZoneWithRelations } from '@/api/generated/models'
 import { useZoneForm } from '@/pages/Amministrazione/Zone/hooks/useZoneForm'
 
 type ZoneFormModalProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
-  zone?: Zone | null
+  zone?: ZoneWithRelations | null
 }
 
 function ZoneFormModal({ open, onOpenChange, zone }: ZoneFormModalProps) {
@@ -44,14 +45,23 @@ function ZoneFormModal({ open, onOpenChange, zone }: ZoneFormModalProps) {
           <Input {...register('name')} placeholder={t('zoneFormModal.namePlaceholder')} />
         </FormFieldWrapper>
 
-        <FormFieldWrapper
-          id="modal-field-city"
-          label={t('zoneFormModal.cityLabel')}
-          required
-          error={errors.city?.message}
-        >
-          <Input {...register('city')} placeholder={t('zoneFormModal.cityPlaceholder')} />
-        </FormFieldWrapper>
+        <div id="modal-field-city">
+          <Controller
+            control={control}
+            name="cityId"
+            render={({ field }) => (
+              <CitySelect
+                label={t('zoneFormModal.cityLabel')}
+                placeholder={t('zoneFormModal.cityPlaceholder')}
+                required
+                cityId={field.value}
+                cityName={zone?.cityRef?.name}
+                onChange={(cityId) => field.onChange(cityId)}
+                error={errors.cityId?.message}
+              />
+            )}
+          />
+        </div>
 
         <FormFieldWrapper id="modal-field-region" label={t('zoneFormModal.regionLabel')} error={errors.region?.message}>
           <Input {...register('region')} placeholder={t('zoneFormModal.regionPlaceholder')} />

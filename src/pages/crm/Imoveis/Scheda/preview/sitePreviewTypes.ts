@@ -20,7 +20,6 @@ export type PreviewFormValues = Pick<
   | 'description'
   | 'instagramUrl'
   | 'tiktokUrl'
-  | 'country'
   | 'city'
   | 'region'
   | 'street'

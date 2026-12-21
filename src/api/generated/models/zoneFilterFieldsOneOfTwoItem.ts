@@ -13,9 +13,9 @@ export type ZoneFilterFieldsOneOfTwoItem = typeof ZoneFilterFieldsOneOfTwoItem[k
 export const ZoneFilterFieldsOneOfTwoItem = {
   id: 'id',
   name: 'name',
-  city: 'city',
   region: 'region',
   active: 'active',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
+  cityId: 'cityId',
 } as const;

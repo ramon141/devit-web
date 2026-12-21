@@ -12,6 +12,7 @@ import { PAGE_SIZE } from '@/shared/constants/ui/pagination'
 
 import { useCategoryKinds, type PropertyCategoryKind } from '@/pages/crm/Imoveis/hooks/form/useCategoryKinds'
 import { toLikePattern } from '@/shared/utils/text/toLikePattern'
+import { ADDRESS_WITH_CITY_INCLUDE } from '@/shared/constants/domain/cities'
 
 const MAP_LIMIT = 300
 
@@ -42,7 +43,7 @@ export type PropertyFiltersValues = {
   onlyMine: boolean
   brokerCode: string
   kind: PropertyCategoryKind | ''
-  city: string
+  cityId: string
   onlyPrestige: boolean
   onlyAuction: boolean
 }
@@ -64,7 +65,7 @@ export const emptyPropertyFilters: PropertyFiltersValues = {
   onlyMine: false,
   brokerCode: '',
   kind: '',
-  city: '',
+  cityId: '',
   onlyPrestige: false,
   onlyAuction: false,
 }
@@ -143,7 +144,7 @@ function buildWhere(search: string, filters: PropertyFiltersValues, kindCategory
 
 const LIST_INCLUDE: NonNullable<PropertyControllerFindParams['filter']>['include'] = [
   { relation: 'category' },
-  { relation: 'address' },
+  ADDRESS_WITH_CITY_INCLUDE,
   { relation: 'owner' },
   {
     relation: 'propertyPhotos',
@@ -182,7 +183,7 @@ export function usePropertyList({ initialFilters }: UsePropertyListProps = {}) {
     brokerCode: debouncedBrokerCode || undefined,
     prestige: filters.onlyPrestige || undefined,
     auction: filters.onlyAuction || undefined,
-    city: filters.city || undefined,
+    cityId: filters.cityId || undefined,
   }
 
   const listParams = (pageNumber: number): PropertyControllerFindParams => ({

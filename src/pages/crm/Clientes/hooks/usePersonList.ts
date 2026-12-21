@@ -10,6 +10,7 @@ import {
   toRecordOrderBy,
   type RecordOrderBy,
 } from '@/shared/utils/record/recordDates'
+import { ADDRESS_WITH_CITY_INCLUDE } from '@/shared/constants/domain/cities'
 
 export function usePersonList() {
   const { search, debouncedSearch, page, setPage, pageSize, skip, onSearchChange } =
@@ -48,7 +49,7 @@ export function usePersonList() {
       limit: pageSize,
       skip,
       include: [
-        { relation: 'address' },
+        ADDRESS_WITH_CITY_INCLUDE,
         { relation: 'responsibleBroker' },
         { relation: 'lastChangedBy' },
       ],

@@ -98,7 +98,6 @@ function createLeadObject(t: TFunction<'clientes'>) {
     status: z.enum(LeadStatus, { error: t('leadSchema.statusRequired') }),
     source: z.enum(LeadSource).optional(),
     requestType: z.enum(LeadRequestType).optional(),
-    desiredCity: z.string().optional(),
     maxBudget: z.string().optional(),
     subject: z.string().optional(),
     lossReason: z.string().optional(),
@@ -130,6 +129,7 @@ function createLeadObject(t: TFunction<'clientes'>) {
     wantsTopFloor: z.boolean(),
     wantsBarrierFree: z.boolean(),
     neighborhoodIds: z.array(z.string()),
+    cityIds: z.array(z.string()),
   })
 }
 

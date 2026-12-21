@@ -46,7 +46,7 @@ function PropertyNeighborhoodCreateModal({
   const { mutateAsync: create, isPending } = useNeighborhoodControllerCreate()
 
   const { data: zones } = useZoneControllerFind({
-    filter: { where: city ? { city, active: true } : { active: true }, order: ['name ASC'] },
+    filter: { where: { active: true }, order: ['name ASC'], include: [{ relation: 'cityRef' }] },
   })
 
   const neighborhoodSchema = useMemo(
@@ -82,10 +82,12 @@ function PropertyNeighborhoodCreateModal({
     })
   }
 
-  const zoneOptions = (zones ?? []).map((zone) => ({
-    value: zone.id ?? '',
-    label: city ? zone.name : `${zone.city} - ${zone.name}`,
-  }))
+  const zoneOptions = (zones ?? [])
+    .filter((zone) => !city || zone.cityRef?.name === city)
+    .map((zone) => ({
+      value: zone.id ?? '',
+      label: city ? zone.name : `${zone.cityRef?.name} - ${zone.name}`,
+    }))
 
   return (
     <ModalRegister

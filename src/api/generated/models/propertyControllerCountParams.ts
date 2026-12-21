@@ -17,9 +17,9 @@ prestige?: boolean;
  */
 auction?: boolean;
 /**
- * Filtra imóveis pela cidade do endereço
+ * Filtra imóveis pela cidade do endereço (código da cidade)
  */
-city?: string;
+cityId?: string;
 /**
  * Filtra imóveis pelo corretor responsável
  */

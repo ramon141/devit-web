@@ -3,13 +3,13 @@ import { ACTION_COLORS } from '@/shared/lib/actionColors'
 import { PencilIcon, Trash2Icon } from 'lucide-react'
 import { Button } from '@/components/ui/display/button'
 import type { DataTableColumn } from '@/components/list/DataTable'
-import type { Zone } from '@/api/generated/models'
+import type { ZoneWithRelations } from '@/api/generated/models'
 import i18n from '@/i18n'
 
 type BuildZoneTableColumnsProps = {
-  onEdit: (zone: Zone) => void
-  onDelete: (zone: Zone) => void
-  onSelect: (zone: Zone) => void
+  onEdit: (zone: ZoneWithRelations) => void
+  onDelete: (zone: ZoneWithRelations) => void
+  onSelect: (zone: ZoneWithRelations) => void
   selectedZoneId?: string
 }
 
@@ -18,7 +18,7 @@ export function buildZoneTableColumns({
   onDelete,
   onSelect,
   selectedZoneId,
-}: BuildZoneTableColumnsProps): DataTableColumn<Zone>[] {
+}: BuildZoneTableColumnsProps): DataTableColumn<ZoneWithRelations>[] {
   const t = (key: string) => i18n.t(`amministrazione:${key}`)
 
   return [
@@ -39,7 +39,7 @@ export function buildZoneTableColumns({
         </Button>
       ),
     },
-    { header: t('zoneTableColumns.city'), cell: (zone) => zone.city },
+    { header: t('zoneTableColumns.city'), cell: (zone) => zone.cityRef?.name },
     { header: t('zoneTableColumns.region'), cell: (zone) => zone.region ?? '—' },
     {
       header: t('zoneTableColumns.status'),

@@ -7,6 +7,7 @@ import MultiSelectField from '@/components/fields/MultiSelectField'
 import { usePropertyCategoryControllerFind } from '@/api/generated/api'
 import { getLeadPurposeOptions, type LeadFormValues } from '@/pages/crm/Clientes/Leads/schemas/leadSchema'
 import { useNeighborhoodOptions } from '@/shared/hooks/search/useNeighborhoodOptions'
+import { useCityOptions } from '@/shared/hooks/city/useCityOptions'
 import LeadRangeFields from '@/pages/crm/Clientes/Leads/components/form/LeadRangeFields'
 import LeadFeatureFields from '@/pages/crm/Clientes/Leads/components/form/LeadFeatureFields'
 import { STABLE_DATA } from '@/shared/constants/ui/queryOptions'
@@ -21,6 +22,7 @@ function LeadCriteriaFields({ form }: LeadCriteriaFieldsProps) {
   const { register, control } = form
   const { errors } = useFormState({ control })
   const neighborhoodOptions = useNeighborhoodOptions()
+  const cityOptions = useCityOptions()
 
   const { data: categories } = usePropertyCategoryControllerFind({
     filter: { where: { active: true }, order: ['displayOrder ASC', 'name ASC'] },
@@ -71,6 +73,24 @@ function LeadCriteriaFields({ form }: LeadCriteriaFieldsProps) {
         >
           <Input {...register('expiresAt')} type="date" />
         </FormFieldWrapper>
+      </div>
+
+      <div id="modal-field-desiredCity" className="sm:col-span-2">
+        <Controller
+          control={control}
+          name="cityIds"
+          render={({ field }) => (
+            <MultiSelectField
+              options={cityOptions}
+              values={field.value}
+              onChange={field.onChange}
+              label={t('leadFormFields.desiredCity')}
+              placeholder={t('leadFormFields.citiesPlaceholder')}
+              searchPlaceholder={t('leadFormFields.citiesSearchPlaceholder')}
+              error={errors.cityIds?.message}
+            />
+          )}
+        />
       </div>
 
       <div id="modal-field-zones" className="sm:col-span-2">

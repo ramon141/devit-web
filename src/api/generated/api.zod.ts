@@ -18,10 +18,6 @@ export const addressControllerUpdateByIdBodyNumberMax = 20;
 
 export const addressControllerUpdateByIdBodyComplementMax = 100;
 
-export const addressControllerUpdateByIdBodyCityMax = 120;
-
-
-export const addressControllerUpdateByIdBodyCityRegExp = new RegExp('\\S');
 export const addressControllerUpdateByIdBodyRegionMax = 120;
 
 export const addressControllerUpdateByIdBodyPostalCodeMax = 20;
@@ -36,10 +32,10 @@ export const addressControllerUpdateByIdBody = zod.strictObject({
   "street": zod.string().max(addressControllerUpdateByIdBodyStreetMax).nullish(),
   "number": zod.string().max(addressControllerUpdateByIdBodyNumberMax).nullish(),
   "complement": zod.string().max(addressControllerUpdateByIdBodyComplementMax).nullish(),
-  "city": zod.string().min(1).max(addressControllerUpdateByIdBodyCityMax).regex(addressControllerUpdateByIdBodyCityRegExp).optional(),
   "region": zod.string().max(addressControllerUpdateByIdBodyRegionMax).nullish(),
   "postalCode": zod.string().max(addressControllerUpdateByIdBodyPostalCodeMax).regex(addressControllerUpdateByIdBodyPostalCodeRegExp).nullish(),
-  "neighborhoodId": zod.string().nullish()
+  "neighborhoodId": zod.string().nullish(),
+  "cityId": zod.string().nullish()
 }).describe('(tsType: Omit<Partial<Address>, \'createdAt\' | \'updatedAt\'>, schemaOptions: { partial: true, exclude: [ \'createdAt\', \'updatedAt\' ] })')
 
 
@@ -54,10 +50,6 @@ export const addressControllerCreateBodyNumberMax = 20;
 
 export const addressControllerCreateBodyComplementMax = 100;
 
-export const addressControllerCreateBodyCityMax = 120;
-
-
-export const addressControllerCreateBodyCityRegExp = new RegExp('\\S');
 export const addressControllerCreateBodyRegionMax = 120;
 
 export const addressControllerCreateBodyPostalCodeMax = 20;
@@ -71,10 +63,10 @@ export const addressControllerCreateBody = zod.strictObject({
   "street": zod.string().max(addressControllerCreateBodyStreetMax).nullish(),
   "number": zod.string().max(addressControllerCreateBodyNumberMax).nullish(),
   "complement": zod.string().max(addressControllerCreateBodyComplementMax).nullish(),
-  "city": zod.string().min(1).max(addressControllerCreateBodyCityMax).regex(addressControllerCreateBodyCityRegExp),
   "region": zod.string().max(addressControllerCreateBodyRegionMax).nullish(),
   "postalCode": zod.string().max(addressControllerCreateBodyPostalCodeMax).regex(addressControllerCreateBodyPostalCodeRegExp).nullish(),
-  "neighborhoodId": zod.string().nullish()
+  "neighborhoodId": zod.string().nullish(),
+  "cityId": zod.string().nullish()
 }).describe('(tsType: Omit<Address, \'id\' | \'createdAt\' | \'updatedAt\'>, schemaOptions: { title: \'NewAddress\', exclude: [ \'id\', \'createdAt\', \'updatedAt\' ] })')
 
 
@@ -463,6 +455,15 @@ export const contractTerminationControllerCreateBody = zod.strictObject({
 
 
 /**
+ * @summary Create a new Lead City
+ */
+export const leadCityControllerCreateBody = zod.strictObject({
+  "leadId": zod.string(),
+  "cityId": zod.string()
+}).describe('(tsType: Omit<LeadCity, \'id\'>, schemaOptions: { title: \'NewLeadCity\', exclude: [ \'id\' ] })')
+
+
+/**
  * @summary Create a new Lead Neighborhood
  */
 export const leadNeighborhoodControllerCreateBody = zod.strictObject({
@@ -561,8 +562,6 @@ export const leadControllerUpdateByIdBodyEmailMax = 255;
 export const leadControllerUpdateByIdBodyKanbanPositionMin = 0;
 export const leadControllerUpdateByIdBodyKanbanPositionMax = 2147483647;
 
-export const leadControllerUpdateByIdBodyDesiredCityMax = 120;
-
 export const leadControllerUpdateByIdBodyMaxBudgetMin = 0;
 export const leadControllerUpdateByIdBodyMaxBudgetMax = 999999999999;
 
@@ -608,7 +607,6 @@ export const leadControllerUpdateByIdBody = zod.strictObject({
   "lossReason": zod.string().nullish(),
   "notes": zod.string().nullish(),
   "requestType": zod.union([zod.literal('search'),zod.literal('valuation'),zod.literal('contact'),zod.literal(null)]).nullish(),
-  "desiredCity": zod.string().max(leadControllerUpdateByIdBodyDesiredCityMax).nullish(),
   "maxBudget": zod.number().min(leadControllerUpdateByIdBodyMaxBudgetMin).max(leadControllerUpdateByIdBodyMaxBudgetMax).nullish(),
   "subject": zod.string().max(leadControllerUpdateByIdBodySubjectMax).nullish(),
   "syncedAt": zod.iso.datetime({}).nullish(),
@@ -668,8 +666,6 @@ export const leadControllerCreateBodyEmailMax = 255;
 export const leadControllerCreateBodyKanbanPositionMin = 0;
 export const leadControllerCreateBodyKanbanPositionMax = 2147483647;
 
-export const leadControllerCreateBodyDesiredCityMax = 120;
-
 export const leadControllerCreateBodyMaxBudgetMin = 0;
 export const leadControllerCreateBodyMaxBudgetMax = 999999999999;
 
@@ -714,7 +710,6 @@ export const leadControllerCreateBody = zod.strictObject({
   "lossReason": zod.string().nullish(),
   "notes": zod.string().nullish(),
   "requestType": zod.union([zod.literal('search'),zod.literal('valuation'),zod.literal('contact'),zod.literal(null)]).nullish(),
-  "desiredCity": zod.string().max(leadControllerCreateBodyDesiredCityMax).nullish(),
   "maxBudget": zod.number().min(leadControllerCreateBodyMaxBudgetMin).max(leadControllerCreateBodyMaxBudgetMax).nullish(),
   "subject": zod.string().max(leadControllerCreateBodySubjectMax).nullish(),
   "syncedAt": zod.iso.datetime({}).nullish(),
@@ -2941,8 +2936,6 @@ export const publicLeadControllerCreateBodyPhoneMax = 255;
 
 export const publicLeadControllerCreateBodyMessageMax = 5000;
 
-export const publicLeadControllerCreateBodyDesiredCityMax = 120;
-
 export const publicLeadControllerCreateBodySubjectMax = 255;
 
 export const publicLeadControllerCreateBodyWebsiteMax = 255;
@@ -2957,7 +2950,7 @@ export const publicLeadControllerCreateBody = zod.strictObject({
   "email": zod.string().max(publicLeadControllerCreateBodyEmailMax).nullish(),
   "phone": zod.string().max(publicLeadControllerCreateBodyPhoneMax).nullish(),
   "message": zod.string().max(publicLeadControllerCreateBodyMessageMax).nullish(),
-  "desiredCity": zod.string().max(publicLeadControllerCreateBodyDesiredCityMax).nullish(),
+  "desiredCityId": zod.string().nullish(),
   "maxBudget": zod.number().nullish(),
   "subject": zod.string().max(publicLeadControllerCreateBodySubjectMax).nullish(),
   "propertyId": zod.string().nullish(),
@@ -3458,10 +3451,6 @@ export const zoneControllerUpdateByIdBodyNameMax = 120;
 
 
 export const zoneControllerUpdateByIdBodyNameRegExp = new RegExp('\\S');
-export const zoneControllerUpdateByIdBodyCityMax = 120;
-
-
-export const zoneControllerUpdateByIdBodyCityRegExp = new RegExp('\\S');
 export const zoneControllerUpdateByIdBodyRegionMax = 120;
 
 
@@ -3469,9 +3458,9 @@ export const zoneControllerUpdateByIdBodyRegionMax = 120;
 export const zoneControllerUpdateByIdBody = zod.strictObject({
   "id": zod.string().optional(),
   "name": zod.string().min(1).max(zoneControllerUpdateByIdBodyNameMax).regex(zoneControllerUpdateByIdBodyNameRegExp).optional(),
-  "city": zod.string().min(1).max(zoneControllerUpdateByIdBodyCityMax).regex(zoneControllerUpdateByIdBodyCityRegExp).optional(),
   "region": zod.string().max(zoneControllerUpdateByIdBodyRegionMax).nullish(),
-  "active": zod.boolean().nullish()
+  "active": zod.boolean().nullish(),
+  "cityId": zod.string().optional()
 }).describe('(tsType: Omit<Partial<Zone>, \'createdAt\' | \'updatedAt\'>, schemaOptions: { partial: true, exclude: [ \'createdAt\', \'updatedAt\' ] })')
 
 
@@ -3482,17 +3471,13 @@ export const zoneControllerCreateBodyNameMax = 120;
 
 
 export const zoneControllerCreateBodyNameRegExp = new RegExp('\\S');
-export const zoneControllerCreateBodyCityMax = 120;
-
-
-export const zoneControllerCreateBodyCityRegExp = new RegExp('\\S');
 export const zoneControllerCreateBodyRegionMax = 120;
 
 
 
 export const zoneControllerCreateBody = zod.strictObject({
   "name": zod.string().min(1).max(zoneControllerCreateBodyNameMax).regex(zoneControllerCreateBodyNameRegExp),
-  "city": zod.string().min(1).max(zoneControllerCreateBodyCityMax).regex(zoneControllerCreateBodyCityRegExp),
   "region": zod.string().max(zoneControllerCreateBodyRegionMax).nullish(),
-  "active": zod.boolean().nullish()
+  "active": zod.boolean().nullish(),
+  "cityId": zod.string()
 }).describe('(tsType: Omit<Zone, \'id\' | \'createdAt\' | \'updatedAt\'>, schemaOptions: { title: \'NewZone\', exclude: [ \'id\', \'createdAt\', \'updatedAt\' ] })')

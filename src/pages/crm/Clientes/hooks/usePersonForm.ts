@@ -20,6 +20,7 @@ import {
 } from '@/pages/crm/Clientes/hooks/usePersonConsents'
 import { usePersonSave } from '@/pages/crm/Clientes/hooks/usePersonSave'
 import { createPersonSchema, type PersonFormValues } from '@/pages/crm/Clientes/schemas/personSchema'
+import { getAddressCityName } from '@/shared/constants/domain/cities'
 
 export const emptyPersonValues: PersonFormValues = {
   name: '',
@@ -50,6 +51,7 @@ export const emptyPersonValues: PersonFormValues = {
   complement: '',
   neighborhoodId: '',
   city: '',
+  cityId: '',
   region: '',
   postalCode: '',
 }
@@ -95,7 +97,8 @@ export function personToFormValues(
     number: person.address?.number ?? '',
     complement: person.address?.complement ?? '',
     neighborhoodId: person.address?.neighborhoodId ?? '',
-    city: person.address?.city ?? '',
+    city: getAddressCityName(person.address),
+    cityId: person.address?.cityId ?? '',
     region: person.address?.region ?? '',
     postalCode: person.address?.postalCode ?? '',
   }

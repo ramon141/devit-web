@@ -149,11 +149,6 @@ export interface NewLead {
   /** @nullable */
   requestType?: NewLeadRequestType;
   /**
-   * @maxLength 120
-   * @nullable
-   */
-  desiredCity?: string | null;
-  /**
    * @minimum 0
    * @maximum 999999999999
    * @nullable

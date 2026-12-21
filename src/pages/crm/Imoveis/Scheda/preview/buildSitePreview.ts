@@ -129,7 +129,6 @@ function buildAddress(input: SitePreviewInput): SiteDetail['address'] {
   const { values, neighborhood } = input
 
   return {
-    country: textOrNull(values.country),
     street: textOrNull(values.street),
     // Número, complemento e CAP não saem no site
     number: null,

@@ -16,6 +16,7 @@ import { formatDateTime } from '@/shared/utils/format/formatDate'
 import LastChangeCell from '@/components/list/LastChangeCell'
 import PropertyCodeCell from '@/pages/crm/Imoveis/components/list/PropertyTable/components/PropertyTableColumns/components/PropertyCodeCell'
 import BrokerChip from '@/components/fields/BrokerChip'
+import { getAddressCityName } from '@/shared/constants/domain/cities'
 
 function formatPropertySize(property: PropertyWithRelations, t: TFunction<'imoveis'>): string {
   const parts: string[] = []
@@ -67,7 +68,7 @@ export function buildPropertyTableColumns({
     { header: t('table.columns.code'), cell: (property) => <PropertyCodeCell property={property} t={t} /> },
     { header: t('table.columns.title'), cell: (property) => property.title },
     { header: t('table.columns.category'), cell: (property) => property.category?.name ?? '—' },
-    { header: t('table.columns.city'), cell: (property) => property.address?.city ?? '—' },
+    { header: t('table.columns.city'), cell: (property) => getAddressCityName(property.address) || '—' },
     { header: t('table.columns.size'), cell: (property) => formatPropertySize(property, t) },
     { header: t('table.columns.owner'), cell: (property) => property.owner?.name ?? '—' },
     { header: t('table.columns.broker'), cell: (property) => <BrokerChip broker={property.responsibleBroker} /> },

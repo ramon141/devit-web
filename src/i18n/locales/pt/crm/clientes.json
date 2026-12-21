@@ -232,6 +232,8 @@
     "categoryPlaceholder": "Selecione a tipologia",
     "expiresAt": "Validade",
     "zones": "Zonas de interesse",
+    "citiesPlaceholder": "Adicione uma cidade",
+    "citiesSearchPlaceholder": "Busque uma cidade...",
     "zonesPlaceholder": "Adicione uma zona",
     "zonesSearchPlaceholder": "Busque uma zona...",
     "priceRange": "Preço desejado (€)",

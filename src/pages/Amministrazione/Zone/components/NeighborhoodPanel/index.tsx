@@ -6,13 +6,13 @@ import { PencilIcon, PlusIcon, Trash2Icon } from 'lucide-react'
 import { Button } from '@/components/ui/display/button'
 import ConfirmPopup from '@/components/feedback/ConfirmPopup'
 import { useNeighborhoodControllerFind } from '@/api/generated/api'
-import type { Neighborhood, Zone } from '@/api/generated/models'
+import type { Neighborhood, ZoneWithRelations } from '@/api/generated/models'
 import { useEditModalState } from '@/shared/hooks/ui/useEditModalState'
 import { useDeleteNeighborhood } from '@/pages/Amministrazione/Zone/hooks/useDeleteNeighborhood'
 import NeighborhoodFormModal from '@/pages/Amministrazione/Zone/components/NeighborhoodFormModal'
 
 type NeighborhoodPanelProps = {
-  zone: Zone
+  zone: ZoneWithRelations
 }
 
 function NeighborhoodPanel({ zone }: NeighborhoodPanelProps) {
@@ -34,7 +34,7 @@ function NeighborhoodPanel({ zone }: NeighborhoodPanelProps) {
     <div id="zone-neighborhood-panel" className="rounded-lg border p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
         <h3 className="text-sm font-semibold">
-          {t('neighborhoodPanel.title', { zone: `${zone.city} - ${zone.name}` })}
+          {t('neighborhoodPanel.title', { zone: `${zone.cityRef?.name} - ${zone.name}` })}
         </h3>
 
         <Button size="sm" onClick={openNew} className="gap-1.5">

@@ -10,7 +10,7 @@ export function useZoneList() {
   const where = debouncedSearch ? { name: { ilike: toLikePattern(debouncedSearch) } } : undefined
 
   const { data: zones, isLoading } = useZoneControllerFind({
-    filter: { where, order: ['city ASC', 'name ASC'], limit: pageSize, skip },
+    filter: { where, order: ['name ASC'], include: [{ relation: 'cityRef' }], limit: pageSize, skip },
   }, KEEP_PREVIOUS_DATA)
 
   const { data: countResult } = useZoneControllerCount({ where }, KEEP_PREVIOUS_DATA)

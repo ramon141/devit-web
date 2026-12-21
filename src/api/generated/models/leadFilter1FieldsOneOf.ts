@@ -44,7 +44,6 @@ export type LeadFilter1FieldsOneOf = {
   lossReason?: boolean;
   notes?: boolean;
   requestType?: boolean;
-  desiredCity?: boolean;
   maxBudget?: boolean;
   subject?: boolean;
   syncedAt?: boolean;

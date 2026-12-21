@@ -17,16 +17,11 @@ export interface NewZone {
    */
   name: string;
   /**
-   * @minLength 1
-   * @maxLength 120
-   * @pattern \S
-   */
-  city: string;
-  /**
    * @maxLength 120
    * @nullable
    */
   region?: string | null;
   /** @nullable */
   active?: boolean | null;
+  cityId: string;
 }

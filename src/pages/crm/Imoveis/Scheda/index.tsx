@@ -16,6 +16,7 @@ import {
   usePropertySchedaTour,
   PROPERTY_TAB_STEP_RANGES,
 } from '@/pages/crm/Imoveis/Scheda/hooks/usePropertySchedaTour'
+import { ADDRESS_WITH_CITY_INCLUDE } from '@/shared/constants/domain/cities'
 
 function PropertyScheda() {
   const { t } = useTranslation('imoveis')
@@ -30,7 +31,7 @@ function PropertyScheda() {
       filter: {
         include: [
           { relation: 'category' },
-          { relation: 'address' },
+          ADDRESS_WITH_CITY_INCLUDE,
           { relation: 'owner' },
           { relation: 'createdBy' },
           { relation: 'lastChangedBy' },

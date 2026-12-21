@@ -8,8 +8,6 @@
 
 export type ChatbotPropertyControllerFindByCode200Address = {
   /** @nullable */
-  country?: string | null;
-  /** @nullable */
   street?: string | null;
   /** @nullable */
   number?: string | null;
@@ -18,6 +16,8 @@ export type ChatbotPropertyControllerFindByCode200Address = {
   /** @nullable */
   neighborhood?: string | null;
   city?: string;
+  /** @nullable */
+  cityId?: string | null;
   /** @nullable */
   region?: string | null;
   /** @nullable */

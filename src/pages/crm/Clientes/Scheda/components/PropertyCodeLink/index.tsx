@@ -2,6 +2,8 @@ import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/overlay/tooltip'
 import type { PropertyWithRelations } from '@/api/generated/models'
+import { getAddressCityName } from '@/shared/constants/domain/cities'
+import { useCityOptions } from '@/shared/hooks/city/useCityOptions'
 
 type PropertyCodeLinkProps = {
   property: PropertyWithRelations
@@ -10,7 +12,10 @@ type PropertyCodeLinkProps = {
 // Código do imóvel: balão com os dados principais e link para o cadastro
 function PropertyCodeLink({ property }: PropertyCodeLinkProps) {
   const { t } = useTranslation('clientes')
-  const region = [property.address?.city, property.address?.region].filter(Boolean).join(' - ')
+  const cities = useCityOptions()
+  const cityName =
+    cities.find((city) => city.value === property.address?.cityId)?.label ?? getAddressCityName(property.address)
+  const region = [cityName, property.address?.region].filter(Boolean).join(' - ')
 
   return (
     <Tooltip>

@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/display/badge'
 import type { LeadWithRelations } from '@/api/generated/models'
 import { getLeadPurposeOptions } from '@/pages/crm/Clientes/Leads/schemas/leadSchema'
 import { useNeighborhoodOptions } from '@/shared/hooks/search/useNeighborhoodOptions'
+import { useCityOptions } from '@/shared/hooks/city/useCityOptions'
 import { formatRange } from '@/pages/crm/Clientes/Leads/utils/formatRange'
 
 type LeadCriteriaSummaryProps = {
@@ -14,6 +15,7 @@ type LeadCriteriaSummaryProps = {
 function LeadCriteriaSummary({ lead }: LeadCriteriaSummaryProps) {
   const { t } = useTranslation('clientes')
   const neighborhoodOptions = useNeighborhoodOptions()
+  const cityOptions = useCityOptions()
 
   const purposeLabel = getLeadPurposeOptions(t).find(
     (option) => option.value === lead.purpose
@@ -23,10 +25,14 @@ function LeadCriteriaSummary({ lead }: LeadCriteriaSummaryProps) {
     .map((link) => neighborhoodOptions.find((option) => option.value === link.neighborhoodId))
     .filter((option): option is { value: string; label: string } => !!option)
 
+  const cityNames = (lead.leadCities ?? [])
+    .map((link) => cityOptions.find((option) => option.value === link.cityId)?.label)
+    .filter(Boolean)
+
   const priceRange = formatRange(lead.minBudget, lead.maxBudget)
   const areaRange = formatRange(lead.minAreaSqm, lead.maxAreaSqm)
 
-  const hasCriteria = purposeLabel || lead.category || priceRange || areaRange || zoneLabels.length
+  const hasCriteria = purposeLabel || lead.category || priceRange || areaRange || zoneLabels.length || cityNames.length
 
   if (!hasCriteria) return null
 
@@ -47,6 +53,10 @@ function LeadCriteriaSummary({ lead }: LeadCriteriaSummaryProps) {
         <p className="text-xs text-muted-foreground">
           {t('leadFormFields.areaRange')}: {areaRange}
         </p>
+      )}
+
+      {cityNames.length > 0 && (
+        <p className="line-clamp-2 text-xs text-muted-foreground">{cityNames.join(' · ')}</p>
       )}
 
       {zoneLabels.length > 0 && (

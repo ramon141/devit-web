@@ -16,7 +16,7 @@ import {
 
 const emptyValues: RichiesteFormValues = {
   requestType: 'search',
-  desiredCity: '',
+  desiredCityId: '',
   maxBudget: '',
   name: '',
   email: '',
@@ -50,7 +50,7 @@ export function useRichiesteForm() {
         email: values.email,
         phone: values.phone,
         message: values.message,
-        desiredCity: values.desiredCity,
+        desiredCityId: values.desiredCityId || undefined,
         maxBudget: values.maxBudget ? Number(values.maxBudget) : undefined,
       },
     })

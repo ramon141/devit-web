@@ -11,7 +11,6 @@ export const emptyLeadFormValues: LeadFormValues = {
   status: 'new',
   source: undefined,
   requestType: undefined,
-  desiredCity: '',
   maxBudget: '',
   subject: '',
   lossReason: '',
@@ -43,6 +42,7 @@ export const emptyLeadFormValues: LeadFormValues = {
   wantsTopFloor: false,
   wantsBarrierFree: false,
   neighborhoodIds: [],
+  cityIds: [],
 }
 
 function numberToField(value?: number | null): string {
@@ -77,7 +77,7 @@ function leadCriteriaToFormValues(lead: Lead) {
   }
 }
 
-export function leadToFormValues(lead: Lead, neighborhoodIds: string[]): LeadFormValues {
+export function leadToFormValues(lead: Lead, neighborhoodIds: string[], cityIds: string[]): LeadFormValues {
   return {
     name: lead.name,
     phone: formatPhone(lead.phone ?? ''),
@@ -86,7 +86,6 @@ export function leadToFormValues(lead: Lead, neighborhoodIds: string[]): LeadFor
     status: lead.status ?? 'new',
     source: lead.source ?? undefined,
     requestType: lead.requestType ?? undefined,
-    desiredCity: lead.desiredCity ?? '',
     maxBudget: numberToField(lead.maxBudget),
     subject: lead.subject ?? '',
     lossReason: lead.lossReason ?? '',
@@ -97,5 +96,6 @@ export function leadToFormValues(lead: Lead, neighborhoodIds: string[]): LeadFor
     expiresAt: lead.expiresAt?.slice(0, 10) ?? '',
     ...leadCriteriaToFormValues(lead),
     neighborhoodIds,
+    cityIds,
   }
 }

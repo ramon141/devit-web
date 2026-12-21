@@ -1,11 +1,9 @@
-import { Controller, useFormState, type UseFormReturn } from 'react-hook-form'
+import { useFormState, type UseFormReturn } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import type { FormEvent } from 'react'
 import FormFieldWrapper from '@/components/form/FormFieldWrapper'
 import ControlledInput from '@/components/form/ControlledInput'
-import ControlledSelectField from '@/components/form/ControlledSelectField'
-import SearchableSelect from '@/components/fields/SearchableSelect'
-import { COUNTRY_OPTIONS, PROPERTY_CITY_OPTIONS } from '@/shared/constants/domain/cities'
+import PropertyCityField from '@/pages/crm/Imoveis/components/form/PropertyCityField'
 import PropertyNeighborhoodField from '@/pages/crm/Imoveis/components/form/PropertyNeighborhoodField'
 import PropertyLocationDetailSection from '@/pages/crm/Imoveis/Scheda/components/sections/PropertyLocationDetailSection'
 import { usePropertyLocationDetailForm } from '@/pages/crm/Imoveis/Scheda/hooks/forms/usePropertyLocationDetailForm'
@@ -32,47 +30,7 @@ function PropertyLocationTab({ form, onSubmit, propertyId }: PropertyLocationTab
   return (
     <form id="property-tab-form-localizzazione" noValidate onSubmit={handleSubmit} className="flex h-full min-h-0 flex-col">
       <div className="grid flex-1 min-h-0 content-start gap-4 overflow-y-auto p-1 pb-16 sm:grid-cols-2">
-        <ControlledSelectField
-          id="property-field-country"
-          control={control}
-          name="country"
-          siteField="country"
-          label={t('locationTab.countryLabel')}
-          options={COUNTRY_OPTIONS}
-          placeholder={t('locationTab.countryPlaceholder')}
-          error={errors.country?.message}
-        />
-
-        <div id="property-field-city">
-          <Controller
-            control={control}
-            name="city"
-            render={({ field }) => {
-              // A lista fixa só cobre os comuni "atendidos"; imóveis fora
-              // dela (importados, zona vesuviana) ficavam com o campo
-              // mostrando vazio mesmo tendo cidade salva no banco.
-              const options =
-                field.value && !PROPERTY_CITY_OPTIONS.some((option) => option.value === field.value)
-                  ? [{ value: field.value, label: field.value }, ...PROPERTY_CITY_OPTIONS]
-                  : PROPERTY_CITY_OPTIONS
-
-              return (
-                <SearchableSelect
-                  label={t('locationTab.cityLabel')}
-                  required
-                  siteField="city"
-                  value={field.value}
-                  onValueChange={field.onChange}
-                  options={options}
-                  creatable
-                  onCreate={field.onChange}
-                  placeholder={t('locationTab.cityPlaceholder')}
-                  error={errors.city?.message}
-                />
-              )
-            }}
-          />
-        </div>
+        <PropertyCityField form={form} />
 
         <FormFieldWrapper id="property-field-region" siteField="region" label={t('locationTab.regionLabel')} error={errors.region?.message}>
           <ControlledInput control={control} name="region" placeholder={t('locationTab.regionPlaceholder')} />

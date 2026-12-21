@@ -9,6 +9,8 @@ import { Textarea } from '@/components/ui/form/textarea'
 import { Checkbox } from '@/components/ui/form/checkbox'
 import { Label } from '@/components/ui/form/label'
 import TurnstileWidget from '@/components/feedback/TurnstileWidget'
+import ControlledSelectField from '@/components/form/ControlledSelectField'
+import { useCities } from '@/pages/Site/hooks/useSiteData'
 import { useRichiesteForm } from '@/pages/Site/info/Richieste/hooks/useRichiesteForm'
 
 function Richieste() {
@@ -17,6 +19,8 @@ function Richieste() {
   const { register, control, formState } = form
   const { errors } = formState
   const requestType = useWatch({ control, name: 'requestType' })
+  const { data: cities } = useCities()
+  const cityOptions = (cities ?? []).map((city) => ({ value: city.id ?? '', label: city.name ?? '' }))
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-12">
@@ -58,13 +62,13 @@ function Richieste() {
           />
         </div>
 
-        <div>
-          <Label htmlFor="desiredCity">{t('richieste.desiredCityLabel')}</Label>
-          <Input id="desiredCity" {...register('desiredCity')} />
-          {errors.desiredCity && (
-            <p className="mt-1 text-sm text-destructive">{errors.desiredCity.message}</p>
-          )}
-        </div>
+        <ControlledSelectField
+          id="desiredCityId"
+          control={control}
+          name="desiredCityId"
+          label={t('richieste.desiredCityLabel')}
+          options={cityOptions}
+        />
 
         {requestType === 'search' && (
           <div>

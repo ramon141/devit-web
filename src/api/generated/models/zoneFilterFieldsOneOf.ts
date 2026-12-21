@@ -9,9 +9,9 @@
 export type ZoneFilterFieldsOneOf = {
   id?: boolean;
   name?: boolean;
-  city?: boolean;
   region?: boolean;
   active?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
+  cityId?: boolean;
 };

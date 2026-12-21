@@ -2,6 +2,7 @@ import { ImageIcon, MapPinIcon } from 'lucide-react'
 import type { Attachment, PropertyPhoto, PropertyWithRelations } from '@/api/generated/models'
 import PropertyCardHeader from '@/pages/crm/Imoveis/components/list/PropertyCard/components/PropertyCardHeader'
 import PropertyCardFooter from '@/pages/crm/Imoveis/components/list/PropertyCard/components/PropertyCardFooter'
+import { getAddressCityName } from '@/shared/constants/domain/cities'
 
 type PropertyCardBodyProps = {
   property: PropertyWithRelations
@@ -45,7 +46,7 @@ function PropertyCardBody({ property }: PropertyCardBodyProps) {
 
         <p className="flex items-center gap-1 text-sm text-muted-foreground">
           <MapPinIcon className="size-3.5 shrink-0" />
-          {property.address?.city ?? '—'}
+          {getAddressCityName(property.address) || '—'}
           {region ? ` (${region})` : ''}
         </p>
 

@@ -142,6 +142,7 @@ export function createPropertySchema(t: TFunction<'imoveis'>) {
     complement: z.string().optional(),
     neighborhoodId: z.string().optional(),
     city: z.string().trim().min(1, t('options.validation.city')),
+    cityId: z.string().optional(),
     region: z.string().optional(),
     postalCode: z
       .string()

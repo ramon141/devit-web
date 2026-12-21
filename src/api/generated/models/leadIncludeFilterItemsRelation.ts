@@ -17,4 +17,5 @@ export const LeadIncludeFilterItemsRelation = {
   leadProperties: 'leadProperties',
   purchaseProposals: 'purchaseProposals',
   leadNeighborhoods: 'leadNeighborhoods',
+  leadCities: 'leadCities',
 } as const;

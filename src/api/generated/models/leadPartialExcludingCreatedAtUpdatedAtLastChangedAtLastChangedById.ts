@@ -150,11 +150,6 @@ export interface LeadPartialExcludingCreatedAtUpdatedAtLastChangedAtLastChangedB
   /** @nullable */
   requestType?: LeadPartialExcludingCreatedAtUpdatedAtLastChangedAtLastChangedByIdRequestType;
   /**
-   * @maxLength 120
-   * @nullable
-   */
-  desiredCity?: string | null;
-  /**
    * @minimum 0
    * @maximum 999999999999
    * @nullable

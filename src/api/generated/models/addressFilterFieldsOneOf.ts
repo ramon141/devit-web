@@ -12,10 +12,10 @@ export type AddressFilterFieldsOneOf = {
   street?: boolean;
   number?: boolean;
   complement?: boolean;
-  city?: boolean;
   region?: boolean;
   postalCode?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
   neighborhoodId?: boolean;
+  cityId?: boolean;
 };

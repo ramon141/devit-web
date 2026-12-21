@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { keepPreviousData } from '@tanstack/react-query'
 import {
+  usePublicCityControllerFind,
   usePublicHomeVideoControllerCurrent,
   usePublicPropertyControllerFacets,
   usePublicPropertyControllerFind,
@@ -33,6 +34,10 @@ export function useProperty(slug: string) {
   return usePublicPropertyControllerFindById(slug, { query: { retry: false } })
 }
 
+export function useCities() {
+  return usePublicCityControllerFind(STABLE_DATA)
+}
+
 export function useZones() {
   return usePublicZoneControllerFind(STABLE_DATA)
 }
@@ -54,7 +59,7 @@ export function useRelatedProperties(detail: SiteDetail | undefined) {
   const purpose = detail?.purpose === 'rent' ? 'rent' : 'sale'
 
   const { data, isSuccess } = usePublicPropertyControllerFind(
-    { purpose, zone, city: zone ? undefined : detail?.address?.city, limit: 4 },
+    { purpose, zone, cityId: zone ? undefined : (detail?.address?.cityId ?? undefined), limit: 4 },
     { query: { enabled: !!detail } }
   )
 

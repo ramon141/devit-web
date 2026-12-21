@@ -2,21 +2,21 @@ import dayjs from 'dayjs'
 import { Link } from 'react-router'
 import { useSiteDict } from '@/shared/lib/site/dict'
 import { SITE_PATHS } from '@/shared/lib/site/paths'
-import type { SiteZone } from '@/shared/lib/site/types'
-import { useZones } from '@/pages/Site/hooks/useSiteData'
+import type { SiteCity } from '@/shared/lib/site/types'
+import { useCities } from '@/pages/Site/hooks/useSiteData'
 
 const HEADING = 'mb-4 font-site-mono text-[0.7rem] uppercase tracking-[0.16em] text-site-accent'
 const LINK = 'text-site-cream/75 transition-colors hover:text-site-accent'
 
-function ZoneColumn({ zones, title }: { zones: SiteZone[]; title: string }) {
+function CityColumn({ cities, title }: { cities: SiteCity[]; title: string }) {
   return (
     <nav aria-label={title} className="min-w-0">
       <h2 className={HEADING}>{title}</h2>
       <ul className="space-y-2 text-sm">
-        {zones.map((zone) => (
-          <li key={zone.slug} className="min-w-0">
-            <Link to={SITE_PATHS.zone(zone.slug ?? '')} className={`${LINK} block truncate`}>
-              {zone.name}
+        {cities.map((city) => (
+          <li key={city.slug} className="min-w-0">
+            <Link to={SITE_PATHS.zone(city.slug ?? '')} className={`${LINK} block truncate`}>
+              {city.name}
             </Link>
           </li>
         ))}
@@ -27,7 +27,7 @@ function ZoneColumn({ zones, title }: { zones: SiteZone[]; title: string }) {
 
 function SiteFooter() {
   const { dict } = useSiteDict()
-  const { data: zones } = useZones()
+  const { data: cities } = useCities()
 
   const moreLinks = [
     { href: SITE_PATHS.requests, label: dict.footer.requests },
@@ -56,7 +56,7 @@ function SiteFooter() {
           </p>
         </div>
 
-        <ZoneColumn zones={zones ?? []} title={dict.footer.zones} />
+        <CityColumn cities={cities ?? []} title={dict.footer.zones} />
       </div>
 
       <div className="border-t border-site-line-dark">

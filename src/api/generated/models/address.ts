@@ -29,12 +29,6 @@ export interface Address {
    */
   complement?: string | null;
   /**
-   * @minLength 1
-   * @maxLength 120
-   * @pattern \S
-   */
-  city: string;
-  /**
    * @maxLength 120
    * @nullable
    */
@@ -49,4 +43,6 @@ export interface Address {
   updatedAt: string;
   /** @nullable */
   neighborhoodId?: string | null;
+  /** @nullable */
+  cityId?: string | null;
 }
