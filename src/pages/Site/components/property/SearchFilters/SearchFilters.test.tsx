@@ -51,14 +51,14 @@ describe('Busca do site: cidade e zona', () => {
     expect(screen.getByRole('option', { name: 'Portici (18)' })).toBeInTheDocument()
   })
 
-  it('a zona lista os bairros, inclusive os sem imóveis', async () => {
+  it('a zona lista só os bairros com imóveis', async () => {
     mockLocations()
 
     renderWithProviders(<SearchFilters current={EMPTY_FILTERS} />)
     await openSelect('zone')
 
     expect(await screen.findByRole('option', { name: 'Chiaia (3)' })).toBeInTheDocument()
-    expect(screen.getByRole('option', { name: 'Vomero (0)' })).toBeInTheDocument()
+    expect(screen.queryByRole('option', { name: 'Vomero (0)' })).not.toBeInTheDocument()
   })
 
   it('com uma cidade sem bairros escolhida, a lista de zonas fica vazia', async () => {

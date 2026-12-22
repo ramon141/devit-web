@@ -78,6 +78,9 @@ function SelectField({
             </SelectValue>
           </SelectTrigger>
           <SelectContent alignItemWithTrigger={false}>
+            {options.length === 0 && (
+              <p className="px-2 py-1.5 text-sm text-muted-foreground">{t('selectField.empty')}</p>
+            )}
             {options.map((option) => (
               <SelectItem key={option.value} value={option.value}>
                 <OptionLabel option={option} />

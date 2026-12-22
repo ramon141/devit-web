@@ -91,7 +91,8 @@
     "updatedAtAsc": "Ultima modifica (meno recenti)"
   },
   "selectField": {
-    "placeholder": "Seleziona"
+    "placeholder": "Seleziona",
+    "empty": "Nessuna opzione disponibile"
   },
   "dateRangePicker": {
     "placeholder": "Dal – Al",

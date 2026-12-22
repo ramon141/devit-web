@@ -38,8 +38,14 @@ export function useCities() {
   return usePublicCityControllerFind(STABLE_DATA)
 }
 
+// O site só mostra zonas que têm imóvel publicado
 export function useZones() {
-  return usePublicZoneControllerFind(STABLE_DATA)
+  return usePublicZoneControllerFind({
+    query: {
+      ...STABLE_DATA.query,
+      select: (zones) => zones.filter((zone) => (zone.propertiesCount ?? 0) > 0),
+    },
+  })
 }
 
 // Vídeo da abertura configurado no gestionale (null = usar o vídeo padrão)
