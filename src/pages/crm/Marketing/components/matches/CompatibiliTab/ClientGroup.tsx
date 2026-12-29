@@ -5,6 +5,7 @@ import type { MatchGroup } from '@/pages/crm/Marketing/hooks/matches/useCompatib
 import AddLeadContact from '@/pages/crm/Marketing/components/matches/AddLeadContact'
 import ClientGroupHeader from './ClientGroupHeader'
 import ClientMatches from './ClientMatches'
+import MatchScore from './MatchScore'
 
 type ClientGroupProps = {
   group: MatchGroup
@@ -20,6 +21,7 @@ function ClientGroup(props: ClientGroupProps) {
   const [isOpen, setIsOpen] = useState(false)
   const count = group.items.filter((match) => selected.includes(match.id ?? '')).length
   const total = group.items.length
+  const best = group.items[0]
 
   return (
     <div
@@ -39,8 +41,15 @@ function ClientGroup(props: ClientGroupProps) {
           name={group.name}
           onClick={() => setIsOpen((current) => !current)}
         />
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 pb-3">
+        {best?.matchTotal != null && (
+          <MatchScore score={best.matchScore ?? 0} total={best.matchTotal} />
+        )}
+
         {!reachable && (
-          <div className="flex basis-full justify-end sm:basis-auto">
+          <div className="ml-auto">
             <AddLeadContact leadId={group.leadId} isEmail={isEmail} />
           </div>
         )}

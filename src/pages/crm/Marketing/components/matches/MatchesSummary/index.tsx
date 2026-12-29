@@ -1,7 +1,7 @@
 import { HomeIcon, TriangleAlertIcon, UsersIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import StatTiles, { type StatTile } from '@/pages/crm/Marketing/components/StatTiles'
-import type { MatchGroup } from '@/pages/crm/Marketing/hooks/matches/useCompatibleMatches'
+import { MAX_MATCHES, type MatchGroup } from '@/pages/crm/Marketing/hooks/matches/useCompatibleMatches'
 import type { useMatchSelection } from '@/pages/crm/Marketing/hooks/matches/useMatchSelection'
 
 interface MatchesSummaryProps {
@@ -25,7 +25,7 @@ function MatchesSummary({ groups, isLoading, isEmail, isReachable }: MatchesSumm
     },
     {
       label: t('matches.summary.matches'),
-      value: matches,
+      value: matches >= MAX_MATCHES ? `${matches}+` : matches,
       icon: HomeIcon,
       tone: 'bg-emerald-100 text-emerald-700',
     },

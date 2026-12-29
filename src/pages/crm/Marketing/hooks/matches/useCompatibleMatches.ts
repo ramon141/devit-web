@@ -1,7 +1,7 @@
 import { useLeadPropertyControllerFind } from '@/api/generated/api'
 import { LeadPropertyContactStatus, type LeadPropertyWithRelations } from '@/api/generated/models'
 
-const MAX_MATCHES = 200
+export const MAX_MATCHES = 200
 const MAX_PER_LEAD = 10 // imóveis exibidos por cliente
 
 export type MatchGroup = {

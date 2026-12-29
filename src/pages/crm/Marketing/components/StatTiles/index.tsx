@@ -21,24 +21,26 @@ function StatTiles({ stats, isLoading, className }: StatTilesProps) {
     <div className={cn('grid gap-4', className)}>
       {stats.map((stat) => (
         <Card key={stat.label}>
-          <CardContent className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
-            <span
-              className={cn(
-                'flex size-11 shrink-0 items-center justify-center rounded-xl',
-                stat.tone
-              )}
-            >
-              <stat.icon className="size-5" />
-            </span>
+          <CardContent className="@container">
+            <div className="flex flex-col items-start gap-2 @[11rem]:flex-row @[11rem]:items-center @[11rem]:gap-3">
+              <span
+                className={cn(
+                  'flex size-11 shrink-0 items-center justify-center rounded-xl',
+                  stat.tone
+                )}
+              >
+                <stat.icon className="size-5" />
+              </span>
 
-            <div className="min-w-0">
-              <p className="break-words text-xs leading-tight text-muted-foreground">{stat.label}</p>
+              <div className="min-w-0">
+                <p className="break-words text-xs leading-tight text-muted-foreground">{stat.label}</p>
 
-              {isLoading ? (
-                <Skeleton className="h-7 w-12" />
-              ) : (
-                <p className="text-2xl font-semibold">{stat.value}</p>
-              )}
+                {isLoading ? (
+                  <Skeleton className="h-7 w-12" />
+                ) : (
+                  <p className="text-2xl font-semibold">{stat.value}</p>
+                )}
+              </div>
             </div>
           </CardContent>
         </Card>

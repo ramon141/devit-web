@@ -391,7 +391,7 @@ body {
   }
 
   .devit-calendar .fc .fc-timegrid .fc-col-header-cell-cushion,
-  .devit-calendar .fc .fc-timegrid-event {
+  .devit-calendar .fc .fc-timegrid .fc-timegrid-event {
     padding-inline: 1px;
     font-size: 0.625rem;
   }

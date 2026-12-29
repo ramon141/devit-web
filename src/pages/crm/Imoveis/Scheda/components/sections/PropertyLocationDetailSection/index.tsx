@@ -107,7 +107,7 @@ function PropertyLocationDetailSection({ form }: PropertyLocationDetailSectionPr
         </FormFieldWrapper>
       </div>
 
-      <div className="flex flex-wrap items-center gap-4 @sm:col-span-2">
+      <div className="grid grid-cols-1 gap-2 @xs:grid-cols-2 @sm:col-span-2">
         <Controller control={control} name="hasElevator" render={({ field }) => (
           <label className={toggleBoxClass}>
             <Switch checked={field.value} onCheckedChange={field.onChange} />
