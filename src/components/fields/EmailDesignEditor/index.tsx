@@ -19,21 +19,24 @@ function EmailDesignEditor({ editorRef, design }: EmailDesignEditorProps) {
   const { translations, draftRef } = useEditorTranslations(editorRef)
 
   return (
-    <div className="relative">
-      <EmailEditor
-        ref={editorRef}
-        minHeight={EDITOR_MIN_HEIGHT}
-        options={{ translations, customCSS: EDITOR_CUSTOM_CSS }}
-        onReady={() => loadEmailDesign(editorRef, draftRef.current ?? design)}
-      />
+    <div className="overflow-x-auto">
+      {/* Em tela estreita o editor mantém largura utilizável e rola na horizontal */}
+      <div className="relative min-w-[720px] lg:min-w-0">
+        <EmailEditor
+          ref={editorRef}
+          minHeight={EDITOR_MIN_HEIGHT}
+          options={{ translations, customCSS: EDITOR_CUSTOM_CSS }}
+          onReady={() => loadEmailDesign(editorRef, draftRef.current ?? design)}
+        />
 
-      {/* O editor roda em iframe de outro domínio, então o customCSS acima só vale
-          com projeto Unlayer pago: essa faixa cobre o rodapé de marca do painel */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute bottom-0 right-0"
-        style={{ width: BRANDING_WIDTH, height: BRANDING_HEIGHT, background: BRANDING_BACKGROUND }}
-      />
+        {/* O editor roda em iframe de outro domínio, então o customCSS acima só vale
+            com projeto Unlayer pago: essa faixa cobre o rodapé de marca do painel */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute bottom-0 right-0"
+          style={{ width: BRANDING_WIDTH, height: BRANDING_HEIGHT, background: BRANDING_BACKGROUND }}
+        />
+      </div>
     </div>
   )
 }

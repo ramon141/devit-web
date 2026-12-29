@@ -1,4 +1,4 @@
-import { XIcon } from 'lucide-react'
+import { XIcon, type LucideIcon } from 'lucide-react'
 import { cn } from '@/shared/lib/utils'
 import { useTranslation } from 'react-i18next'
 import {
@@ -16,9 +16,22 @@ export type SelectFieldOption = {
   dotClassName?: string
   // Cor CSS da bolinha (ex.: cor do corretor), alternativa ao dotClassName
   color?: string
+  // Ícone mostrado antes do texto (opcional)
+  icon?: LucideIcon
 }
 
 function OptionLabel({ option }: { option: SelectFieldOption }) {
+  const Icon = option.icon
+
+  if (Icon) {
+    return (
+      <span className="flex items-center gap-2">
+        <Icon className="size-4 shrink-0" />
+        {option.label}
+      </span>
+    )
+  }
+
   if (!option.dotClassName && !option.color) return <>{option.label}</>
 
   return (

@@ -19,7 +19,7 @@ function PropertyCardAside({ property }: PropertyCardAsideProps) {
 
   return (
     <div
-      className="flex shrink-0 items-center justify-between gap-3 border-t border-border pt-3
+      className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border pt-3
         @3xl:w-44 @3xl:flex-col @3xl:items-end @3xl:border-t-0 @3xl:pt-0"
     >
       <div className="@3xl:text-right">
@@ -32,7 +32,7 @@ function PropertyCardAside({ property }: PropertyCardAsideProps) {
         )}
       </div>
 
-      <div className="flex items-center gap-0.5">
+      <div className="ml-auto flex items-center gap-0.5">
         <Tooltip>
           <TooltipTrigger
             render={

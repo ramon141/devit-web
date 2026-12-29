@@ -42,7 +42,7 @@ function PropertyFiltersPriceRangeToggle({
         id="proprieta-advanced-filters-btn"
         type="button"
         variant="secondary"
-        className="h-10 gap-1.5"
+        className="h-10 gap-1.5 px-2 max-sm:text-xs"
         onClick={onToggleAdvanced}
       >
         <SlidersHorizontalIcon className="size-4" />

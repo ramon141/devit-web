@@ -28,8 +28,8 @@ function PropertySummaryItem({ property, date, dateLabel, action }: PropertySumm
   const typology = [property.categoryName, purposeLabel].filter(Boolean).join(' · ')
 
   return (
-    <DashboardListItem>
-      <div className="min-w-0">
+    <DashboardListItem accentClassName="flex-wrap">
+      <div className="min-w-40 flex-1">
         <p className="truncate text-sm font-medium">{property.code}</p>
 
         {typology && <p className="truncate text-xs">{typology}</p>}

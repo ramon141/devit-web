@@ -39,7 +39,7 @@ function Profilo() {
       <TourFab onClick={startTour} />
 
       {user && (
-        <form noValidate onSubmit={onSubmit} className="grid gap-4">
+        <form noValidate onSubmit={onSubmit} className="grid gap-4 max-lg:rounded-xl max-lg:bg-card max-lg:p-4">
           <div id="profilo-form-fields">
             <UserFormFields
               key={user.id}

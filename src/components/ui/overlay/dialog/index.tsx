@@ -72,7 +72,7 @@ function DialogContent({
       >
         <div
           aria-hidden
-          className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-muted-foreground/30 sm:hidden"
+          className="mx-auto mt-2 mb-6 h-1 w-10 shrink-0 rounded-full bg-muted-foreground/30 sm:hidden"
         />
 
         <div className="grid min-h-0 gap-4 overflow-y-auto p-4">{children}</div>

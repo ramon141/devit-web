@@ -108,7 +108,7 @@
       "title": "Renovar contrato",
       "newEndDateLabel": "Nova data de término",
       "newAmountLabel": "Novo valor do aluguel",
-      "newAmountPlaceholder": "Deixe em branco para manter o valor atual",
+      "newAmountPlaceholder": "Vazio mantém o valor atual",
       "noteLabel": "Observação",
       "submitLabel": "Renovar",
       "newEndDateRequired": "Informe a nova data de término",

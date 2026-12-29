@@ -16,7 +16,7 @@ type PropertyFeaturesSectionProps = {
 
 // A última linha da grade nunca fica com buraco: o último item ocupa as colunas que sobram
 function getLastItemSpan(total: number) {
-  const mobile = total % 2 === 1 ? 'col-span-2' : 'col-span-1'
+  const mobile = total % 2 === 1 ? '@xs:col-span-2' : '@xs:col-span-1'
   const desktop = ['@lg:col-span-1', '@lg:col-span-3', '@lg:col-span-2'][total % 3]
 
   return `${mobile} ${desktop}`
@@ -31,7 +31,7 @@ function PropertyFeaturesSection({ propertyId, category, title, options }: Prope
         {title}
         <SiteFieldBadge siteField="features" />
       </p>
-      <div className="grid grid-cols-2 gap-2 @lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2 @xs:grid-cols-2 @lg:grid-cols-3">
         {options.map((option, index) => (
           <label
             key={option.key}

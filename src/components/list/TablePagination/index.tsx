@@ -47,7 +47,11 @@ function getPageItems(page: number, totalPages: number): PageItem[] {
   ]
 }
 
-const baseButton = 'h-9 min-w-9 rounded-xl border border-border px-2 font-normal text-foreground'
+// no celular os botões encolhem para os 9 caberem em uma linha
+const baseButton = [
+  'h-9 min-w-9 rounded-xl border border-border px-2 font-normal text-foreground',
+  'max-sm:min-w-7 max-sm:rounded-lg max-sm:px-1',
+].join(' ')
 
 // Paginação simples baseada em skip/limit (padrão loopback do devit-api)
 function TablePagination({
@@ -65,7 +69,7 @@ function TablePagination({
         {t('tablePagination.summary', { page, totalPages, count: totalItems })}
       </span>
 
-      <div className="flex items-center gap-1">
+      <div className="flex max-w-full flex-wrap items-center gap-1 max-sm:gap-0.5">
         <Button
           variant="ghost"
           aria-label={t('tablePagination.previous')}
@@ -93,7 +97,7 @@ function TablePagination({
               {item}
             </Button>
           ) : (
-            <span key={item} className="px-1">
+            <span key={item} className="px-1 max-sm:px-0">
               ...
             </span>
           ),

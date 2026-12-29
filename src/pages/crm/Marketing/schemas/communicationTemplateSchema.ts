@@ -2,6 +2,7 @@ import { z } from 'zod'
 import type { TFunction } from 'i18next'
 import { CommunicationTemplateChannel } from '@/api/generated/models/communicationTemplateChannel'
 import { CommunicationTemplateCategory } from '@/api/generated/models/communicationTemplateCategory'
+import { CHANNEL_ICONS } from '@/pages/crm/Marketing/utils/channelTones'
 
 function isBlankHtml(value: string) {
   return value.replace(/<[^>]*>/g, '').trim().length === 0
@@ -46,6 +47,7 @@ export function getTemplateChannelOptions(t: TFunction<'marketing'>) {
   return Object.values(CommunicationTemplateChannel).map(value => ({
     value,
     label: t(`templateChannelOptions.${value}`),
+    icon: CHANNEL_ICONS[value],
   }))
 }
 

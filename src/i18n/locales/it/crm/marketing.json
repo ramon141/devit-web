@@ -241,7 +241,7 @@
     }
   },
   "hints": {
-    "whatsappPrefix": "I numeri senza prefisso 55 ricevono il 55 in automatico (standard brasiliano): verifica i numeri italiani."
+    "whatsappPrefix": "I numeri senza prefisso internazionale vengono inviati come italiani (+39). Per altri Paesi, inserisci il numero iniziando con +."
   },
   "leadGroup": {
     "description": "Filtra per quartiere e via, controlla l'elenco e aggiungi il gruppo ai destinatari.",

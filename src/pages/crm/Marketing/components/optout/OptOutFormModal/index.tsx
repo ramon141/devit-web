@@ -9,6 +9,7 @@ import SelectField from '@/components/fields/SelectField'
 import FormFieldWrapper from '@/components/form/FormFieldWrapper'
 import { usePersonSearchOptions } from '@/shared/hooks/search/usePersonSearchOptions'
 import { useOptOutActions } from '@/pages/crm/Marketing/hooks/optout/useOptOutActions'
+import { CHANNEL_ICONS } from '@/pages/crm/Marketing/utils/channelTones'
 
 type OptOutFormModalProps = {
   open: boolean
@@ -29,6 +30,7 @@ function OptOutFormModal({ open, onOpenChange }: OptOutFormModalProps) {
   const channelOptions = Object.values(CommunicationOptOutChannel).map((value) => ({
     value,
     label: t(`templateChannelOptions.${value}`),
+    icon: CHANNEL_ICONS[value],
   }))
 
   function reset() {

@@ -1,7 +1,6 @@
-import { MailIcon, MessageCircleIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { CommunicationTemplateChannel } from '@/api/generated/models/communicationTemplateChannel'
-import { CHANNEL_TONES } from '@/pages/crm/Marketing/utils/channelTones'
+import { CHANNEL_ICONS, CHANNEL_TONES } from '@/pages/crm/Marketing/utils/channelTones'
 import { cn } from '@/shared/lib/utils'
 
 interface ChannelBadgeProps {
@@ -10,8 +9,7 @@ interface ChannelBadgeProps {
 
 function ChannelBadge({ channel }: ChannelBadgeProps) {
   const { t } = useTranslation('marketing')
-  const isEmail = channel === CommunicationTemplateChannel.email
-  const Icon = isEmail ? MailIcon : MessageCircleIcon
+  const Icon = CHANNEL_ICONS[channel]
 
   return (
     <span

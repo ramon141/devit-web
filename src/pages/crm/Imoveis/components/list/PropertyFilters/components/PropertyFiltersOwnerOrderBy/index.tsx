@@ -34,7 +34,7 @@ function PropertyFiltersOwnerOrderBy({ filters, update }: PropertyFiltersOwnerOr
         </FormFieldWrapper>
       </div>
 
-      <FormFieldWrapper label={t('filters.orderByLabel')}>
+      <FormFieldWrapper className="@max-lg:col-span-2" label={t('filters.orderByLabel')}>
         <SelectField
           value={filters.orderBy}
           onValueChange={(value) => update({ orderBy: value as PropertyFiltersValues['orderBy'] })}

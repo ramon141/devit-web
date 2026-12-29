@@ -31,7 +31,7 @@ function Richieste() {
       </p>
 
       <form noValidate key={formKey} onSubmit={onSubmit} className="mt-8 space-y-5">
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Controller
             control={control}
             name="requestType"

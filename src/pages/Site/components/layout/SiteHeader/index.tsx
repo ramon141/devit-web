@@ -52,10 +52,10 @@ function SiteHeader() {
       {/* navegação em telas pequenas: rolagem horizontal */}
       <nav
         aria-label={dict.nav.menu}
-        className="container-devit flex gap-5 overflow-x-auto border-t border-site-line py-2.5 xl:hidden"
+        className="container-devit flex justify-between gap-2 overflow-x-auto border-t border-site-line py-2.5 sm:justify-start sm:gap-5 xl:hidden"
       >
         {links.map((link) => (
-          <Link key={link.href} to={link.href} className="whitespace-nowrap text-sm text-site-ink-soft">
+          <Link key={link.href} to={link.href} className="whitespace-nowrap text-[0.8rem] text-site-ink-soft sm:text-sm">
             {link.label}
           </Link>
         ))}

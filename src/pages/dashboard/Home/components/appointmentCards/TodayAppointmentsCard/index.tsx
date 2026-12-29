@@ -50,8 +50,8 @@ function TodayAppointmentsCard({ appointments, isLoading }: TodayAppointmentsCar
             </div>
 
             <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <div className="flex items-start justify-between gap-2">
-                <p className="truncate text-sm font-medium">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <p className="min-w-0 break-words text-sm font-medium sm:truncate">
                   {appointment.place ?? appointment.title}
                 </p>
 
@@ -69,20 +69,20 @@ function TodayAppointmentsCard({ appointments, isLoading }: TodayAppointmentsCar
                 )}
               </div>
 
-              <p className="truncate text-xs text-muted-foreground">
+              <p className="break-words text-xs text-muted-foreground sm:truncate">
                 {t('todayAppointmentsCard.type', {
                   type: getOptionLabel(typeOptions, appointment.type),
                 })}
               </p>
 
               {appointment.personName && (
-                <p className="truncate text-xs text-muted-foreground">
+                <p className="break-words text-xs text-muted-foreground sm:truncate">
                   {[appointment.personName, appointment.personPhone].filter(Boolean).join(' · ')}
                 </p>
               )}
 
               {appointment.propertyCodes && appointment.propertyCodes.length > 0 && (
-                <p className="truncate text-xs text-muted-foreground">
+                <p className="break-words text-xs text-muted-foreground sm:truncate">
                   {t('todayAppointmentsCard.propertyCodes', {
                     codes: appointment.propertyCodes.join(', '),
                   })}

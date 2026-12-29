@@ -1,4 +1,4 @@
-import { toggleBoxEndClass } from '@/shared/lib/toggleBox'
+import { toggleBoxClass } from '@/shared/lib/toggleBox'
 import { Controller } from 'react-hook-form'
 import FieldHint from '@/components/form/FieldHint'
 import { useTranslation } from 'react-i18next'
@@ -58,7 +58,7 @@ function TemplateFormModal({ open, onOpenChange, template }: TemplateFormModalPr
               <SelectField value={field.value} onValueChange={field.onChange} options={getTemplateChannelOptions(t)} />
 
               {field.value === CommunicationTemplateChannel.whatsapp && (
-                <FieldHint warning>{t('hints.whatsappPrefix')}</FieldHint>
+                <FieldHint>{t('hints.whatsappPrefix')}</FieldHint>
               )}
             </FormFieldWrapper>
           )}
@@ -78,6 +78,17 @@ function TemplateFormModal({ open, onOpenChange, template }: TemplateFormModalPr
           <Input {...register('subject')} placeholder={t('templateFormModal.subjectPlaceholder')} />
         </FormFieldWrapper>
 
+        <Controller
+          control={control}
+          name="active"
+          render={({ field }) => (
+            <label className={`${toggleBoxClass} sm:col-span-2`}>
+              <Switch checked={field.value} onCheckedChange={field.onChange} />
+              {t('templateFormModal.activeLabel')}
+            </label>
+          )}
+        />
+
         <div className="sm:col-span-2">
           <FormFieldWrapper label={t('templateFormModal.bodyLabel')} required error={errors.body?.message}>
             {isEmail ? (
@@ -87,17 +98,6 @@ function TemplateFormModal({ open, onOpenChange, template }: TemplateFormModalPr
             )}
           </FormFieldWrapper>
         </div>
-
-        <Controller
-          control={control}
-          name="active"
-          render={({ field }) => (
-            <label className={toggleBoxEndClass}>
-              <Switch checked={field.value} onCheckedChange={field.onChange} />
-              {t('templateFormModal.activeLabel')}
-            </label>
-          )}
-        />
 
         <FormModalFooter onCancel={() => onOpenChange(false)} isSubmitting={isSubmitting} className="sm:col-span-2" />
       </form>

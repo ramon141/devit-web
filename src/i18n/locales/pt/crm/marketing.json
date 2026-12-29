@@ -241,7 +241,7 @@
     }
   },
   "hints": {
-    "whatsappPrefix": "Números sem o prefixo 55 recebem o 55 automaticamente (padrão brasileiro): confira números italianos."
+    "whatsappPrefix": "Números sem prefixo internacional são enviados como italianos (+39). Para outros países, cadastre o número começando com +."
   },
   "leadGroup": {
     "description": "Filtre por bairro e rua, confira a lista e adicione o grupo aos destinatários.",

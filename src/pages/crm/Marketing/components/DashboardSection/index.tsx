@@ -9,12 +9,12 @@ function DashboardSection() {
 
   return (
     <Tabs defaultValue="email" className="gap-4">
-      <TabsList>
-        <TabsTrigger value="email">
+      <TabsList className="max-w-full">
+        <TabsTrigger value="email" className="text-xs sm:text-sm">
           <MailIcon />
           {t('index.emailTab')}
         </TabsTrigger>
-        <TabsTrigger value="whatsapp">
+        <TabsTrigger value="whatsapp" className="text-xs sm:text-sm">
           <MessageCircleIcon />
           {t('index.whatsappTab')}
         </TabsTrigger>

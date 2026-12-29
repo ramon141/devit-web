@@ -3,7 +3,7 @@
     "pageTitle": "Immobili",
     "pageDescription": "Gestisci il portafoglio immobiliare dell'agenzia",
     "breadcrumb": "Immobili",
-    "searchPlaceholder": "Cerca per codice, titolo o descrizione...",
+    "searchPlaceholder": "Codice, titolo o descrizione...",
     "newLabel": "Nuovo immobile",
     "emptyCards": "Nessun immobile trovato.",
     "emptyMap": "Nessun immobile con coordinate impostate.",
@@ -54,7 +54,7 @@
     "onlyPrestige": "Solo prestigio",
     "onlyAuction": "Solo all'asta",
     "brokerLabel": "Agente responsabile",
-    "brokerPlaceholder": "Tutti gli agenti"
+    "brokerPlaceholder": "Tutti"
   },
   "card": {
     "new": "Nuovo",
@@ -452,8 +452,8 @@
       "title": "Ambienti e pertinenze",
       "roomTypePlaceholder": "Tipo ambiente",
       "quantityPlaceholder": "Quantità",
-      "widthPlaceholder": "Larghezza (m)",
-      "lengthPlaceholder": "Lunghezza (m)",
+      "widthPlaceholder": "Metri",
+      "lengthPlaceholder": "Metri",
       "equipmentPlaceholder": "Dotazioni",
       "add": "Aggiungi",
       "roomTypeLabel": "Tipo di ambiente",

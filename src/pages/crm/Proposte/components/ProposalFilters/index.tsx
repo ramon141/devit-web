@@ -66,22 +66,26 @@ function ProposalFilters({ filters, onChange }: ProposalFiltersProps) {
         />
       </FormFieldWrapper>
 
-      <BrokerCodeFilter
-        id="proposte-broker-filter"
-        value={filters.brokerCode}
-        onChange={(value) => update({ brokerCode: value })}
-      />
-
-      <FormFieldWrapper id="proposte-order-filter" label={tCommon('recordOrderBy.label')}>
-        <SelectField
-          value={filters.orderBy}
-          onValueChange={(value) => update({ orderBy: value as ProposalFiltersValues['orderBy'] })}
-          options={getRecordOrderOptions(tCommon)}
-          placeholder={tCommon('recordOrderBy.default')}
+      <div className="col-span-2 @xl:col-span-1">
+        <BrokerCodeFilter
+          id="proposte-broker-filter"
+          value={filters.brokerCode}
+          onChange={(value) => update({ brokerCode: value })}
         />
-      </FormFieldWrapper>
+      </div>
 
-      <div className="@xl:col-span-2 @4xl:col-span-1">
+      <div className="col-span-2 @xl:col-span-1">
+        <FormFieldWrapper id="proposte-order-filter" label={tCommon('recordOrderBy.label')}>
+          <SelectField
+            value={filters.orderBy}
+            onValueChange={(value) => update({ orderBy: value as ProposalFiltersValues['orderBy'] })}
+            options={getRecordOrderOptions(tCommon)}
+            placeholder={tCommon('recordOrderBy.default')}
+          />
+        </FormFieldWrapper>
+      </div>
+
+      <div className="col-span-2 @4xl:col-span-1">
         <DateRangeTextPicker
           id="proposte-date-filter"
           label={t('filters.proposalDateFromLabel')}

@@ -32,7 +32,7 @@ function StatTiles({ stats, isLoading, className }: StatTilesProps) {
             </span>
 
             <div className="min-w-0">
-              <p className="truncate text-xs text-muted-foreground">{stat.label}</p>
+              <p className="break-words text-xs leading-tight text-muted-foreground">{stat.label}</p>
 
               {isLoading ? (
                 <Skeleton className="h-7 w-12" />

@@ -3,7 +3,7 @@
     "pageTitle": "Imóveis",
     "pageDescription": "Gerencie o portfólio de imóveis da agência",
     "breadcrumb": "Imóveis",
-    "searchPlaceholder": "Buscar por código, título ou descrição...",
+    "searchPlaceholder": "Código, título ou descrição...",
     "newLabel": "Novo imóvel",
     "emptyCards": "Nenhum imóvel encontrado.",
     "emptyMap": "Nenhum imóvel com coordenadas definidas.",
@@ -54,7 +54,7 @@
     "onlyPrestige": "Só prestígio",
     "onlyAuction": "Só leilão",
     "brokerLabel": "Corretor responsável",
-    "brokerPlaceholder": "Todos os corretores"
+    "brokerPlaceholder": "Todos"
   },
   "card": {
     "new": "Novo",
@@ -452,8 +452,8 @@
       "title": "Ambientes e pertences",
       "roomTypePlaceholder": "Tipo de ambiente",
       "quantityPlaceholder": "Quantidade",
-      "widthPlaceholder": "Largura (m)",
-      "lengthPlaceholder": "Comprimento (m)",
+      "widthPlaceholder": "Metros",
+      "lengthPlaceholder": "Metros",
       "equipmentPlaceholder": "Equipamento",
       "add": "Adicionar",
       "roomTypeLabel": "Tipo de ambiente",

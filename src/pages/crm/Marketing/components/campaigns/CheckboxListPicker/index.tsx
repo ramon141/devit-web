@@ -62,8 +62,15 @@ function CheckboxListPicker({
               disabled={item.disabled}
               onCheckedChange={() => onToggle(item.id)}
             />
-            <span className="min-w-0 flex-1 truncate">{item.label}</span>
-            {item.sublabel && <span className="shrink-0 text-xs text-muted-foreground">{item.sublabel}</span>}
+            <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
+              <span className="min-w-0 flex-1 break-words leading-tight sm:truncate">{item.label}</span>
+
+              {item.sublabel && (
+                <span className="break-all text-xs text-muted-foreground sm:shrink-0">
+                  {item.sublabel}
+                </span>
+              )}
+            </span>
           </Label>
         ))}
       </div>

@@ -382,6 +382,15 @@ body {
   }
 }
 
+/* Celular: cabeçalho dos dias menor, para os sete caberem sem cortar */
+@container (max-width: 400px) {
+  .devit-calendar .fc .fc-col-header-cell-cushion,
+  .devit-calendar .fc .fc-daygrid-day-number {
+    padding-inline: 1px;
+    font-size: 0.75rem;
+  }
+}
+
 .devit-calendar .fc .fc-daygrid-day-frame,
 .devit-calendar .fc .fc-timegrid-slot {
   border-radius: 0;

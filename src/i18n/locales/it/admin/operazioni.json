@@ -108,7 +108,7 @@
       "title": "Proroga contratto",
       "newEndDateLabel": "Nuova data di fine",
       "newAmountLabel": "Nuovo valore dell'affitto",
-      "newAmountPlaceholder": "Lascia vuoto per mantenere il valore attuale",
+      "newAmountPlaceholder": "Vuoto: resta il valore attuale",
       "noteLabel": "Osservazione",
       "submitLabel": "Proroga",
       "newEndDateRequired": "Inserisci la nuova data di fine",

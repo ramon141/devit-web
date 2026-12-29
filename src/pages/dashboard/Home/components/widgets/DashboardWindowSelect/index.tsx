@@ -29,7 +29,7 @@ function DashboardWindowSelect({ value, onChange, allowAll }: DashboardWindowSel
   const options = allowAll ? [allOption, ...windowOptions] : windowOptions
 
   return (
-    <div className="w-full max-w-56">
+    <div className="w-full sm:max-w-56">
       <FormFieldWrapper label={t('dashboardWindow.label')}>
         <SelectField
           value={String(value)}

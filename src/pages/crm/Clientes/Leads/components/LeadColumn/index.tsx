@@ -21,7 +21,7 @@ function LeadColumn({ status, label, leads, onEdit, onDelete }: LeadColumnProps)
       ref={setNodeRef}
       id={`leads-column-${status}`}
       className={cn(
-        'grid min-w-64 grid-cols-1 content-start gap-3 rounded-xl bg-white p-3 transition-colors',
+        'grid min-w-64 max-sm:w-[calc(100vw-3.5rem)] grid-cols-1 content-start gap-3 rounded-xl bg-white p-3 transition-colors',
         isOver && 'bg-primary/5 outline-2 -outline-offset-2 outline-dashed outline-primary'
       )}
     >

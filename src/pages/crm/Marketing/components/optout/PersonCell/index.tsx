@@ -1,16 +1,12 @@
 import { Avatar, AvatarFallback } from '@/components/ui/display/avatar'
+import { getInitials } from '@/shared/utils/format/getInitials'
 
 interface PersonCellProps {
   name?: string
 }
 
 function PersonCell({ name }: PersonCellProps) {
-  const initials = (name ?? '')
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toUpperCase())
-    .join('')
+  const initials = name ? getInitials(name) : ''
 
   return (
     <span className="flex items-center gap-3">

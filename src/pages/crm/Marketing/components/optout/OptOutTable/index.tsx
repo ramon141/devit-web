@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/display/button'
 import ConfirmPopup from '@/components/feedback/ConfirmPopup'
 import DataTable, { type DataTableColumn } from '@/components/list/DataTable'
 import type { CommunicationOptOutWithRelations } from '@/api/generated/models'
-import { formatDate } from '@/shared/utils/format/formatDate'
+import { formatDateTime } from '@/shared/utils/format/formatDate'
 import ChannelBadge from '@/pages/crm/Marketing/components/ChannelBadge'
 import PersonCell from '@/pages/crm/Marketing/components/optout/PersonCell'
 import { useOptOutActions } from '@/pages/crm/Marketing/hooks/optout/useOptOutActions'
@@ -36,7 +36,7 @@ function OptOutTable({ optOuts, isLoading }: OptOutTableProps) {
       cell: (row) => <ChannelBadge channel={row.channel} />,
     },
     { header: t('optOutTable.reason'), cell: (row) => row.reason ?? '—' },
-    { header: t('optOutTable.date'), cell: (row) => formatDate(row.createdAt) },
+    { header: t('optOutTable.date'), cell: (row) => formatDateTime(row.createdAt) },
     {
       header: t('optOutTable.actions'),
       headerClassName: 'w-16 text-right',
