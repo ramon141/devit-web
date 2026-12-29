@@ -5,6 +5,8 @@
     "breadcrumb": "Imóveis",
     "searchPlaceholder": "Buscar por código, título...",
     "newLabel": "Novo imóvel",
+    "resultsCount_one": "{{count}} imóvel encontrado",
+    "resultsCount_other": "{{count}} imóveis encontrados",
     "emptyCards": "Nenhum imóvel encontrado.",
     "emptyMap": "Nenhum imóvel com coordenadas definidas.",
     "viewTable": "Ver em tabela",

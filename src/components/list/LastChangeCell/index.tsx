@@ -6,7 +6,7 @@ type LastChangeCellProps = {
   record: RecordDates
 }
 
-// Célula de tabela: data (DD/MM/YY) e, abaixo, o usuário (chip na cor dele) da última alteração
+// Célula de tabela: data e hora (DD/MM/YY HH:mm) e, abaixo, o usuário (chip na cor dele) da última alteração
 function LastChangeCell({ record }: LastChangeCellProps) {
   const author = record.lastChangedBy
 

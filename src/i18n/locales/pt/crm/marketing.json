@@ -181,6 +181,7 @@
     "empty": "Nenhum envio encontrado para esta campanha"
   },
   "sendCampaign": {
+    "missingFields": "Preencha antes de enviar: {{fields}}",
     "peopleTitle": "Pessoas",
     "footerSummary": "Destinatários: {{recipients}}, imóveis: {{properties}}",
     "recipientsTitle": "Destinatários",

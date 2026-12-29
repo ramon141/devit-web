@@ -11,7 +11,7 @@ type CampaignDetailDialogProps = {
   onClose: () => void
 }
 
-const MODAL_WIDTH_CLASS = 'w-full sm:max-w-[95vw] md:max-w-[1040px]'
+const MODAL_WIDTH_CLASS = 'w-full sm:max-w-[95vw] md:max-w-[min(1040px,95vw)]'
 
 function CampaignDetailDialog({ campaignId, onClose }: CampaignDetailDialogProps) {
   const { t } = useTranslation('marketing')

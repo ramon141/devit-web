@@ -12,7 +12,12 @@ function Shell() {
   const { header } = usePageHeader()
 
   return (
-    <ShellLayout isDesktop={isDesktop} title={header.title} description={header.description}>
+    <ShellLayout
+      isDesktop={isDesktop}
+      title={header.title}
+      description={header.description}
+      hideTitleBox={header.hideTitleBox}
+    >
       <Suspense fallback={<PageLoader />}>
         <Outlet />
       </Suspense>

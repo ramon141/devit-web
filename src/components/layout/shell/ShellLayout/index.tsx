@@ -11,12 +11,13 @@ type ShellLayoutProps = {
   isDesktop: boolean
   title: string
   description?: string
+  hideTitleBox?: boolean
   children: ReactNode
 }
 
 // Uma estrutura só para tela larga e estreita: se a árvore mudasse ao redimensionar,
 // a página seria remontada e o que foi digitado se perderia
-function ShellLayout({ isDesktop, title, description, children }: ShellLayoutProps) {
+function ShellLayout({ isDesktop, title, description, hideTitleBox, children }: ShellLayoutProps) {
   const { pathname } = useLocation()
 
   return (
@@ -37,7 +38,9 @@ function ShellLayout({ isDesktop, title, description, children }: ShellLayoutPro
                 : 'm-4 mb-[calc(1rem+env(safe-area-inset-bottom))] overflow-auto rounded-b-2xl pb-14',
             )}
           >
-            {isDesktop && <SectionTitleBox title={title} description={description} />}
+            {isDesktop && !hideTitleBox && (
+              <SectionTitleBox title={title} description={description} />
+            )}
 
             {children}
           </main>

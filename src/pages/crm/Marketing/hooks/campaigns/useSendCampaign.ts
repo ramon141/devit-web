@@ -1,10 +1,7 @@
 import { useRef, useState } from 'react'
 import type { EditorRef } from 'react-email-editor'
 import { useTranslation } from 'react-i18next'
-import { useQueryClient } from '@tanstack/react-query'
-import type { AxiosError } from 'axios'
 import {
-  getMarketingCampaignControllerListQueryKey,
   useCommunicationOptOutControllerFind,
   useCommunicationTemplateControllerFind,
   useLeadControllerFind,
@@ -13,10 +10,10 @@ import {
   usePropertyControllerFind,
 } from '@/api/generated/api'
 import { MarketingCampaignControllerSendBodyChannel } from '@/api/generated/models/marketingCampaignControllerSendBodyChannel'
+import { getMissingFields } from '@/pages/crm/Marketing/utils/getMissingFields'
+import { useSendFeedback } from '@/pages/crm/Marketing/hooks/campaigns/useSendFeedback'
 import { useSenderOffice } from '@/pages/crm/Marketing/hooks/campaigns/useSenderOffice'
 import { useDebouncedValue } from '@/shared/hooks/ui/useDebouncedValue'
-import { usePromisePopup } from '@/app/contexts/PromisePopupContext'
-import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/utils/errors/getErrorMessageFromRequest'
 import { formatAmount } from '@/shared/utils/format/formatAmount'
 import { exportEmail, loadEmailDesign } from '@/components/fields/EmailDesignEditor/utils/emailEditor'
 import { toLikePattern } from '@/shared/utils/text/toLikePattern'
@@ -28,9 +25,8 @@ function toggleId(ids: string[], id: string): string[] {
 
 export function useSendCampaign() {
   const { t } = useTranslation('marketing')
-  const { promisePopup } = usePromisePopup()
-  const queryClient = useQueryClient()
   const prefill = useCampaignPrefill()
+  const { showMissing, showResult } = useSendFeedback()
 
   const [channel, setChannel] = useState<MarketingCampaignControllerSendBodyChannel>(
     MarketingCampaignControllerSendBodyChannel.email,
@@ -205,6 +201,9 @@ export function useSendCampaign() {
 
   async function onSend(onSent: (result: { sent: number; failed: number; skipped: number }) => void) {
     const finalContent = await resolveContent()
+    const missing = getMissingFields(isEmail, subject, finalContent)
+
+    if (missing.length) return showMissing(missing)
 
     const promise = send({
       data: {
@@ -218,16 +217,7 @@ export function useSendCampaign() {
       },
     })
 
-    promisePopup(promise, {
-      pending: t('sendCampaign.pending'),
-      success: (result) => {
-        const summary = { sent: result.sent ?? 0, failed: result.failed ?? 0, skipped: result.skipped ?? 0 }
-        queryClient.invalidateQueries({ queryKey: getMarketingCampaignControllerListQueryKey() })
-        onSent(summary)
-        return t('sendCampaign.success', summary)
-      },
-      error: (error: AxiosError<ApiErrorResponse>) => getErrorMessageFromRequest(error, t('sendCampaign.error')),
-    })
+    showResult(promise, onSent)
   }
 
   return {

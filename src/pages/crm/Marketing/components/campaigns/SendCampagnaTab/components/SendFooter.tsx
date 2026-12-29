@@ -15,7 +15,7 @@ function SendFooter({ campaign, blocked }: SendFooterProps) {
   const [lastResult, setLastResult] = useState<SendResult | null>(null)
 
   return (
-    <Card className="sticky bottom-0 z-10 shadow-lg xl:col-span-2">
+    <Card className="xl:col-span-2">
       <CardContent className="flex flex-wrap items-center gap-3 pr-16">
         <div className="grid text-sm">
           <span className="font-medium">

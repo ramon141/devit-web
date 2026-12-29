@@ -1,9 +1,8 @@
-import { useState } from 'react'
 import { usePropertyCategoryControllerFind } from '@/api/generated/api'
 import type { PropertyFiltersValues } from '@/pages/crm/Imoveis/hooks/usePropertyList'
 import { useCityOptions } from '@/shared/hooks/city/useCityOptions'
 import PropertyFiltersCategoryPurposeStatus from '@/pages/crm/Imoveis/components/list/PropertyFilters/components/PropertyFiltersCategoryPurposeStatus'
-import PropertyFiltersPriceRangeToggle from '@/pages/crm/Imoveis/components/list/PropertyFilters/components/PropertyFiltersPriceRangeToggle'
+import PropertyFiltersPriceRange from '@/pages/crm/Imoveis/components/list/PropertyFilters/components/PropertyFiltersPriceRange'
 import PropertyFiltersOwnerOrderBy from '@/pages/crm/Imoveis/components/list/PropertyFilters/components/PropertyFiltersOwnerOrderBy'
 import PropertyFiltersRoomsRange from '@/pages/crm/Imoveis/components/list/PropertyFilters/components/PropertyFiltersRoomsRange'
 import PropertyFiltersAreaCity from '@/pages/crm/Imoveis/components/list/PropertyFilters/components/PropertyFiltersAreaCity'
@@ -16,10 +15,10 @@ import { categoryKindIcons } from '@/pages/crm/Imoveis/utils/categoryKindIcons'
 type PropertyFiltersProps = {
   filters: PropertyFiltersValues
   onChange: (filters: PropertyFiltersValues) => void
+  showAdvanced: boolean
 }
 
-function PropertyFilters({ filters, onChange }: PropertyFiltersProps) {
-  const [showAdvanced, setShowAdvanced] = useState(false)
+function PropertyFilters({ filters, onChange, showAdvanced }: PropertyFiltersProps) {
   const { data: categories } = usePropertyCategoryControllerFind({ filter: { order: ['name ASC'] } }, STABLE_DATA)
   const cities = useCityOptions()
 
@@ -35,13 +34,9 @@ function PropertyFilters({ filters, onChange }: PropertyFiltersProps) {
 
   return (
     <div className="@container grid w-full">
-      <div className="grid grid-cols-2 items-end gap-2 @lg:grid-cols-3 @4xl:grid-cols-6">
+      <div className="grid grid-cols-2 items-end gap-2 @lg:grid-cols-3 @4xl:grid-cols-5">
         <PropertyFiltersCategoryPurposeStatus filters={filters} categoryOptions={categoryOptions} update={update} />
-        <PropertyFiltersPriceRangeToggle
-          filters={filters}
-          update={update}
-          onToggleAdvanced={() => setShowAdvanced((v) => !v)}
-        />
+        <PropertyFiltersPriceRange filters={filters} update={update} />
       </div>
 
       <div

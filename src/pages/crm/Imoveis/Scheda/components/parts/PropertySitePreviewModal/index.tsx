@@ -8,7 +8,7 @@ import type { SiteVisibility } from '@/pages/crm/Imoveis/Scheda/preview/buildSit
 import { usePropertySitePreview } from '@/pages/crm/Imoveis/Scheda/preview/usePropertySitePreview'
 import { cn } from '@/shared/lib/utils'
 
-const MODAL_WIDTH = 'w-full sm:max-w-[1200px] max-h-[95vh] overflow-y-auto'
+const MODAL_WIDTH = 'w-full sm:max-w-[min(1200px,95vw)] max-h-[95vh] overflow-y-auto'
 
 type PropertySitePreviewModalProps = {
   open: boolean

@@ -19,7 +19,10 @@ function PropertyFiltersCategoryPurposeStatus({
 
   return (
     <>
-      <FormFieldWrapper id="proprieta-category-filter" label={t('filters.categoryLabel')}>
+      <FormFieldWrapper
+        id="proprieta-category-filter"
+        className="col-span-2 @lg:col-span-1"
+        label={t('filters.categoryLabel')}>
         <SelectField
           value={filters.categoryId}
           onValueChange={(value) => update({ categoryId: value })}

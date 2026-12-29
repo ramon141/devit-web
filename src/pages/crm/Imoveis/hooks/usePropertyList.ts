@@ -245,3 +245,5 @@ export function usePropertyList({ initialFilters }: UsePropertyListProps = {}) {
     setFilters,
   }
 }
+
+export type PropertyListState = ReturnType<typeof usePropertyList>

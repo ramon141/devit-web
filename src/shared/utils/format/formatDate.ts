@@ -28,9 +28,9 @@ export function formatDateTime(value?: string | Date | null) {
   return value ? toItalyTime(value).format('DD/MM/YYYY HH:mm:ss') : '—'
 }
 
-// Data curta (DD/MM/YY) no fuso da Itália, usada na coluna "Última alteração"
+// Data curta com hora (DD/MM/YY HH:mm) no fuso da Itália, usada na coluna "Última alteração"
 export function formatDateShort(value?: string | Date | null) {
-  return value ? toItalyTime(value).format('DD/MM/YY') : '—'
+  return value ? toItalyTime(value).format('DD/MM/YY HH:mm') : '—'
 }
 
 export function formatTime(value?: string | Date | null) {

@@ -1,21 +1,14 @@
 import { useTranslation } from 'react-i18next'
-import { SlidersHorizontalIcon } from 'lucide-react'
 import { Input } from '@/components/ui/form/input'
-import { Button } from '@/components/ui/display/button'
 import FormFieldWrapper from '@/components/form/FormFieldWrapper'
 import type { PropertyFiltersValues } from '@/pages/crm/Imoveis/hooks/usePropertyList'
 
-type PropertyFiltersPriceRangeToggleProps = {
+type PropertyFiltersPriceRangeProps = {
   filters: PropertyFiltersValues
   update: (patch: Partial<PropertyFiltersValues>) => void
-  onToggleAdvanced: () => void
 }
 
-function PropertyFiltersPriceRangeToggle({
-  filters,
-  update,
-  onToggleAdvanced,
-}: PropertyFiltersPriceRangeToggleProps) {
+function PropertyFiltersPriceRange({ filters, update }: PropertyFiltersPriceRangeProps) {
   const { t } = useTranslation('imoveis')
 
   return (
@@ -29,7 +22,10 @@ function PropertyFiltersPriceRangeToggle({
         />
       </FormFieldWrapper>
 
-      <FormFieldWrapper id="proprieta-priceMax-filter" label={t('filters.priceToLabel')}>
+      <FormFieldWrapper
+        id="proprieta-priceMax-filter"
+        className="@lg:col-span-2 @4xl:col-span-1 @max-lg:col-span-1"
+        label={t('filters.priceToLabel')}>
         <Input
           value={filters.priceMax}
           onChange={(event) => update({ priceMax: event.target.value })}
@@ -37,19 +33,8 @@ function PropertyFiltersPriceRangeToggle({
           placeholder={t('filters.priceToPlaceholder')}
         />
       </FormFieldWrapper>
-
-      <Button
-        id="proprieta-advanced-filters-btn"
-        type="button"
-        variant="secondary"
-        className="h-10 gap-1.5 px-2 max-sm:text-xs"
-        onClick={onToggleAdvanced}
-      >
-        <SlidersHorizontalIcon className="size-4" />
-        {t('filters.advancedFilters')}
-      </Button>
     </>
   )
 }
 
-export default PropertyFiltersPriceRangeToggle
+export default PropertyFiltersPriceRange
