@@ -3,14 +3,20 @@ import { z } from 'zod'
 import type { TFunction } from 'i18next'
 import { LeadPurpose, LeadRequestType, LeadSource, LeadStatus } from '@/api/generated/models'
 import { PHONE_REGEX } from '@/shared/utils/text/phoneRegex'
+import { withIcons } from '@/shared/utils/convert/optionDecorators'
+import {
+  LEAD_SOURCE_ICONS,
+  PURPOSE_ICONS,
+  REQUEST_TYPE_ICONS,
+} from '@/shared/constants/ui/optionIcons'
 
 export function getLeadStatusOptions(t: TFunction<'clientes'>) {
   return [
-    { value: LeadStatus.new, label: t('leadStatusOptions.new') },
-    { value: LeadStatus.contacted, label: t('leadStatusOptions.contacted') },
-    { value: LeadStatus.negotiating, label: t('leadStatusOptions.negotiating') },
-    { value: LeadStatus.converted, label: t('leadStatusOptions.converted') },
-    { value: LeadStatus.lost, label: t('leadStatusOptions.lost') },
+    { value: LeadStatus.new, label: t('leadStatusOptions.new'), dotClassName: leadStatusColors.new.dot },
+    { value: LeadStatus.contacted, label: t('leadStatusOptions.contacted'), dotClassName: leadStatusColors.contacted.dot },
+    { value: LeadStatus.negotiating, label: t('leadStatusOptions.negotiating'), dotClassName: leadStatusColors.negotiating.dot },
+    { value: LeadStatus.converted, label: t('leadStatusOptions.converted'), dotClassName: leadStatusColors.converted.dot },
+    { value: LeadStatus.lost, label: t('leadStatusOptions.lost'), dotClassName: leadStatusColors.lost.dot },
   ]
 }
 
@@ -29,34 +35,43 @@ export const leadStatusColors: Record<NonNullable<LeadStatus>, LeadStatusColor> 
 }
 
 export function getLeadSourceOptions(t: TFunction<'clientes'>) {
-  return [
-    { value: LeadSource.portal, label: t('leadSourceOptions.portal') },
-    { value: LeadSource.site, label: t('leadSourceOptions.site') },
-    { value: LeadSource.phone, label: t('leadSourceOptions.phone') },
-    { value: LeadSource.referral, label: t('leadSourceOptions.referral') },
-    { value: LeadSource.social_media, label: t('leadSourceOptions.socialMedia') },
-    { value: LeadSource.walk_in, label: t('leadSourceOptions.walkIn') },
-    { value: LeadSource.whatsapp_chatbot, label: t('leadSourceOptions.whatsappChatbot') },
-    { value: LeadSource.showcase, label: t('leadSourceOptions.showcase') },
-    { value: LeadSource.internet, label: t('leadSourceOptions.internet') },
-    { value: LeadSource.other, label: t('leadSourceOptions.other') },
-  ]
+  return withIcons(
+    [
+      { value: LeadSource.portal, label: t('leadSourceOptions.portal') },
+      { value: LeadSource.site, label: t('leadSourceOptions.site') },
+      { value: LeadSource.phone, label: t('leadSourceOptions.phone') },
+      { value: LeadSource.referral, label: t('leadSourceOptions.referral') },
+      { value: LeadSource.social_media, label: t('leadSourceOptions.socialMedia') },
+      { value: LeadSource.walk_in, label: t('leadSourceOptions.walkIn') },
+      { value: LeadSource.whatsapp_chatbot, label: t('leadSourceOptions.whatsappChatbot') },
+      { value: LeadSource.showcase, label: t('leadSourceOptions.showcase') },
+      { value: LeadSource.internet, label: t('leadSourceOptions.internet') },
+      { value: LeadSource.other, label: t('leadSourceOptions.other') },
+    ],
+    LEAD_SOURCE_ICONS
+  )
 }
 
 export function getLeadRequestTypeOptions(t: TFunction<'clientes'>) {
-  return [
-    { value: LeadRequestType.search, label: t('leadRequestTypeOptions.search') },
-    { value: LeadRequestType.valuation, label: t('leadRequestTypeOptions.valuation') },
-    { value: LeadRequestType.contact, label: t('leadRequestTypeOptions.contact') },
-  ]
+  return withIcons(
+    [
+      { value: LeadRequestType.search, label: t('leadRequestTypeOptions.search') },
+      { value: LeadRequestType.valuation, label: t('leadRequestTypeOptions.valuation') },
+      { value: LeadRequestType.contact, label: t('leadRequestTypeOptions.contact') },
+    ],
+    REQUEST_TYPE_ICONS
+  )
 }
 
 export function getLeadPurposeOptions(t: TFunction<'clientes'>) {
-  return [
-    { value: LeadPurpose.rent, label: t('leadPurposeOptions.rent') },
-    { value: LeadPurpose.sale, label: t('leadPurposeOptions.sale') },
-    { value: LeadPurpose.rent_or_sale, label: t('leadPurposeOptions.rentOrSale') },
-  ]
+  return withIcons(
+    [
+      { value: LeadPurpose.rent, label: t('leadPurposeOptions.rent') },
+      { value: LeadPurpose.sale, label: t('leadPurposeOptions.sale') },
+      { value: LeadPurpose.rent_or_sale, label: t('leadPurposeOptions.rentOrSale') },
+    ],
+    PURPOSE_ICONS
+  )
 }
 
 const MIN_MAX_PAIRS = [

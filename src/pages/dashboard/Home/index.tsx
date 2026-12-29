@@ -71,6 +71,9 @@ function Home() {
         onRemove={removeWidget}
         onChange={updateWidget}
       />
+
+      {/* Folga no celular para os botões flutuantes não cobrirem o último cartão */}
+      <div aria-hidden className="h-16 shrink-0 lg:hidden" />
     </AppLayout>
   )
 }

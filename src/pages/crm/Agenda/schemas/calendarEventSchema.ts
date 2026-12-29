@@ -7,36 +7,42 @@ import {
   CalendarEventRecurrence,
   CalendarEventOrigin,
 } from '@/api/generated/models'
+import { withIcons } from '@/shared/utils/convert/optionDecorators'
+import { EVENT_TYPE_ICONS } from '@/shared/constants/ui/optionIcons'
+import { confirmationColors } from '@/pages/crm/Agenda/utils/eventColors'
 
 export function getEventTypeOptions(t: TFunction) {
-  return [
-    { value: CalendarEventType.acquisition, label: t('agenda:eventTypeOptions.acquisition') },
-    { value: CalendarEventType.appointment, label: t('agenda:eventTypeOptions.appointment') },
-    {
-      value: CalendarEventType.generic_appointment,
-      label: t('agenda:eventTypeOptions.genericAppointment'),
-    },
-    {
-      value: CalendarEventType.sale_preliminary,
-      label: t('agenda:eventTypeOptions.salePreliminary'),
-    },
-    {
-      value: CalendarEventType.property_viewing,
-      label: t('agenda:eventTypeOptions.propertyViewing'),
-    },
-    { value: CalendarEventType.call_scheduled, label: t('agenda:eventTypeOptions.callScheduled') },
-    { value: CalendarEventType.call_completed, label: t('agenda:eventTypeOptions.callCompleted') },
-    { value: CalendarEventType.rental_proposal, label: t('agenda:eventTypeOptions.rentalProposal') },
-    {
-      value: CalendarEventType.purchase_proposal,
-      label: t('agenda:eventTypeOptions.purchaseProposal'),
-    },
-    { value: CalendarEventType.final_deed, label: t('agenda:eventTypeOptions.finalDeed') },
-    { value: CalendarEventType.management, label: t('agenda:eventTypeOptions.management') },
-    { value: CalendarEventType.valuation, label: t('agenda:eventTypeOptions.valuation') },
-    { value: CalendarEventType.expiry, label: t('agenda:eventTypeOptions.expiry') },
-    { value: CalendarEventType.sale, label: t('agenda:eventTypeOptions.sale') },
-  ]
+  return withIcons(
+    [
+      { value: CalendarEventType.acquisition, label: t('agenda:eventTypeOptions.acquisition') },
+      { value: CalendarEventType.appointment, label: t('agenda:eventTypeOptions.appointment') },
+      {
+        value: CalendarEventType.generic_appointment,
+        label: t('agenda:eventTypeOptions.genericAppointment'),
+      },
+      {
+        value: CalendarEventType.sale_preliminary,
+        label: t('agenda:eventTypeOptions.salePreliminary'),
+      },
+      {
+        value: CalendarEventType.property_viewing,
+        label: t('agenda:eventTypeOptions.propertyViewing'),
+      },
+      { value: CalendarEventType.call_scheduled, label: t('agenda:eventTypeOptions.callScheduled') },
+      { value: CalendarEventType.call_completed, label: t('agenda:eventTypeOptions.callCompleted') },
+      { value: CalendarEventType.rental_proposal, label: t('agenda:eventTypeOptions.rentalProposal') },
+      {
+        value: CalendarEventType.purchase_proposal,
+        label: t('agenda:eventTypeOptions.purchaseProposal'),
+      },
+      { value: CalendarEventType.final_deed, label: t('agenda:eventTypeOptions.finalDeed') },
+      { value: CalendarEventType.management, label: t('agenda:eventTypeOptions.management') },
+      { value: CalendarEventType.valuation, label: t('agenda:eventTypeOptions.valuation') },
+      { value: CalendarEventType.expiry, label: t('agenda:eventTypeOptions.expiry') },
+      { value: CalendarEventType.sale, label: t('agenda:eventTypeOptions.sale') },
+    ],
+    EVENT_TYPE_ICONS
+  )
 }
 
 export const EVENT_ORIGIN_ACRONYM = {
@@ -56,14 +62,14 @@ export function getEventOriginOptions(t: TFunction) {
 
 export function getConfirmationStatusOptions(t: TFunction) {
   return [
-    { value: CalendarEventConfirmationStatus.pending, label: t('agenda:confirmationStatusOptions.pending') },
+    { value: CalendarEventConfirmationStatus.pending, label: t('agenda:confirmationStatusOptions.pending'), color: confirmationColors.pending },
     {
       value: CalendarEventConfirmationStatus.confirmed,
-      label: t('agenda:confirmationStatusOptions.confirmed'),
+      label: t('agenda:confirmationStatusOptions.confirmed'), color: confirmationColors.confirmed,
     },
     {
       value: CalendarEventConfirmationStatus.cancelled,
-      label: t('agenda:confirmationStatusOptions.cancelled'),
+      label: t('agenda:confirmationStatusOptions.cancelled'), color: confirmationColors.cancelled,
     },
   ]
 }
@@ -79,12 +85,12 @@ export function getRecurrenceOptions(t: TFunction) {
 
 export function getBackgroundColorOptions(t: TFunction) {
   return [
-    { value: '#2563eb', label: t('agenda:backgroundColorOptions.blue') },
-    { value: '#16a34a', label: t('agenda:backgroundColorOptions.green') },
-    { value: '#dc2626', label: t('agenda:backgroundColorOptions.red') },
-    { value: '#d97706', label: t('agenda:backgroundColorOptions.orange') },
-    { value: '#7c3aed', label: t('agenda:backgroundColorOptions.purple') },
-    { value: '#0891b2', label: t('agenda:backgroundColorOptions.cyan') },
+    { value: '#2563eb', color: '#2563eb', label: t('agenda:backgroundColorOptions.blue') },
+    { value: '#16a34a', color: '#16a34a', label: t('agenda:backgroundColorOptions.green') },
+    { value: '#dc2626', color: '#dc2626', label: t('agenda:backgroundColorOptions.red') },
+    { value: '#d97706', color: '#d97706', label: t('agenda:backgroundColorOptions.orange') },
+    { value: '#7c3aed', color: '#7c3aed', label: t('agenda:backgroundColorOptions.purple') },
+    { value: '#0891b2', color: '#0891b2', label: t('agenda:backgroundColorOptions.cyan') },
   ]
 }
 

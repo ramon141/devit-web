@@ -1,16 +1,19 @@
 import { z } from 'zod'
 import type { TFunction } from 'i18next'
 import { RentalContractSituation } from '@/api/generated/models'
+import { withStatusDots } from '@/shared/utils/convert/optionDecorators'
 
 export function getRentalSituationOptions(t: TFunction) {
-  return [
-    { value: RentalContractSituation.active, label: t('operazioni:locazioni.schema.situationActive') },
-    {
-      value: RentalContractSituation.terminated,
-      label: t('operazioni:locazioni.schema.situationTerminated'),
-    },
-    { value: RentalContractSituation.closed, label: t('operazioni:locazioni.schema.situationClosed') },
-  ]
+  return withStatusDots(
+    [
+      { value: RentalContractSituation.active, label: t('operazioni:locazioni.schema.situationActive') },
+      {
+        value: RentalContractSituation.terminated,
+        label: t('operazioni:locazioni.schema.situationTerminated'),
+      },
+      { value: RentalContractSituation.closed, label: t('operazioni:locazioni.schema.situationClosed') },
+    ]
+  )
 }
 
 export function createRentalContractSchema(t: TFunction) {

@@ -11,6 +11,7 @@ import { useCityOptions } from '@/shared/hooks/city/useCityOptions'
 import LeadRangeFields from '@/pages/crm/Clientes/Leads/components/form/LeadRangeFields'
 import LeadFeatureFields from '@/pages/crm/Clientes/Leads/components/form/LeadFeatureFields'
 import { STABLE_DATA } from '@/shared/constants/ui/queryOptions'
+import { categoryKindIcons } from '@/pages/crm/Imoveis/utils/categoryKindIcons'
 
 type LeadCriteriaFieldsProps = {
   form: UseFormReturn<LeadFormValues>
@@ -31,6 +32,7 @@ function LeadCriteriaFields({ form }: LeadCriteriaFieldsProps) {
   const categoryOptions = (categories ?? []).map((category) => ({
     value: category.id ?? '',
     label: category.name,
+    icon: category.kind ? categoryKindIcons[category.kind] : undefined,
   }))
 
   return (

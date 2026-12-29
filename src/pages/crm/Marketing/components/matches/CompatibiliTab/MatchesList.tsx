@@ -16,7 +16,7 @@ function MatchesList({ groups, isLoading, isEmail, selection }: MatchesListProps
   const { t } = useTranslation('marketing')
 
   if (isLoading) {
-    return [0, 1, 2].map((key) => <Skeleton key={key} className="h-16 rounded-xl" />)
+    return [0, 1, 2].map((key) => <Skeleton key={key} className="h-20 rounded-xl" />)
   }
 
   if (groups.length === 0) {
@@ -28,17 +28,26 @@ function MatchesList({ groups, isLoading, isEmail, selection }: MatchesListProps
     )
   }
 
-  return groups.map((group) => (
-    <ClientGroup
-      key={group.leadId}
-      group={group}
-      isEmail={isEmail}
-      selected={selection.selected}
-      reachable={group.items.every(selection.isReachable)}
-      onToggle={selection.toggle}
-      onToggleGroup={selection.toggleGroup}
-    />
-  ))
+  // Quem pode receber no canal escolhido aparece primeiro
+  const cards = groups
+    .map((group) => ({ group, reachable: group.items.every(selection.isReachable) }))
+    .sort((first, second) => Number(second.reachable) - Number(first.reachable))
+
+  return (
+    <div className="grid items-start gap-3 xl:grid-cols-2">
+      {cards.map(({ group, reachable }) => (
+        <ClientGroup
+          key={group.leadId}
+          group={group}
+          isEmail={isEmail}
+          selected={selection.selected}
+          reachable={reachable}
+          onToggle={selection.toggle}
+          onToggleGroup={selection.toggleGroup}
+        />
+      ))}
+    </div>
+  )
 }
 
 export default MatchesList

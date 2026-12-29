@@ -22,7 +22,10 @@ function ClientGroup(props: ClientGroupProps) {
   const total = group.items.length
 
   return (
-    <div className={`rounded-xl border bg-card ${count > 0 ? 'border-primary' : ''}`}>
+    <div
+      className={`rounded-xl border bg-card transition-shadow hover:shadow-md
+        ${count > 0 ? 'border-primary' : ''}`}
+    >
       <div className="flex flex-wrap items-center gap-3 p-3">
         <Checkbox
           aria-label={group.name}
@@ -36,7 +39,11 @@ function ClientGroup(props: ClientGroupProps) {
           name={group.name}
           onClick={() => setIsOpen((current) => !current)}
         />
-        {!reachable && <AddLeadContact leadId={group.leadId} isEmail={isEmail} />}
+        {!reachable && (
+          <div className="flex basis-full justify-end sm:basis-auto">
+            <AddLeadContact leadId={group.leadId} isEmail={isEmail} />
+          </div>
+        )}
       </div>
 
       <ClientMatches {...{ group, isOpen, selected, reachable, onToggle }} />

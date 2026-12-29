@@ -24,14 +24,14 @@ function ClientGroupHeader(props: ClientGroupHeaderProps) {
       onClick={onClick}
       className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left"
     >
-      <Avatar>
+      <Avatar className="hidden sm:flex">
         <AvatarFallback className={reachable ? 'bg-accent font-semibold text-amber-700' : ''}>
           {getInitials(name)}
         </AvatarFallback>
       </Avatar>
 
       <span className="grid min-w-0 flex-1">
-        <span className="truncate text-sm font-semibold">{name}</span>
+        <span className="break-words text-sm font-semibold sm:truncate">{name}</span>
 
         <span className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
           {t('matches.groupCount', { selected: count, total })}

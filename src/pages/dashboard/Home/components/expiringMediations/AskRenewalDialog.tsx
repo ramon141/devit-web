@@ -12,6 +12,7 @@ import { Textarea } from '@/components/ui/form/textarea'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/overlay/dialog'
 import type { SenderOffice } from '@/shared/constants/domain/senderOffice'
 import { getErrorMessageFromRequest, type ApiErrorResponse } from '@/shared/utils/errors/getErrorMessageFromRequest'
+import { CHANNEL_ICONS } from '@/pages/crm/Marketing/utils/channelTones'
 
 const CHANNELS = ['email', 'whatsapp'] as const
 
@@ -46,7 +47,11 @@ function useAskRenewal(item: Expiring, onSent: () => void) {
 function AskRenewalDialog({ item, onClose }: { item: Expiring; onClose: () => void }) {
   const { t } = useTranslation('home')
   const form = useAskRenewal(item, onClose)
-  const channelOptions = CHANNELS.map((value) => ({ value, label: t(`expiringMediations.${value}`) }))
+  const channelOptions = CHANNELS.map((value) => ({
+    value,
+    label: t(`expiringMediations.${value}`),
+    icon: CHANNEL_ICONS[value],
+  }))
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>

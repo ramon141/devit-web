@@ -40,7 +40,7 @@ function SchedaSidebar({
         'lg:border lg:border-border lg:bg-card lg:p-3'
       )}
     >
-      <nav className="flex gap-1 overflow-x-auto lg:flex-col lg:overflow-visible">
+      <nav className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:flex lg:flex-col">
         <span className="hidden px-1 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase lg:block">
           {tImoveis('formFields.sectionsTitle')}
         </span>

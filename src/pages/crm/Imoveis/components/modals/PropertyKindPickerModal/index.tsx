@@ -1,9 +1,9 @@
-import { categoryKindIcons } from '@/pages/crm/Imoveis/utils/categoryKindIcons'
 import { useTranslation } from 'react-i18next'
 import ModalRegister from '@/components/feedback/ModalRegister'
 import { Button } from '@/components/ui/display/button'
 import { useCategoryKinds, type PropertyCategoryKind } from '@/pages/crm/Imoveis/hooks/form/useCategoryKinds'
 import { getCategoryKindOptions } from '@/pages/crm/Imoveis/schemas/propertySchema'
+import { categoryKindIcons } from '@/pages/crm/Imoveis/utils/categoryKindIcons'
 
 type PropertyKindPickerModalProps = {
   open: boolean

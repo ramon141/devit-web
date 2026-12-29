@@ -1,13 +1,16 @@
 import { z } from 'zod'
 import type { TFunction } from 'i18next'
 import { SaleStatus } from '@/api/generated/models'
+import { withStatusDots } from '@/shared/utils/convert/optionDecorators'
 
 export function getSaleStatusOptions(t: TFunction) {
-  return [
-    { value: SaleStatus.negotiating, label: t('operazioni:vendite.schema.statusNegotiating') },
-    { value: SaleStatus.sold, label: t('operazioni:vendite.schema.statusSold') },
-    { value: SaleStatus.canceled, label: t('operazioni:vendite.schema.statusCanceled') },
-  ]
+  return withStatusDots(
+    [
+      { value: SaleStatus.negotiating, label: t('operazioni:vendite.schema.statusNegotiating') },
+      { value: SaleStatus.sold, label: t('operazioni:vendite.schema.statusSold') },
+      { value: SaleStatus.canceled, label: t('operazioni:vendite.schema.statusCanceled') },
+    ]
+  )
 }
 
 export function createSaleSchema(t: TFunction) {

@@ -3,6 +3,8 @@ import type { TFunction } from 'i18next'
 import { CommunicationTemplateChannel } from '@/api/generated/models/communicationTemplateChannel'
 import { CommunicationTemplateCategory } from '@/api/generated/models/communicationTemplateCategory'
 import { CHANNEL_ICONS } from '@/pages/crm/Marketing/utils/channelTones'
+import { withIcons } from '@/shared/utils/convert/optionDecorators'
+import { TEMPLATE_CATEGORY_ICONS } from '@/shared/constants/ui/optionIcons'
 
 function isBlankHtml(value: string) {
   return value.replace(/<[^>]*>/g, '').trim().length === 0
@@ -52,8 +54,11 @@ export function getTemplateChannelOptions(t: TFunction<'marketing'>) {
 }
 
 export function getTemplateCategoryOptions(t: TFunction<'marketing'>) {
-  return Object.values(CommunicationTemplateCategory).map(value => ({
-    value,
-    label: t(`templateCategoryOptions.${value}`),
-  }))
+  return withIcons(
+    Object.values(CommunicationTemplateCategory).map(value => ({
+      value,
+      label: t(`templateCategoryOptions.${value}`),
+    })),
+    TEMPLATE_CATEGORY_ICONS
+  )
 }

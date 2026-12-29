@@ -1,27 +1,34 @@
 import { z } from 'zod'
 import type { TFunction } from 'i18next'
 import { PurchaseProposalPaymentMethod, PurchaseProposalStatus } from '@/api/generated/models'
+import { withIcons, withStatusDots } from '@/shared/utils/convert/optionDecorators'
+import { PAYMENT_METHOD_ICONS } from '@/shared/constants/ui/optionIcons'
 
 export function getPaymentMethodOptions(t: TFunction<'proposte'>) {
-  return [
-    { value: PurchaseProposalPaymentMethod.cash, label: t('paymentMethodOptions.cash') },
-    { value: PurchaseProposalPaymentMethod.financed, label: t('paymentMethodOptions.financed') },
-    {
-      value: PurchaseProposalPaymentMethod.direct_installments,
-      label: t('paymentMethodOptions.directInstallments'),
-    },
-    { value: PurchaseProposalPaymentMethod.exchange, label: t('paymentMethodOptions.exchange') },
-    { value: PurchaseProposalPaymentMethod.other, label: t('paymentMethodOptions.other') },
-  ]
+  return withIcons(
+    [
+      { value: PurchaseProposalPaymentMethod.cash, label: t('paymentMethodOptions.cash') },
+      { value: PurchaseProposalPaymentMethod.financed, label: t('paymentMethodOptions.financed') },
+      {
+        value: PurchaseProposalPaymentMethod.direct_installments,
+        label: t('paymentMethodOptions.directInstallments'),
+      },
+      { value: PurchaseProposalPaymentMethod.exchange, label: t('paymentMethodOptions.exchange') },
+      { value: PurchaseProposalPaymentMethod.other, label: t('paymentMethodOptions.other') },
+    ],
+    PAYMENT_METHOD_ICONS
+  )
 }
 
 export function getProposalStatusOptions(t: TFunction<'proposte'>) {
-  return [
-    { value: PurchaseProposalStatus.received, label: t('statusOptions.received') },
-    { value: PurchaseProposalStatus.negotiating, label: t('statusOptions.negotiating') },
-    { value: PurchaseProposalStatus.accepted, label: t('statusOptions.accepted') },
-    { value: PurchaseProposalStatus.rejected, label: t('statusOptions.rejected') },
-  ]
+  return withStatusDots(
+    [
+      { value: PurchaseProposalStatus.received, label: t('statusOptions.received') },
+      { value: PurchaseProposalStatus.negotiating, label: t('statusOptions.negotiating') },
+      { value: PurchaseProposalStatus.accepted, label: t('statusOptions.accepted') },
+      { value: PurchaseProposalStatus.rejected, label: t('statusOptions.rejected') },
+    ]
+  )
 }
 
 export function createProposalSchema(t: TFunction<'proposte'>) {

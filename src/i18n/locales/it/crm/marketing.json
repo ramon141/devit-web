@@ -271,6 +271,10 @@
     }
   },
   "matches": {
+    "summary": {
+      "clients": "Clienti compatibili",
+      "matches": "Immobili da inviare"
+    },
     "title": "Immobili compatibili da inviare",
     "description": "Compatibilità ancora senza contatto. Seleziona clienti e immobili, scegli e-mail o WhatsApp e invia direttamente da qui.",
     "selectAll": "Seleziona tutti ({{count}})",

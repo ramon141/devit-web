@@ -2,6 +2,8 @@ import { z } from 'zod'
 import type { TFunction } from 'i18next'
 import { PropertyPurpose, PropertyStatus } from '@/api/generated/models'
 import type { PropertyCategoryKind } from '@/pages/crm/Imoveis/hooks/form/useCategoryKinds'
+import { withIcons, withStatusDots } from '@/shared/utils/convert/optionDecorators'
+import { PURPOSE_ICONS } from '@/shared/constants/ui/optionIcons'
 
 export function getCategoryKindOptions(t: TFunction<'imoveis'>): { value: PropertyCategoryKind; label: string }[] {
   return [
@@ -15,24 +17,29 @@ export function getCategoryKindOptions(t: TFunction<'imoveis'>): { value: Proper
 }
 
 export function getPurposeOptions(t: TFunction<'imoveis'>) {
-  return [
-    { value: PropertyPurpose.sale, label: t('options.purpose.sale') },
-    { value: PropertyPurpose.rent, label: t('options.purpose.rent') },
-    { value: PropertyPurpose.rent_or_sale, label: t('options.purpose.rentOrSale') },
-  ]
+  return withIcons(
+    [
+      { value: PropertyPurpose.sale, label: t('options.purpose.sale') },
+      { value: PropertyPurpose.rent, label: t('options.purpose.rent') },
+      { value: PropertyPurpose.rent_or_sale, label: t('options.purpose.rentOrSale') },
+    ],
+    PURPOSE_ICONS
+  )
 }
 
 export function getStatusOptions(t: TFunction<'imoveis'>) {
-  return [
-    { value: PropertyStatus.available, label: t('options.status.available') },
-    { value: PropertyStatus.reserved, label: t('options.status.reserved') },
-    // Uso interno da equipe: nunca aparece no site nem para clientes
-    { value: PropertyStatus.simulated_negotiation, label: t('options.status.simulatedNegotiation') },
-    { value: PropertyStatus.rented, label: t('options.status.rented') },
-    { value: PropertyStatus.sold, label: t('options.status.sold') },
-    { value: PropertyStatus.unavailable, label: t('options.status.unavailable') },
-    { value: PropertyStatus.expired, label: t('options.status.expired') },
-  ]
+  return withStatusDots(
+    [
+      { value: PropertyStatus.available, label: t('options.status.available') },
+      { value: PropertyStatus.reserved, label: t('options.status.reserved') },
+      // Uso interno da equipe: nunca aparece no site nem para clientes
+      { value: PropertyStatus.simulated_negotiation, label: t('options.status.simulatedNegotiation') },
+      { value: PropertyStatus.rented, label: t('options.status.rented') },
+      { value: PropertyStatus.sold, label: t('options.status.sold') },
+      { value: PropertyStatus.unavailable, label: t('options.status.unavailable') },
+      { value: PropertyStatus.expired, label: t('options.status.expired') },
+    ]
+  )
 }
 
 // Rótulos abreviados, para espaços apertados (ex: cards do painel)

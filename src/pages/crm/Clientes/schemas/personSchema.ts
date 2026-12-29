@@ -9,6 +9,11 @@ import {
 } from '@/api/generated/models'
 import { getPersonRoleColor } from '@/pages/crm/Clientes/schemas/personRoleColors'
 import { PHONE_REGEX } from '@/shared/utils/text/phoneRegex'
+import { withIcons } from '@/shared/utils/convert/optionDecorators'
+import {
+  ACQUISITION_SOURCE_ICONS,
+  PERSON_TYPE_ICONS,
+} from '@/shared/constants/ui/optionIcons'
 
 export function getPersonRoleOptions(t: TFunction<'clientes'>) {
   const roles = [
@@ -28,15 +33,21 @@ export function getPersonRoleOptions(t: TFunction<'clientes'>) {
 }
 
 export function getPersonAcquisitionSourceOptions(t: TFunction<'clientes'>) {
-  return Object.values(NewPersonAcquisitionSource)
-    .filter((value): value is NonNullable<typeof value> => value !== null)
-    .map((value) => ({ value, label: t(`personAcquisitionSourceOptions.${value}`) }))
+  return withIcons(
+    Object.values(NewPersonAcquisitionSource)
+      .filter((value): value is NonNullable<typeof value> => value !== null)
+      .map((value) => ({ value, label: t(`personAcquisitionSourceOptions.${value}`) })),
+    ACQUISITION_SOURCE_ICONS
+  )
 }
 
 export function getPersonTypeOptions(t: TFunction<'clientes'>) {
-  return Object.values(NewPersonPersonType)
-    .filter((value): value is NonNullable<typeof value> => value !== null)
-    .map((value) => ({ value, label: t(`personTypeOptions.${value}`) }))
+  return withIcons(
+    Object.values(NewPersonPersonType)
+      .filter((value): value is NonNullable<typeof value> => value !== null)
+      .map((value) => ({ value, label: t(`personTypeOptions.${value}`) })),
+    PERSON_TYPE_ICONS
+  )
 }
 
 export function getPersonAgeRangeOptions(t: TFunction<'clientes'>) {

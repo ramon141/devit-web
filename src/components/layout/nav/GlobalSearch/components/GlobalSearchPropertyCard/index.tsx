@@ -37,26 +37,30 @@ function GlobalSearchPropertyCard({ property, chip }: GlobalSearchPropertyCardPr
           )}
         </div>
 
-        <p className="truncate text-sm font-semibold text-foreground">
+        <p className="break-words text-sm font-semibold text-foreground sm:truncate">
           {property.title || property.code}
         </p>
 
         {property.location && (
           <p className="flex items-center gap-1 truncate text-xs text-muted-foreground">
             <MapPinIcon className="size-3.5 shrink-0" />
-            {property.location}
+            <span className="min-w-0 truncate">{property.location}</span>
           </p>
         )}
 
         {property.owners.length > 0 && (
           <p className="flex items-center gap-1 truncate text-xs text-muted-foreground">
             <UserIcon className="size-3.5 shrink-0" />
-            {property.owners.join(', ')}
+            <span className="min-w-0 truncate">{property.owners.join(', ')}</span>
           </p>
         )}
       </div>
 
-      {chip && <GlobalSearchPill>{chip}</GlobalSearchPill>}
+      {chip && (
+        <span className="hidden sm:contents">
+          <GlobalSearchPill>{chip}</GlobalSearchPill>
+        </span>
+      )}
     </div>
   )
 }

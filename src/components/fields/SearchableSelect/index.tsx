@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { ChevronsUpDown, PlusIcon, XIcon } from 'lucide-react'
+import { ChevronsUpDown, PlusIcon, XIcon, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/display/button'
 import { Label } from '@/components/ui/form/label'
@@ -20,6 +20,14 @@ export type SearchableSelectOption = {
   label: string
   // Bolinha colorida antes do texto (ex.: cor do corretor)
   color?: string
+  // Ícone antes do texto (opcional)
+  icon?: LucideIcon
+}
+
+function OptionIcon({ icon: Icon }: { icon?: LucideIcon }) {
+  if (!Icon) return null
+
+  return <Icon className="size-4 shrink-0" />
 }
 
 function ColorDot({ color }: { color?: string }) {
@@ -157,6 +165,7 @@ function SearchableSelect({
               >
                 <span className="flex min-w-0 items-center gap-2">
                   <ColorDot color={selected?.color} />
+                  <OptionIcon icon={selected?.icon} />
                   <span className="truncate">{selected ? selected.label : resolvedPlaceholder}</span>
                 </span>
                 {showClear ? (
@@ -217,6 +226,7 @@ function SearchableSelect({
                     onSelect={() => handleSelect(option.value)}
                   >
                     <ColorDot color={option.color} />
+                    <OptionIcon icon={option.icon} />
                     {option.label}
                   </CommandItem>
                 ))}

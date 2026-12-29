@@ -13,7 +13,7 @@ const userColors = [
   '#0d9488',
 ]
 
-const confirmationColors: Record<string, string> = {
+export const confirmationColors: Record<string, string> = {
   pending: '#9ca3af',
   confirmed: '#22c55e',
   cancelled: '#ef4444',

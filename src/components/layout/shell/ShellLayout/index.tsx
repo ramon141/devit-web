@@ -34,7 +34,7 @@ function ShellLayout({ isDesktop, title, description, children }: ShellLayoutPro
               isDesktop
                 // folga à direita: a barra de rolagem não cobre a borda dos cards
                 ? 'mb-4 flex flex-col overflow-y-auto overflow-x-hidden -ml-1 -mr-5 pl-1 pr-5 pb-20'
-                : 'm-4 mb-[calc(1rem+env(safe-area-inset-bottom))] overflow-auto rounded-2xl pb-14',
+                : 'm-4 mb-[calc(1rem+env(safe-area-inset-bottom))] overflow-auto rounded-b-2xl pb-14',
             )}
           >
             {isDesktop && <SectionTitleBox title={title} description={description} />}

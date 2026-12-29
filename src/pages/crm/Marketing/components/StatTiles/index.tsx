@@ -21,7 +21,7 @@ function StatTiles({ stats, isLoading, className }: StatTilesProps) {
     <div className={cn('grid gap-4', className)}>
       {stats.map((stat) => (
         <Card key={stat.label}>
-          <CardContent className="flex items-center gap-3">
+          <CardContent className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
             <span
               className={cn(
                 'flex size-11 shrink-0 items-center justify-center rounded-xl',

@@ -389,6 +389,12 @@ body {
     padding-inline: 1px;
     font-size: 0.75rem;
   }
+
+  .devit-calendar .fc .fc-timegrid .fc-col-header-cell-cushion,
+  .devit-calendar .fc .fc-timegrid-event {
+    padding-inline: 1px;
+    font-size: 0.625rem;
+  }
 }
 
 .devit-calendar .fc .fc-daygrid-day-frame,

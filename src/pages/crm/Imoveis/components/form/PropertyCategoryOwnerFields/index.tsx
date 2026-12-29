@@ -10,6 +10,7 @@ import { PersonRole } from '@/api/generated/models'
 import { usePersonSearchOptions } from '@/shared/hooks/search/usePersonSearchOptions'
 import type { PropertyFormValues } from '@/pages/crm/Imoveis/schemas/propertySchema'
 import { STABLE_DATA } from '@/shared/constants/ui/queryOptions'
+import { categoryKindIcons } from '@/pages/crm/Imoveis/utils/categoryKindIcons'
 
 type PropertyCategoryOwnerFieldsProps = {
   control: Control<PropertyFormValues>
@@ -34,6 +35,7 @@ function PropertyCategoryOwnerFields({
   const categoryOptions = (categories ?? []).map((category) => ({
     value: category.id ?? '',
     label: category.name,
+    icon: category.kind ? categoryKindIcons[category.kind] : undefined,
   }))
 
   return (

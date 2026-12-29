@@ -3,6 +3,7 @@ import { MarketingCampaignControllerSendBodyChannel } from '@/api/generated/mode
 import { useCompatibleMatches } from '@/pages/crm/Marketing/hooks/matches/useCompatibleMatches'
 import { useMatchSelection } from '@/pages/crm/Marketing/hooks/matches/useMatchSelection'
 import { useSendCompatible } from '@/pages/crm/Marketing/hooks/matches/useSendCompatible'
+import MatchesSummary from '@/pages/crm/Marketing/components/matches/MatchesSummary'
 import MatchesList from './MatchesList'
 import MatchesToolbar from './MatchesToolbar'
 
@@ -18,6 +19,11 @@ function CompatibiliTab() {
 
   return (
     <div id="marketing-matches-card" className="grid gap-3">
+      <MatchesSummary
+        {...{ groups, isLoading, isEmail }}
+        isReachable={selection.isReachable}
+      />
+
       <MatchesToolbar
         channel={channel}
         onChannelChange={setChannel}

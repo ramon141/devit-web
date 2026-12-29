@@ -11,6 +11,7 @@ import PropertyFiltersBroker from '@/pages/crm/Imoveis/components/list/PropertyF
 import PropertyFiltersCheckboxes from '@/pages/crm/Imoveis/components/list/PropertyFilters/components/PropertyFiltersCheckboxes'
 import { cn } from '@/shared/lib/utils'
 import { STABLE_DATA } from '@/shared/constants/ui/queryOptions'
+import { categoryKindIcons } from '@/pages/crm/Imoveis/utils/categoryKindIcons'
 
 type PropertyFiltersProps = {
   filters: PropertyFiltersValues
@@ -25,6 +26,7 @@ function PropertyFilters({ filters, onChange }: PropertyFiltersProps) {
   const categoryOptions = (categories ?? []).map((category) => ({
     value: category.id ?? '',
     label: category.name,
+    icon: category.kind ? categoryKindIcons[category.kind] : undefined,
   }))
 
   function update(patch: Partial<PropertyFiltersValues>) {

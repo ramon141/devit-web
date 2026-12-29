@@ -44,7 +44,7 @@ function PropertySummary({ property }: { property: SiteDetail }) {
           {[...buildSpecs(property, locale, dict), ...buildExtraSpecs(property, dict), ...buildListingSpecs(property, locale, dict)].map((spec, index) => (
             <div key={`${spec.label}-${index}`} className="min-w-0">
               <dt className="text-[0.78rem] text-site-muted">{spec.label}</dt>
-              <dd className="mt-1 break-words font-site-display text-[1.15rem] leading-tight sm:text-[1.3rem]">{spec.value}</dd>
+              <dd className="mt-1 break-words font-site-display text-[1.05rem] leading-tight sm:text-[1.3rem]">{spec.value}</dd>
             </div>
           ))}
         </dl>

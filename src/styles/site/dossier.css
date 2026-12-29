@@ -221,7 +221,7 @@
   .dossier-sheet {
     position: relative;
     z-index: 1;
-    padding: clamp(24px, 4vw, 56px);
+    padding: clamp(16px, 4vw, 56px);
     border-radius: 16px;
     background: #fbf7ef;
     border: 8px solid #e9dfcb;
