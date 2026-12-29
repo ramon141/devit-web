@@ -145,6 +145,15 @@
     color: rgb(251 247 239 / 0.6);
     max-width: 50%;
   }
+  /* tela média: pilha mais alta para as fotos não cobrirem o botão */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .pile {
+      min-height: 520px;
+    }
+    .print-hint {
+      display: none;
+    }
+  }
   /* celular e tablet: a pilha vira uma tira rolável */
   @media (max-width: 1023px) {
     .pile {

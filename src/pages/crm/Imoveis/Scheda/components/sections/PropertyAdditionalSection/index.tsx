@@ -24,8 +24,8 @@ function PropertyAdditionalSection({ form }: PropertyAdditionalSectionProps) {
   const { register, control } = form
 
   return (
-    <div className="grid gap-4 sm:col-span-2 sm:grid-cols-2">
-      <p className="text-sm font-medium sm:col-span-2">{t('scheda.additionalSection.title')}</p>
+    <div className="grid gap-4 @sm:col-span-2 @sm:grid-cols-2">
+      <p className="text-sm font-medium @sm:col-span-2">{t('scheda.additionalSection.title')}</p>
 
       <FormFieldWrapper siteField="additionalDetail.roomsCount" label={t('scheda.additionalSection.roomsCountLabel')}>
         <Input {...register('roomsCount')} type="number" />
@@ -63,13 +63,13 @@ function PropertyAdditionalSection({ form }: PropertyAdditionalSectionProps) {
       <FormFieldWrapper siteField="additionalDetail.separateBoxAreaSqm" label={t('scheda.additionalSection.separateBoxAreaLabel')}>
         <Input {...register('separateBoxAreaSqm')} type="number" step="0.01" />
       </FormFieldWrapper>
-      <div className="sm:col-span-2">
+      <div className="@sm:col-span-2">
         <FormFieldWrapper siteField="additionalDetail.separateBoxPrice" label={t('scheda.additionalSection.separateBoxPriceLabel')}>
           <Input {...register('separateBoxPrice')} type="number" step="0.01" />
         </FormFieldWrapper>
       </div>
 
-      <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2 @sm:col-span-2">
         {FLAGS.map((name) => (
           <Controller key={name} control={control} name={name} render={({ field }) => (
             <label className={toggleBoxClass}>

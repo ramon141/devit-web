@@ -30,9 +30,9 @@ function PropertyLocationDetailSection({ form }: PropertyLocationDetailSectionPr
   }
 
   return (
-    <div className="grid gap-4 sm:col-span-2 sm:grid-cols-2">
-      <Separator className="sm:col-span-2" />
-      <p className="text-sm font-medium sm:col-span-2">{t('scheda.locationDetailSection.title')}</p>
+    <div className="grid gap-4 @sm:col-span-2 @sm:grid-cols-2">
+      <Separator className="@sm:col-span-2" />
+      <p className="text-sm font-medium @sm:col-span-2">{t('scheda.locationDetailSection.title')}</p>
 
       <PropertyLocationMapField
         latitude={latitude}
@@ -40,7 +40,7 @@ function PropertyLocationDetailSection({ form }: PropertyLocationDetailSectionPr
         onSelect={handleMapSelect}
       />
 
-      <div className="sm:col-span-2">
+      <div className="@sm:col-span-2">
         <Controller control={control} name="showExactLocation" render={({ field }) => (
           <label className={toggleBoxClass}>
             <Switch checked={field.value} onCheckedChange={field.onChange} />
@@ -97,7 +97,7 @@ function PropertyLocationDetailSection({ form }: PropertyLocationDetailSectionPr
       >
         <Input {...register('totalUnitsInBuilding')} type="number" />
       </FormFieldWrapper>
-      <div className="sm:col-span-2">
+      <div className="@sm:col-span-2">
         <FormFieldWrapper
           siteField="locationDetail.usableAreaSqm"
           label={t('scheda.locationDetailSection.usableAreaLabel')}
@@ -107,7 +107,7 @@ function PropertyLocationDetailSection({ form }: PropertyLocationDetailSectionPr
         </FormFieldWrapper>
       </div>
 
-      <div className="flex items-center gap-4 sm:col-span-2">
+      <div className="flex items-center gap-4 @sm:col-span-2">
         <Controller control={control} name="hasElevator" render={({ field }) => (
           <label className={toggleBoxClass}>
             <Switch checked={field.value} onCheckedChange={field.onChange} />

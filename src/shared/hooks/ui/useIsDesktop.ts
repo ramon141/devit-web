@@ -1,17 +1,23 @@
-import { useSyncExternalStore } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
 
-const query = '(min-width: 1024px)'
+const DESKTOP_MIN_WIDTH = 1024
 
-function subscribe(callback: () => void) {
-  const mediaQuery = window.matchMedia(query)
-  mediaQuery.addEventListener('change', callback)
-  return () => mediaQuery.removeEventListener('change', callback)
-}
+export function useIsDesktop(minWidth: number = DESKTOP_MIN_WIDTH) {
+  const query = `(min-width: ${minWidth}px)`
 
-function getSnapshot() {
-  return window.matchMedia(query).matches
-}
+  const subscribe = useCallback(
+    (callback: () => void) => {
+      const mediaQuery = window.matchMedia(query)
+      mediaQuery.addEventListener('change', callback)
 
-export function useIsDesktop() {
-  return useSyncExternalStore(subscribe, getSnapshot, () => true)
+      return () => mediaQuery.removeEventListener('change', callback)
+    },
+    [query]
+  )
+
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => true
+  )
 }

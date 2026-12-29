@@ -20,14 +20,14 @@ function PropertyIndustrialeTab({ propertyId, onNext }: PropertyIndustrialeTabPr
 
   return (
     <form id="property-tab-form-industriale" noValidate onSubmit={onSubmit} className="flex h-full min-h-0 flex-col">
-      <div className="grid flex-1 min-h-0 content-start gap-4 overflow-y-auto p-1 pb-16 sm:grid-cols-2">
-        <FieldHint className="sm:col-span-2">{t('scheda.registryNote')}</FieldHint>
+      <div className="grid flex-1 min-h-0 content-start gap-4 overflow-y-auto p-1 pb-16 @sm:grid-cols-2">
+        <FieldHint className="@sm:col-span-2">{t('scheda.registryNote')}</FieldHint>
         <IndustrialDetailFields form={form} />
 
-        <Separator className="sm:col-span-2" />
+        <Separator className="@sm:col-span-2" />
         <PropertyIndustrialAreasManager propertyId={propertyId} />
 
-        <Separator className="sm:col-span-2" />
+        <Separator className="@sm:col-span-2" />
         <PropertyFeaturesSection
           propertyId={propertyId}
           category="industrial"

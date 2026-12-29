@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react'
+import PrivateShell from '@/components/layout/shell/PrivateShell'
 import type { ReactElement } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { PageHeaderProvider } from '@/app/contexts/PageHeaderContext'
@@ -33,7 +34,6 @@ const VideoHomePage = lazy(() => import('@/pages/Amministrazione/VideoHome/page'
 const AuditPage = lazy(() => import('@/pages/Amministrazione/Audit/page'))
 const Profilo = lazy(() => import('@/pages/account/Profilo'))
 const NotFound = lazy(() => import('@/pages/system/NotFound'))
-const Shell = lazy(() => import('@/components/layout/shell/Shell'))
 const SiteLayout = lazy(() => import('@/pages/Site/components/layout/SiteLayout'))
 const SiteHome = lazy(() => import('@/pages/Site/views/Home'))
 const SiteProperties = lazy(() => import('@/pages/Site/views/Properties'))
@@ -88,7 +88,7 @@ const routes: RouteConfig[] = [
   { path: '/operazioni/locazioni', element: <LocazioniPage /> },
   { path: '/operazioni/adeguamenti-canone', element: <AdeguamentiCanonePage /> },
   { path: '/operazioni/scadenziario', element: <ScadenziarioPage /> },
-  { path: '/marketing', element: <Marketing /> },
+  { path: '/marketing/:section?', element: <Marketing /> },
   { path: '/statistiche', element: <Statistiche /> },
   { path: '/notifiche', element: <Notifiche /> },
   { path: '/profilo', element: <Profilo /> },
@@ -114,9 +114,7 @@ function PrivateRoute() {
 
   return (
     <PageHeaderProvider>
-      <Suspense fallback={null}>
-        <Shell />
-      </Suspense>
+      <PrivateShell />
     </PageHeaderProvider>
   )
 }

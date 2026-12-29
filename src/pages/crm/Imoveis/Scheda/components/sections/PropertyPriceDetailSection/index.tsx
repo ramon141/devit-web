@@ -34,17 +34,17 @@ function PropertyPriceDetailSection({ form }: PropertyPriceDetailSectionProps) {
   }))
 
   return (
-    <div className="grid gap-4 sm:col-span-2 sm:grid-cols-2">
-      <Separator className="sm:col-span-2" />
-      <p className="text-sm font-medium sm:col-span-2">{t('scheda.priceDetailSection.title')}</p>
+    <div className="grid gap-4 @sm:col-span-2 @sm:grid-cols-2">
+      <Separator className="@sm:col-span-2" />
+      <p className="text-sm font-medium @sm:col-span-2">{t('scheda.priceDetailSection.title')}</p>
 
-      <div className="sm:col-span-2">
+      <div className="@sm:col-span-2">
         <FormFieldWrapper label={t('scheda.priceDetailSection.estimatedValueLabel')}>
           <Input {...register('estimatedValue')} type="number" />
         </FormFieldWrapper>
       </div>
 
-      <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2 @sm:col-span-2">
         {flagFields.map((flag) => (
           <Controller
             key={flag.name}

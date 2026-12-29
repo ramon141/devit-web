@@ -1,19 +1,37 @@
 {
+  "sections": {
+    "dashboard": {
+      "title": "Bacheca",
+      "description": "Segui gli invii e la connessione di e-mail e WhatsApp"
+    },
+    "invia": {
+      "title": "Invia campagna",
+      "description": "Scegli i destinatari, gli immobili e il messaggio da inviare"
+    },
+    "compativeis": {
+      "title": "Compatibili",
+      "description": "Invia ai clienti gli immobili adatti a ciò che cercano"
+    },
+    "storico": {
+      "title": "Storico",
+      "description": "Consulta le campagne inviate e il risultato di ciascuna"
+    },
+    "modelli": {
+      "title": "Modelli",
+      "description": "Crea e modifica i messaggi riutilizzabili"
+    },
+    "rimozioni": {
+      "title": "Rimozioni",
+      "description": "Vedi chi ha chiesto di non ricevere più comunicazioni"
+    }
+  },
   "index": {
-    "title": "Marketing",
-    "description": "Monitora le comunicazioni inviate ai clienti",
     "breadcrumb": "Marketing",
-    "dashboardTab": "Bacheca",
-    "inviaTab": "Invia campagna",
-    "storicoTab": "Storico",
-    "modelliTab": "Modelli",
-    "rimozioniTab": "Rimozioni",
     "emailTab": "E-mail Marketing",
     "whatsappTab": "WhatsApp Marketing",
     "whatsappHint": "Per inviare un messaggio, vai alla scheda dell'immobile o del cliente.",
     "comingSoonTitle": "Prossimamente",
-    "comingSoonDescription": "Area del proprietario, Customer Satisfaction, Gestim Analytics, Rivista dell'agenzia, Watermark e Gestione pubblicità.",
-    "matchesTab": "Compatibili"
+    "comingSoonDescription": "Area del proprietario, Customer Satisfaction, Gestim Analytics, Rivista dell'agenzia, Watermark e Gestione pubblicità."
   },
   "whatsappConnection": {
     "title": {
@@ -40,7 +58,9 @@
   },
   "channelStatusDashboard": {
     "total": "Totale (ultimi 30 giorni)",
-    "distributionByStatus": "Distribuzione per stato"
+    "distributionByStatus": "Distribuzione per stato",
+    "emptyTitle": "Nessun invio negli ultimi 30 giorni",
+    "emptyDescription": "Invia una campagna per seguire qui i risultati."
   },
   "templateChannelOptions": {
     "email": "E-mail",
@@ -135,15 +155,15 @@
     "newLabel": "Nuova rimozione"
   },
   "storicoTab": {
+    "noSubject": "Campagna senza oggetto",
+    "campaigns": "Campagne",
+    "readRate": "Tasso di lettura",
+    "ratio": "{{value}} di {{total}}",
     "campaign": "Campagna",
-    "channel": "Canale",
-    "sentAt": "Data invio",
-    "total": "Totale",
     "sent": "Inviate",
     "failed": "Fallite",
     "read": "Lette",
-    "empty": "Nessuna campagna inviata",
-    "untitled": "Campagna del {{date}}"
+    "empty": "Nessuna campagna inviata"
   },
   "campaignDetailDialog": {
     "title": "Dettaglio campagna",
@@ -161,7 +181,8 @@
     "recipientsTitle": "Destinatari",
     "propertiesTitle": "Immobili da allegare",
     "contentTitle": "Contenuto",
-    "whatsappDisabled": "Provider non configurato",
+    "whatsappChecking": "Verifica della connessione WhatsApp...",
+    "whatsappDisconnected": "Il WhatsApp marketing non è collegato. Collega il numero nella scheda Bacheca, in WhatsApp.",
     "searchPeoplePlaceholder": "Cerca persona...",
     "noPeople": "Nessuna persona trovata",
     "leadsTitle": "Lead",
@@ -267,6 +288,7 @@
       "pending": "Salvataggio contatto...",
       "success": "Contatto salvato",
       "error": "Impossibile salvare il contatto"
-    }
+    },
+    "score": "{{score}} di {{total}} criteri soddisfatti"
   }
 }

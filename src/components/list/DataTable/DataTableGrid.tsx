@@ -36,7 +36,7 @@ function DataTableGridRow<TRow>({
     <TableRow
       key={keyExtractor(row)}
       onClick={onRowClick ? () => onRowClick(row) : undefined}
-      className={cn('border-border/60 hover:bg-muted/40', onRowClick && 'cursor-pointer')}
+      className={cn('border-border/60 hover:bg-muted/40', onRowClick && 'cursor-pointer hover:bg-accent')}
     >
       {columns.map((column, index) => (
         <TableCell key={index} className={cn('px-4 py-1', column.cellClassName)}>

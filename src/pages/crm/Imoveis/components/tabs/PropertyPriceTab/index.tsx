@@ -43,7 +43,7 @@ function PropertyPriceTab({ form, onSubmit, propertyId }: PropertyPriceTabProps)
 
   return (
     <form id="property-tab-form-prezzo" noValidate onSubmit={handleSubmit} className="flex h-full min-h-0 flex-col">
-      <div className="grid flex-1 min-h-0 content-start gap-4 overflow-y-auto p-1 pb-16 sm:grid-cols-2">
+      <div className="grid flex-1 min-h-0 content-start gap-4 overflow-y-auto p-1 pb-16 @sm:grid-cols-2">
         {showSalePrice && (
           <div id="property-field-salePrice">
             <InputMoney
@@ -72,7 +72,7 @@ function PropertyPriceTab({ form, onSubmit, propertyId }: PropertyPriceTabProps)
 
         <div
           id="property-field-condoFee"
-          className={showSalePrice && showRentPrice ? 'sm:col-span-2' : undefined}
+          className={showSalePrice && showRentPrice ? '@sm:col-span-2' : undefined}
         >
           <InputMoney
             name="condoFee"

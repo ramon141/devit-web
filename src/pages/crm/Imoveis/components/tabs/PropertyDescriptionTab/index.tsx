@@ -37,7 +37,7 @@ function PropertyDescriptionTab({ form, onSubmit, propertyId }: PropertyDescript
 
   return (
     <form id="property-tab-form-descrizione" noValidate onSubmit={handleSubmit} className="flex h-full min-h-0 flex-col">
-      <div className="grid flex-1 min-h-0 content-start gap-4 overflow-y-auto p-1 pb-16 sm:grid-cols-2">
+      <div className="grid flex-1 min-h-0 content-start gap-4 overflow-y-auto p-1 pb-16 @sm:grid-cols-2">
         <FormFieldWrapper id="property-field-areaSqm" siteField="areaSqm" label={t('descriptionTab.areaLabel')} error={errors.areaSqm?.message}>
           <ControlledInput control={control} name="areaSqm" type="number" placeholder="90" />
         </FormFieldWrapper>
@@ -54,7 +54,7 @@ function PropertyDescriptionTab({ form, onSubmit, propertyId }: PropertyDescript
           <ControlledInput control={control} name="parkingSpots" type="number" placeholder="1" />
         </FormFieldWrapper>
 
-        <div className="grid gap-4 sm:col-span-2 lg:grid-cols-2">
+        <div className="grid gap-4 @sm:col-span-2 @2xl:grid-cols-2">
           <section className="grid content-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3">
             <div className="flex items-center gap-2 text-sm font-medium text-amber-900">
               <LockIcon className="size-4" />
@@ -97,8 +97,8 @@ function PropertyDescriptionTab({ form, onSubmit, propertyId }: PropertyDescript
           <ControlledInput control={control} name="tiktokUrl" type="url" placeholder={t('descriptionTab.socialPlaceholder')} />
         </FormFieldWrapper>
 
-        <Separator className="sm:col-span-2" />
-        <div className="sm:col-span-2">
+        <Separator className="@sm:col-span-2" />
+        <div className="@sm:col-span-2">
           <PropertyDescrizioneTab
             propertyId={propertyId ?? ''}
             additionalForm={additional.form}

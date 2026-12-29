@@ -61,7 +61,7 @@ function DettagliStatoFields({ form, canSeeInternalNote }: DettagliStatoFieldsPr
         <Input {...register('exposure')} placeholder={t('scheda.dettagliStatoFields.exposurePlaceholder')} />
       </FormFieldWrapper>
 
-      <div className="flex flex-wrap items-center gap-4 sm:col-span-2">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2 @sm:col-span-2">
         <Controller control={control} name="bareOwnership" render={({ field }) => (
           <label className={toggleBoxClass}>
             <Switch checked={field.value} onCheckedChange={field.onChange} />
@@ -93,7 +93,7 @@ function DettagliStatoFields({ form, canSeeInternalNote }: DettagliStatoFieldsPr
       </div>
 
       {canSeeInternalNote && (
-        <div className="sm:col-span-2">
+        <div className="@sm:col-span-2">
           <FormFieldWrapper
             label={t('scheda.dettagliStatoFields.internalNoteLabel')}
             hint={t('scheda.dettagliStatoFields.internalNoteHint')}
@@ -104,7 +104,7 @@ function DettagliStatoFields({ form, canSeeInternalNote }: DettagliStatoFieldsPr
         </div>
       )}
 
-      <div className="sm:col-span-2">
+      <div className="@sm:col-span-2">
         <FormFieldWrapper
           label={t('scheda.dettagliStatoFields.sharedNoteLabel')}
           hint={t('scheda.dettagliStatoFields.sharedNoteHint')}

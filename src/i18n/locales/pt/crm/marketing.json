@@ -1,19 +1,37 @@
 {
+  "sections": {
+    "dashboard": {
+      "title": "Painel",
+      "description": "Acompanhe os envios e a conexão do e-mail e do WhatsApp"
+    },
+    "invia": {
+      "title": "Enviar campanha",
+      "description": "Escolha os destinatários, os imóveis e a mensagem a enviar"
+    },
+    "compativeis": {
+      "title": "Compatíveis",
+      "description": "Envie aos clientes os imóveis que combinam com o que procuram"
+    },
+    "storico": {
+      "title": "Histórico",
+      "description": "Consulte as campanhas enviadas e o resultado de cada uma"
+    },
+    "modelli": {
+      "title": "Modelos",
+      "description": "Crie e edite as mensagens reutilizáveis"
+    },
+    "rimozioni": {
+      "title": "Descadastros",
+      "description": "Veja quem pediu para não receber mais comunicações"
+    }
+  },
   "index": {
-    "title": "Marketing",
-    "description": "Monitore as comunicações enviadas aos clientes",
     "breadcrumb": "Marketing",
-    "dashboardTab": "Painel",
-    "inviaTab": "Enviar campanha",
-    "storicoTab": "Histórico",
-    "modelliTab": "Modelos",
-    "rimozioniTab": "Descadastros",
     "emailTab": "E-mail Marketing",
     "whatsappTab": "WhatsApp Marketing",
     "whatsappHint": "Para enviar uma mensagem, vá até a ficha do imóvel ou do cliente.",
     "comingSoonTitle": "Em breve",
-    "comingSoonDescription": "Área do proprietário, Customer Satisfaction, Gestim Analytics, Revista da agência, Watermark e Gestão de publicidade.",
-    "matchesTab": "Compatíveis"
+    "comingSoonDescription": "Área do proprietário, Customer Satisfaction, Gestim Analytics, Revista da agência, Watermark e Gestão de publicidade."
   },
   "whatsappConnection": {
     "title": {
@@ -40,7 +58,9 @@
   },
   "channelStatusDashboard": {
     "total": "Total (últimos 30 dias)",
-    "distributionByStatus": "Distribuição por status"
+    "distributionByStatus": "Distribuição por status",
+    "emptyTitle": "Nenhum envio nos últimos 30 dias",
+    "emptyDescription": "Envie uma campanha para acompanhar os resultados aqui."
   },
   "templateChannelOptions": {
     "email": "E-mail",
@@ -135,15 +155,15 @@
     "newLabel": "Novo descadastro"
   },
   "storicoTab": {
+    "noSubject": "Campanha sem assunto",
+    "campaigns": "Campanhas",
+    "readRate": "Taxa de leitura",
+    "ratio": "{{value}} de {{total}}",
     "campaign": "Campanha",
-    "channel": "Canal",
-    "sentAt": "Data de envio",
-    "total": "Total",
     "sent": "Enviadas",
     "failed": "Falhas",
     "read": "Lidas",
-    "empty": "Nenhuma campanha enviada",
-    "untitled": "Campanha de {{date}}"
+    "empty": "Nenhuma campanha enviada"
   },
   "campaignDetailDialog": {
     "title": "Detalhe da campanha",
@@ -161,7 +181,8 @@
     "recipientsTitle": "Destinatários",
     "propertiesTitle": "Imóveis a anexar",
     "contentTitle": "Conteúdo",
-    "whatsappDisabled": "Provedor não configurado",
+    "whatsappChecking": "Verificando a conexão do WhatsApp...",
+    "whatsappDisconnected": "O WhatsApp de marketing não está conectado. Conecte o número na aba Painel, em WhatsApp.",
     "searchPeoplePlaceholder": "Buscar pessoa...",
     "noPeople": "Nenhuma pessoa encontrada",
     "leadsTitle": "Leads",
@@ -267,6 +288,7 @@
       "pending": "Salvando contato...",
       "success": "Contato salvo",
       "error": "Não foi possível salvar o contato"
-    }
+    },
+    "score": "{{score}} de {{total}} critérios atendidos"
   }
 }

@@ -48,19 +48,19 @@ function LandDetailFields({ form }: LandDetailFieldsProps) {
       <FormFieldWrapper label={t('scheda.landDetailFields.rightOfWayLabel')}>
         <Input {...register('rightOfWay')} />
       </FormFieldWrapper>
-      <div className="sm:col-span-2">
+      <div className="@sm:col-span-2">
         <FormFieldWrapper label={t('scheda.landDetailFields.preemptionRightsLabel')}>
           <Input {...register('preemptionRights')} />
         </FormFieldWrapper>
       </div>
 
-      <div className="sm:col-span-2">
+      <div className="@sm:col-span-2">
         <FormFieldWrapper label={t('scheda.landDetailFields.plantationsLabel')}>
           <Textarea {...register('plantations')} rows={2} />
         </FormFieldWrapper>
       </div>
 
-      <div className="flex items-center gap-4 sm:col-span-2">
+      <div className="flex items-center gap-4 @sm:col-span-2">
         <Controller control={control} name="hasExistingConstruction" render={({ field }) => (
           <label className={toggleBoxClass}>
             <Switch checked={field.value} onCheckedChange={field.onChange} />

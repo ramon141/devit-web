@@ -34,7 +34,7 @@ function PropertyGeneralTab({ form, onSubmit, propertyId }: PropertyGeneralTabPr
   return (
     <>
       <form id="property-tab-form-generale" noValidate onSubmit={onSubmit} className="flex h-full min-h-0 flex-col">
-        <div className="grid flex-1 min-h-0 content-start gap-4 overflow-y-auto p-1 pb-16 sm:grid-cols-2">
+        <div className="grid flex-1 min-h-0 content-start gap-4 overflow-y-auto p-1 pb-16 @sm:grid-cols-2">
           <FormFieldWrapper
             id="property-field-code"
             siteField="code"
@@ -57,7 +57,11 @@ function PropertyGeneralTab({ form, onSubmit, propertyId }: PropertyGeneralTabPr
 
           <PropertyCategoryOwnerFields control={control} errors={errors} onNewOwner={() => setNewOwnerOpen(true)} />
 
-          {showBroker && <PropertyResponsibleBrokerField control={control} errors={errors} />}
+          {showBroker && (
+            <div className="@sm:col-span-2 @2xl:col-span-1">
+              <PropertyResponsibleBrokerField control={control} errors={errors} />
+            </div>
+          )}
 
           <FormFieldWrapper
             id="property-field-purpose"
@@ -75,7 +79,7 @@ function PropertyGeneralTab({ form, onSubmit, propertyId }: PropertyGeneralTabPr
             />
           </FormFieldWrapper>
 
-          <div className={showBroker ? 'sm:col-span-2' : undefined}>
+          <div className={showBroker ? '@2xl:col-span-2' : undefined}>
             <FormFieldWrapper
               id="property-field-status"
               label={t('generalTab.statusLabel')}

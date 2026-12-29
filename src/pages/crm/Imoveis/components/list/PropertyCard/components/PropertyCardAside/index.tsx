@@ -20,9 +20,9 @@ function PropertyCardAside({ property }: PropertyCardAsideProps) {
   return (
     <div
       className="flex shrink-0 items-center justify-between gap-3 border-t border-border pt-3
-        sm:w-44 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0"
+        @3xl:w-44 @3xl:flex-col @3xl:items-end @3xl:border-t-0 @3xl:pt-0"
     >
-      <div className="sm:text-right">
+      <div className="@3xl:text-right">
         <p className="text-xl font-bold tracking-tight">{formatAmount(price)}</p>
 
         {property.condoFee != null && (

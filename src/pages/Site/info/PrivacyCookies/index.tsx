@@ -4,7 +4,7 @@ function PrivacyCookies() {
   const { t } = useTranslation('site')
 
   return (
-    <div className="mx-auto px-4 py-12">
+    <div className="container-devit py-12">
       <h1 className="text-2xl font-semibold">{t('privacyCookies.title')}</h1>
 
       <p className="mt-4 text-sm text-muted-foreground">

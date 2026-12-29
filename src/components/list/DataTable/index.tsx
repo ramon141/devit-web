@@ -5,6 +5,9 @@ import type { DataTableColumn } from '@/components/list/DataTable/types'
 
 export type { DataTableColumn }
 
+// Com o menu lateral aberto a tabela só cabe inteira a partir desta largura
+const TABLE_MIN_WIDTH = 1280
+
 type DataTableProps<TRow> = {
   columns: DataTableColumn<TRow>[]
   data: TRow[]
@@ -15,7 +18,7 @@ type DataTableProps<TRow> = {
 }
 
 function DataTable<TRow>({ isLoading = false, ...props }: DataTableProps<TRow>) {
-  const isDesktop = useIsDesktop()
+  const isDesktop = useIsDesktop(TABLE_MIN_WIDTH)
   const Component = isDesktop ? DataTableGrid : DataTableCards
 
   return <Component {...props} isLoading={isLoading} />

@@ -60,7 +60,10 @@ function SiteFooter() {
       </div>
 
       <div className="border-t border-site-line-dark">
-        <div className="container-devit flex flex-wrap items-center justify-between gap-4 py-6 text-[0.8rem] text-site-cream/55">
+        <div className={
+          'container-devit flex flex-col items-start gap-4 py-6 text-[0.8rem] text-site-cream/55 ' +
+          'xl:flex-row xl:items-center xl:justify-between'
+        }>
           <p>
             © {dayjs().year()} Devit Servizi Immobiliari. {dict.footer.rights}
           </p>

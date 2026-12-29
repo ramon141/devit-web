@@ -1,31 +1,21 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import DataTable, { type DataTableColumn } from '@/components/list/DataTable'
-import type { MarketingCampaignControllerList200Item } from '@/api/generated/models'
-import { formatDate, formatDateTime } from '@/shared/utils/format/formatDate'
+import DataTable from '@/components/list/DataTable'
 import { useCampaignHistory } from '@/pages/crm/Marketing/hooks/campaigns/useCampaignHistory'
+import HistorySummary from '@/pages/crm/Marketing/components/campaigns/StoricoTab/HistorySummary'
+import { useHistoryColumns } from '@/pages/crm/Marketing/components/campaigns/StoricoTab/useHistoryColumns'
 import CampaignDetailDialog from '@/pages/crm/Marketing/components/campaigns/CampaignDetailDialog'
 
 function StoricoTab() {
   const { t } = useTranslation('marketing')
   const { campaigns, isLoading } = useCampaignHistory()
+  const columns = useHistoryColumns()
   const [selectedCampaignId, setSelectedCampaignId] = useState<string | null>(null)
 
-  const columns: DataTableColumn<MarketingCampaignControllerList200Item>[] = [
-    {
-      header: t('storicoTab.campaign'),
-      cell: (row) => row.subject ?? t('storicoTab.untitled', { date: formatDateTime(row.sentAt) }),
-    },
-    { header: t('storicoTab.channel'), cell: (row) => t(`templateChannelOptions.${row.channel}`) },
-    { header: t('storicoTab.sentAt'), cell: (row) => formatDate(row.sentAt) },
-    { header: t('storicoTab.total'), cell: (row) => row.total ?? 0 },
-    { header: t('storicoTab.sent'), cell: (row) => row.sent ?? 0 },
-    { header: t('storicoTab.failed'), cell: (row) => row.failed ?? 0 },
-    { header: t('storicoTab.read'), cell: (row) => row.read ?? 0 },
-  ]
-
   return (
-    <>
+    <div className="grid gap-4">
+      <HistorySummary campaigns={campaigns} isLoading={isLoading} />
+
       <DataTable
         columns={columns}
         data={campaigns}
@@ -36,7 +26,7 @@ function StoricoTab() {
       />
 
       <CampaignDetailDialog campaignId={selectedCampaignId} onClose={() => setSelectedCampaignId(null)} />
-    </>
+    </div>
   )
 }
 

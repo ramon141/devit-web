@@ -8,12 +8,14 @@ type PropertyCardProps = {
 
 function PropertyCard({ property }: PropertyCardProps) {
   return (
-    <div
-      className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4
-        transition-colors hover:border-foreground/25 sm:flex-row"
-    >
-      <PropertyCardBody property={property} />
-      <PropertyCardAside property={property} />
+    <div className="@container">
+      <div
+        className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4
+          transition-colors hover:border-foreground/25 @3xl:flex-row"
+      >
+        <PropertyCardBody property={property} />
+        <PropertyCardAside property={property} />
+      </div>
     </div>
   )
 }

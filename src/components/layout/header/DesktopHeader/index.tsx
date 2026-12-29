@@ -31,7 +31,7 @@ function DesktopHeader() {
       </div>
 
       <div className="flex min-w-0 shrink items-center justify-end gap-3">
-        <SessionInfo className="min-w-0 max-w-56 text-right" />
+        <SessionInfo className="min-w-0 max-w-48 text-right xl:max-w-56" />
         <HeaderActions hideSearch className="flex items-center gap-1" />
       </div>
     </div>

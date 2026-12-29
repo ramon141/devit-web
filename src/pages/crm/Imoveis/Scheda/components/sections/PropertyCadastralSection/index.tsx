@@ -14,9 +14,9 @@ function PropertyCadastralSection({ form }: PropertyCadastralSectionProps) {
   const { register } = form
 
   return (
-    <div className="grid gap-4 sm:col-span-2 sm:grid-cols-3">
-      <p className="text-sm font-medium sm:col-span-3">{t('scheda.cadastralSection.title')}</p>
-      <FieldHint className="sm:col-span-3">{t('scheda.registryNote')}</FieldHint>
+    <div className="grid gap-4 @sm:col-span-2 @sm:grid-cols-3">
+      <p className="text-sm font-medium @sm:col-span-3">{t('scheda.cadastralSection.title')}</p>
+      <FieldHint className="@sm:col-span-3">{t('scheda.registryNote')}</FieldHint>
 
       <FormFieldWrapper label={t('scheda.cadastralSection.registeredAtLabel')}>
         <Input {...register('registeredAt')} />
@@ -39,7 +39,7 @@ function PropertyCadastralSection({ form }: PropertyCadastralSectionProps) {
       <FormFieldWrapper label={t('scheda.cadastralSection.subalternoLabel')}>
         <Input {...register('subalterno')} />
       </FormFieldWrapper>
-      <div className="sm:col-span-2">
+      <div className="@sm:col-span-2">
         <FormFieldWrapper label={t('scheda.cadastralSection.renditaLabel')}>
           <Input {...register('rendita')} type="number" />
         </FormFieldWrapper>

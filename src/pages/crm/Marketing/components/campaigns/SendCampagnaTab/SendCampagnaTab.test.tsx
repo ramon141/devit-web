@@ -4,6 +4,7 @@ import {
   getCommunicationOptOutControllerFindMockHandler,
   getMarketingCampaignControllerListMockHandler,
   getMarketingCampaignControllerSendMockHandler,
+  getMarketingWhatsappControllerStatusMockHandler,
   getPersonControllerFindMockHandler,
 } from '@/api/generated/api.msw'
 import type {
@@ -34,6 +35,7 @@ function setupBackend(peopleCount: number): Backend {
   )
 
   server.use(
+    getMarketingWhatsappControllerStatusMockHandler({ connected: true }),
     getPersonControllerFindMockHandler(people),
     getAddressControllerFindMockHandler([]),
     getCommunicationOptOutControllerFindMockHandler([]),
@@ -76,7 +78,10 @@ async function prepareWhatsappCampaign() {
     </>,
   )
 
-  await user.click(await screen.findByRole('button', { name: /whatsapp/i }))
+  const whatsappButton = () => screen.getByRole('button', { name: /^whatsapp$/i })
+
+  await waitFor(() => expect(whatsappButton()).not.toHaveAttribute('aria-disabled'))
+  await user.click(whatsappButton())
   await user.click(at(screen.getAllByRole('button', { name: /seleziona gruppo/i }), 0))
   await user.click(await screen.findByRole('button', { name: /aggiungi \d+ destinatari/i }))
 
@@ -147,5 +152,18 @@ describe('Marketing: envio de campanha', () => {
     await prepareWhatsappCampaign()
 
     expect(sendButton()).toBeDisabled()
+  })
+
+  it('WhatsApp desconectado fica desabilitado e explica o motivo', async () => {
+    setupBackend(1)
+    server.use(getMarketingWhatsappControllerStatusMockHandler({ connected: false }))
+
+    renderWithToasts(<SendCampagnaTab />)
+
+    const whatsapp = await screen.findByRole('button', { name: /^whatsapp$/i })
+
+    expect(whatsapp).toHaveAttribute('aria-disabled', 'true')
+    await userEvent.setup().click(whatsapp)
+    expect(await screen.findByText(/non è collegato/i)).toBeInTheDocument()
   })
 })

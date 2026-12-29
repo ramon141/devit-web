@@ -12,7 +12,7 @@ function PrefillBanner() {
   return (
     <div
       id="marketing-prefill-banner"
-      className="grid gap-2 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm lg:col-span-2"
+      className="grid gap-2 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm xl:col-span-2"
     >
       <p className="flex items-center gap-2 font-semibold text-amber-900">
         <SparklesIcon className="size-4" />

@@ -91,7 +91,7 @@ function PropertyScheda() {
         tourKey={tourKey}
         onEvent={handleJoyrideCallback}
       />
-      <TourFab onClick={startTour} className="bottom-24 lg:right-[20.5rem] lg:bottom-6" />
+      <TourFab onClick={startTour} className="bottom-24 lg:right-[15.5rem] lg:bottom-6 xl:right-[20.5rem]" />
 
       <PropertyDuplicateModal info={duplicateInfo} onClose={closeDuplicate} onConfirm={confirmDuplicate} />
 

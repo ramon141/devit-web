@@ -4,9 +4,10 @@ import { cn } from '@/shared/lib/utils'
 import { useTranslation } from 'react-i18next'
 import { Input } from '@/components/ui/form/input'
 import { Checkbox } from '@/components/ui/form/checkbox'
-import SelectField from '@/components/fields/SelectField'
+import SearchableSelect from '@/components/fields/SearchableSelect'
 import FormFieldWrapper from '@/components/form/FormFieldWrapper'
 import MultiSelectField from '@/components/fields/MultiSelectField'
+import GoToDateField from '@/pages/crm/Agenda/components/view/GoToDateField'
 import { useUserControllerFind } from '@/api/generated/api'
 import { getEventTypeOptions } from '@/pages/crm/Agenda/schemas/calendarEventSchema'
 import type { CalendarEventFilters } from '@/pages/crm/Agenda/hooks/useCalendarEventList'
@@ -15,9 +16,15 @@ type AgendaFiltersProps = {
   filters: CalendarEventFilters
   onChange: (filters: CalendarEventFilters) => void
   onGoToDate: (date: string) => void
+  onClearDate: () => void
 }
 
-function AgendaFilters({ filters, onChange, onGoToDate }: AgendaFiltersProps) {
+function AgendaFilters({
+  filters,
+  onChange,
+  onGoToDate,
+  onClearDate,
+}: AgendaFiltersProps) {
   const { t } = useTranslation('agenda')
   const { data: users } = useUserControllerFind()
   const userOptions = (users ?? []).map((user) => ({ value: user.id ?? '', label: user.fullName }))
@@ -28,7 +35,7 @@ function AgendaFilters({ filters, onChange, onGoToDate }: AgendaFiltersProps) {
 
   return (
     <div
-      className={cn('mb-3 grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-4', filterPanelClass)}
+      className={cn('mb-3 grid grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-4', filterPanelClass)}
     >
       <FormFieldWrapper label={t('agenda:filters.search')} htmlFor="agenda-search-filter">
         <Input
@@ -39,20 +46,14 @@ function AgendaFilters({ filters, onChange, onGoToDate }: AgendaFiltersProps) {
         />
       </FormFieldWrapper>
 
-      <FormFieldWrapper label={t('agenda:filters.goToDate')} htmlFor="agenda-goto-date">
-        <Input
-          id="agenda-goto-date"
-          type="date"
-          onChange={(event) => event.target.value && onGoToDate(event.target.value)}
-        />
-      </FormFieldWrapper>
+      <GoToDateField onGoToDate={onGoToDate} onClear={onClearDate} />
 
       <FormFieldWrapper
         id="agenda-type-filter"
         label={t('agenda:filters.type')}
         disabledReason={filters.onlyCalls ? t('agenda:filters.typeDisabledReason') : undefined}
       >
-        <SelectField
+        <SearchableSelect
           value={filters.type}
           onValueChange={(value) => update({ type: value })}
           options={getEventTypeOptions(t)}
@@ -71,7 +72,7 @@ function AgendaFilters({ filters, onChange, onGoToDate }: AgendaFiltersProps) {
         </label>
       </FormFieldWrapper>
 
-      <div id="agenda-visibleUsers-filter" className="sm:col-span-2 lg:col-span-4">
+      <div id="agenda-visibleUsers-filter" className="sm:col-span-2 xl:col-span-4">
         <MultiSelectField
           label={t('agenda:filters.visibleUsers')}
           placeholder={t('agenda:filters.visibleUsersPlaceholder')}

@@ -34,7 +34,7 @@ function PropertyRoomsManager({ propertyId }: PropertyRoomsManagerProps) {
   const roomTypeOptions = getRoomTypeOptions(t)
 
   return (
-    <div className="sm:col-span-2">
+    <div className="@sm:col-span-2">
       <p className="mb-2 text-sm font-medium">{t('scheda.roomsManager.title')}</p>
 
       <div className="grid gap-2">

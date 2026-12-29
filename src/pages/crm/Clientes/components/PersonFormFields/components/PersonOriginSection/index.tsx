@@ -63,7 +63,7 @@ function PersonOriginSection({ form }: PersonOriginSectionProps) {
       </FormFieldWrapper>
 
       {source === 'other' && (
-        <div className="sm:col-span-2">
+        <div className="@md:col-span-2">
           <FormFieldWrapper
             id="modal-field-acquisitionSourceOther"
             label={t('personFormFields.acquisitionSourceOther')}

@@ -22,7 +22,7 @@ function PropertyFlagsRow({ control }: PropertyFlagsRowProps) {
   const isAvailable = status === PropertyStatus.available
 
   return (
-    <div id="property-field-flags" className="flex flex-wrap items-center gap-4 sm:col-span-2">
+    <div id="property-field-flags" className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-2 @sm:col-span-2">
       <Controller
         control={control}
         name="featured"

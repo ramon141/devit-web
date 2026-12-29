@@ -20,7 +20,7 @@ function PersonExtraSection({ form }: PersonExtraSectionProps) {
 
   return (
     <FormSection icon={StickyNoteIcon} title={t('personFormSections.extra')}>
-      <div className="sm:col-span-2">
+      <div className="@md:col-span-2">
         <FormFieldWrapper
           id="modal-field-notes"
           label={t('personFormFields.notes')}
@@ -30,7 +30,7 @@ function PersonExtraSection({ form }: PersonExtraSectionProps) {
         </FormFieldWrapper>
       </div>
 
-      <div id="modal-field-active" className="sm:col-span-2">
+      <div id="modal-field-active" className="@md:col-span-2">
         <Controller
           control={control}
           name="active"

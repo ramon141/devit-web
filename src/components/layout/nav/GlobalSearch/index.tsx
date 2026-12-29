@@ -60,7 +60,7 @@ function GlobalSearch({ compact = false }: GlobalSearchProps) {
       >
         <SearchIcon className="size-4 shrink-0" />
         <span className="flex-1 truncate text-left">{t('globalSearch.placeholder')}</span>
-        <kbd className="rounded border border-input px-1 text-xs leading-5">{SHORTCUT_LABEL}</kbd>
+        <kbd className="hidden rounded border border-input px-1 text-xs leading-5 xl:inline">{SHORTCUT_LABEL}</kbd>
       </button>
 
       <GlobalSearchDialog open={open} onOpenChange={setOpen} />

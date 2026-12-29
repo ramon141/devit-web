@@ -27,8 +27,8 @@ const TITLE_BAR_CLASS = [
 ].join(' ')
 
 const RESIZE_HANDLE_CLASS = [
-  'absolute top-0 right-0 z-10 h-full w-2 touch-none rounded-r-xl',
-  'cursor-ew-resize hover:bg-primary/25',
+  'group absolute top-0 right-0 z-10 hidden h-full w-3 touch-none md:flex',
+  'cursor-ew-resize items-center justify-center rounded-r-xl hover:bg-primary/25',
 ].join(' ')
 
 // Envolve cada widget do painel com o menu de recolher/expandir e remover
@@ -81,7 +81,10 @@ function DashboardWidget({
         aria-label={t('widgetMenu.resize')}
         className={RESIZE_HANDLE_CLASS}
         {...resize.handlers}
-      />
+      >
+        {/* alça sempre visível para indicar que o card é redimensionável */}
+        <span className="h-10 w-1 rounded-full bg-muted-foreground/40 group-hover:bg-primary" />
+      </div>
     </div>
   )
 }

@@ -30,7 +30,8 @@ function ProposalFilters({ filters, onChange }: ProposalFiltersProps) {
   }
 
   return (
-    <div className="grid w-full grid-cols-2 items-end gap-2 sm:grid-cols-4">
+    <div className="@container w-full">
+      <div className="grid w-full grid-cols-2 items-end gap-2 @xl:grid-cols-3 @4xl:grid-cols-4">
       <FormFieldWrapper id="proposte-status-filter" label={t('filters.statusLabel')}>
         <SelectField
           value={filters.status}
@@ -71,14 +72,6 @@ function ProposalFilters({ filters, onChange }: ProposalFiltersProps) {
         onChange={(value) => update({ brokerCode: value })}
       />
 
-      <DateRangeTextPicker
-        id="proposte-date-filter"
-        label={t('filters.proposalDateFromLabel')}
-        from={filters.proposalDateFrom}
-        to={filters.proposalDateTo}
-        onChange={(from, to) => update({ proposalDateFrom: from, proposalDateTo: to })}
-      />
-
       <FormFieldWrapper id="proposte-order-filter" label={tCommon('recordOrderBy.label')}>
         <SelectField
           value={filters.orderBy}
@@ -88,13 +81,24 @@ function ProposalFilters({ filters, onChange }: ProposalFiltersProps) {
         />
       </FormFieldWrapper>
 
-      <Label id="proposte-onlyMine-filter" className={cn(toggleBoxEndClass, 'col-span-2')}>
+      <div className="@xl:col-span-2 @4xl:col-span-1">
+        <DateRangeTextPicker
+          id="proposte-date-filter"
+          label={t('filters.proposalDateFromLabel')}
+          from={filters.proposalDateFrom}
+          to={filters.proposalDateTo}
+          onChange={(from, to) => update({ proposalDateFrom: from, proposalDateTo: to })}
+        />
+      </div>
+
+      <Label id="proposte-onlyMine-filter" className={cn(toggleBoxEndClass, 'col-span-2 @xl:col-span-1')}>
         <Checkbox
           checked={filters.onlyMine}
           onCheckedChange={(checked) => update({ onlyMine: checked === true })}
         />
         {t('filters.onlyMine')}
       </Label>
+      </div>
     </div>
   )
 }

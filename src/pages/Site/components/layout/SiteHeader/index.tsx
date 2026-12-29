@@ -26,7 +26,7 @@ function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label={dict.nav.menu} className="hidden items-center gap-7 lg:flex">
+        <nav aria-label={dict.nav.menu} className="hidden items-center gap-7 xl:flex">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -42,7 +42,7 @@ function SiteHeader() {
           <LanguageSwitcher label={dict.nav.language} />
           <a
             href={SELL_URL}
-            className="hidden rounded-full bg-site-accent px-5 py-2.5 text-sm font-semibold text-site-ink transition-transform hover:scale-[1.03] sm:block"
+            className="hidden rounded-full bg-site-accent px-5 py-2.5 text-sm font-semibold text-site-ink whitespace-nowrap transition-transform hover:scale-[1.03] sm:block"
           >
             {dict.nav.sell}
           </a>
@@ -52,7 +52,7 @@ function SiteHeader() {
       {/* navegação em telas pequenas: rolagem horizontal */}
       <nav
         aria-label={dict.nav.menu}
-        className="flex gap-5 overflow-x-auto border-t border-site-line px-5 py-2.5 lg:hidden"
+        className="container-devit flex gap-5 overflow-x-auto border-t border-site-line py-2.5 xl:hidden"
       >
         {links.map((link) => (
           <Link key={link.href} to={link.href} className="whitespace-nowrap text-sm text-site-ink-soft">

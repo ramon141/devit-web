@@ -41,6 +41,7 @@ function PropertyCategoryOwnerFields({
       <FormFieldWrapper
         id="property-field-categoryId"
         siteField="categoryId"
+        className="@sm:col-span-2 @2xl:col-span-1"
         label={t('categoryOwnerFields.categoryLabel')}
         required
         error={errors.categoryId?.message}
@@ -54,7 +55,7 @@ function PropertyCategoryOwnerFields({
         />
       </FormFieldWrapper>
 
-      <div id="property-field-ownerId" className="flex items-end gap-2">
+      <div id="property-field-ownerId" className="flex items-end gap-2 @sm:col-span-2 @2xl:col-span-1">
         <div className="min-w-0 flex-1">
           <Controller
             control={control}

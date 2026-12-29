@@ -22,7 +22,7 @@ function PropertyFiltersCheckboxes({ filters, update }: PropertyFiltersCheckboxe
         {t('filters.onlyMine')}
       </label>
 
-      <label className={cn(toggleBoxEndClass, 'sm:col-span-3')}>
+      <label className={cn(toggleBoxEndClass, '@4xl:col-span-3')}>
         <Checkbox
           checked={filters.onlyPrestige}
           onCheckedChange={(checked) => update({ onlyPrestige: checked === true })}
@@ -30,7 +30,7 @@ function PropertyFiltersCheckboxes({ filters, update }: PropertyFiltersCheckboxe
         {t('filters.onlyPrestige')}
       </label>
 
-      <label className={cn(toggleBoxEndClass, 'sm:col-span-3')}>
+      <label className={cn(toggleBoxEndClass, '@lg:col-span-2 @4xl:col-span-3')}>
         <Checkbox
           checked={filters.onlyAuction}
           onCheckedChange={(checked) => update({ onlyAuction: checked === true })}

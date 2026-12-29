@@ -35,7 +35,7 @@ function PropertyFeesManager({ propertyId }: PropertyFeesManagerProps) {
   const feeFrequencyOptions = getFeeFrequencyOptions(t)
 
   return (
-    <div className="sm:col-span-2">
+    <div className="@sm:col-span-2">
       <p className="mb-2 text-sm font-medium">{t('scheda.feesManager.title')}</p>
 
       <div className="grid gap-2">

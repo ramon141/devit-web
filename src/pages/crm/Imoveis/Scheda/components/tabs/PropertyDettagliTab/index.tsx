@@ -16,7 +16,7 @@ function PropertyDettagliTab({ propertyId, categoryId, canSeeInternalNote, onNex
 
   return (
     <form id="property-tab-form-dettagli" noValidate onSubmit={onSubmit} className="flex h-full min-h-0 flex-col">
-      <div className="grid flex-1 min-h-0 content-start gap-4 overflow-y-auto p-1 pb-16 sm:grid-cols-2">
+      <div className="grid flex-1 min-h-0 content-start gap-4 overflow-y-auto p-1 pb-16 @sm:grid-cols-2">
         <DettagliMainFields form={form} categoryId={categoryId} />
         <DettagliStatoFields form={form} canSeeInternalNote={canSeeInternalNote} />
       </div>

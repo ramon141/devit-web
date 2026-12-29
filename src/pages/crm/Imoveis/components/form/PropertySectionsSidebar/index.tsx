@@ -49,7 +49,7 @@ function SectionItem({ section, isActive, fields, onSelect }: SectionItemProps) 
       className={cn(
         'flex shrink-0 items-start gap-2 rounded-lg border-l-[3px]',
         'border-transparent px-2.5 py-2 text-left text-sm',
-        'whitespace-nowrap text-foreground transition-colors',
+        'whitespace-nowrap text-foreground transition-colors lg:whitespace-normal',
         'hover:bg-accent disabled:pointer-events-none disabled:opacity-50',
         isActive && 'border-primary bg-accent font-semibold'
       )}
@@ -126,7 +126,7 @@ function PropertySectionsSidebar(props: PropertySectionsSidebarProps) {
   return (
     <aside
       className={cn(
-        'order-first flex shrink-0 flex-col gap-3 lg:order-last lg:w-72',
+        'order-first flex shrink-0 flex-col gap-3 lg:order-last lg:w-52 xl:w-72',
         'lg:max-h-full lg:self-start lg:overflow-y-auto lg:rounded-xl',
         'lg:border lg:border-border lg:bg-card lg:p-3'
       )}
@@ -166,7 +166,7 @@ function PropertySectionsSidebar(props: PropertySectionsSidebarProps) {
           {t('sitePreview.button')}
         </Button>
 
-        <div id="property-sidebar-actions" className="flex justify-end gap-2">
+        <div id="property-sidebar-actions" className="flex flex-wrap justify-end gap-2">
           <Button type="button" variant="outline" onClick={props.onCancel}>
             <XIcon data-icon="inline-start" />
             {t('formFields.cancel')}

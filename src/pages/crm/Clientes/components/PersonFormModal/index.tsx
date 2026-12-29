@@ -61,7 +61,7 @@ function PersonFormModal({
           id="modal-btn-actions"
           onCancel={() => onOpenChange(false)}
           isSubmitting={isSubmitting}
-          className="sticky bottom-0 -mx-4 -mb-4 border-t bg-popover/90 px-4 py-3 backdrop-blur"
+          className="sticky -bottom-4 -mx-4 -mb-4 border-t bg-popover/90 px-4 py-3 backdrop-blur"
         />
       </form>
     </ModalRegister>

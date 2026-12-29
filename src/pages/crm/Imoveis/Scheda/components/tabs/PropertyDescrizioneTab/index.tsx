@@ -31,15 +31,15 @@ function PropertyDescrizioneTab({
   if (isLoadingDetail) return null
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="grid gap-4 @sm:grid-cols-2">
       <PropertyAdditionalSection form={additionalForm} />
-      <Separator className="sm:col-span-2" />
+      <Separator className="@sm:col-span-2" />
       <PropertyRoomsManager propertyId={propertyId} />
-      <Separator className="sm:col-span-2" />
+      <Separator className="@sm:col-span-2" />
       <PropertyHeatingSection form={heatingForm} />
-      <Separator className="sm:col-span-2" />
+      <Separator className="@sm:col-span-2" />
       <PropertyCadastralSection form={cadastralForm} />
-      <Separator className="sm:col-span-2" />
+      <Separator className="@sm:col-span-2" />
       <PropertyFeaturesSection
         propertyId={propertyId}
         category="amenity"

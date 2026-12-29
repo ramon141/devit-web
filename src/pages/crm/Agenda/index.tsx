@@ -23,6 +23,7 @@ import TourFab from '@/components/feedback/TourFab'
 import { useAgendaTour, MODAL_TOUR_START_STEP } from '@/pages/crm/Agenda/hooks/useAgendaTour'
 import { useTourModalSync } from '@/shared/hooks/tour/useTourModalSync'
 import type { CalendarEventWithRelations } from '@/api/generated/models'
+import { useCalendarAutoResize } from '@/pages/crm/Agenda/hooks/useCalendarAutoResize'
 import { useCalendarEventList } from '@/pages/crm/Agenda/hooks/useCalendarEventList'
 import { useDeleteCalendarEvent } from '@/pages/crm/Agenda/hooks/useDeleteCalendarEvent'
 import { useRescheduleCalendarEvent } from '@/pages/crm/Agenda/hooks/useRescheduleCalendarEvent'
@@ -54,6 +55,8 @@ function Agenda() {
   const hoverOpenTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const overCard = useRef(false)
   const calendarRef = useRef<FullCalendar>(null)
+  const calendarBoxRef = useRef<HTMLDivElement>(null)
+  useCalendarAutoResize(calendarRef, calendarBoxRef)
   const { run, stepIndex, tourKey, steps, handleJoyrideCallback, startTour, stopTour } =
     useAgendaTour()
 
@@ -148,6 +151,13 @@ function Agenda() {
     calendarRef.current?.getApi().changeView('timeGridDay', date)
   }
 
+  // só sai da visão de dia; semana, mês e lista ficam como estão
+  function handleClearDate() {
+    const api = calendarRef.current?.getApi()
+
+    if (api?.view.type === 'timeGridDay') api.changeView('dayGridMonth')
+  }
+
   function handleDatesSet(arg: DatesSetArg) {
     closeHoverCard()
     setRange({ start: arg.start.toISOString(), end: arg.end.toISOString() })
@@ -203,9 +213,10 @@ function Agenda() {
         filters={filters}
         onChange={setFilters}
         onGoToDate={handleGoToDate}
+        onClearDate={handleClearDate}
       />
 
-      <div id="agenda-calendar" className="devit-calendar rounded-xl bg-card p-3">
+      <div ref={calendarBoxRef} id="agenda-calendar" className="devit-calendar rounded-xl bg-card p-3">
         <FullCalendar
           ref={calendarRef}
           plugins={[dayGridPlugin, timeGridPlugin, listPlugin, interactionPlugin]}

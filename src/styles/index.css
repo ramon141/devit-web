@@ -299,9 +299,9 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes wlc-progress {
+@keyframes wlc-loading {
   from { transform: translateX(-100%); }
-  to { transform: translateX(0%); }
+  to { transform: translateX(200%); }
 }
 
 @keyframes wlc-bar-grow {
@@ -357,6 +357,29 @@ body {
 .devit-calendar .fc .fc-toolbar-title {
   font-size: 1.05rem;
   font-weight: 600;
+}
+
+.devit-calendar {
+  container-type: inline-size;
+}
+
+.devit-calendar .fc .fc-toolbar-chunk {
+  display: flex;
+  align-items: center;
+}
+
+/* Calendário estreito: o título ganha uma linha só dele e os botões não quebram */
+@container (max-width: 800px) {
+  .devit-calendar .fc .fc-header-toolbar {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .devit-calendar .fc .fc-toolbar-chunk:nth-child(2) {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 .devit-calendar .fc .fc-daygrid-day-frame,

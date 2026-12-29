@@ -24,7 +24,7 @@ function PropertyOwnersManager({ propertyId }: PropertyOwnersManagerProps) {
   } = usePersonSearchOptions(personId)
 
   return (
-    <div className="grid gap-3 sm:col-span-2">
+    <div className="grid gap-3 @sm:col-span-2">
       <p className="text-sm font-medium">{t('scheda.ownersManager.title')}</p>
 
       {owners.map((owner) => (
@@ -37,7 +37,7 @@ function PropertyOwnersManager({ propertyId }: PropertyOwnersManagerProps) {
       ))}
 
       <div className="flex flex-wrap items-end gap-2">
-        <div className="min-w-52 flex-1">
+        <div className="w-full">
           <SearchableSelect
             label={t('scheda.ownersManager.ownerLabel')}
             value={personId}

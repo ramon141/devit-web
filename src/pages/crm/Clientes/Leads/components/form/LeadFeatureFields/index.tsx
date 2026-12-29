@@ -46,7 +46,7 @@ function LeadFeatureFields({ form }: LeadFeatureFieldsProps) {
     <div id="modal-field-features" className="grid gap-2 sm:col-span-2">
       <span className="text-sm font-medium">{t('leadFormFields.features')}</span>
 
-      <div className="flex flex-wrap gap-x-6 gap-y-2">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {FEATURES.map((feature) => (
           <Controller
             key={feature}

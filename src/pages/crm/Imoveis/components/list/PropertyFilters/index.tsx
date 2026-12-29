@@ -32,8 +32,8 @@ function PropertyFilters({ filters, onChange }: PropertyFiltersProps) {
   }
 
   return (
-    <div className="grid w-full">
-      <div className="grid grid-cols-2 items-end gap-2 sm:grid-cols-6">
+    <div className="@container grid w-full">
+      <div className="grid grid-cols-2 items-end gap-2 @lg:grid-cols-3 @4xl:grid-cols-6">
         <PropertyFiltersCategoryPurposeStatus filters={filters} categoryOptions={categoryOptions} update={update} />
         <PropertyFiltersPriceRangeToggle
           filters={filters}
@@ -51,7 +51,7 @@ function PropertyFilters({ filters, onChange }: PropertyFiltersProps) {
         )}
       >
         <div className="min-h-0 overflow-hidden">
-          <div className="mt-2 grid grid-cols-2 items-end gap-2 rounded-lg border border-border p-3 sm:grid-cols-6">
+          <div className="mt-2 grid grid-cols-2 items-end gap-2 rounded-lg border border-border p-3 @lg:grid-cols-3 @4xl:grid-cols-6">
             <PropertyFiltersOwnerOrderBy filters={filters} update={update} />
             <PropertyFiltersRoomsRange filters={filters} update={update} />
             <PropertyFiltersAreaCity filters={filters} cities={cities} update={update} />

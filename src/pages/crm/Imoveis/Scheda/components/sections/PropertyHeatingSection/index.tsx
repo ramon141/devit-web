@@ -24,9 +24,9 @@ function PropertyHeatingSection({ form }: PropertyHeatingSectionProps) {
   ]
 
   return (
-    <div className="grid gap-4 sm:col-span-2 sm:grid-cols-2">
-      <p className="text-sm font-medium sm:col-span-2">{t('scheda.heatingSection.title')}</p>
-      <FieldHint className="sm:col-span-2">{t('scheda.registryNote')}</FieldHint>
+    <div className="grid gap-4 @sm:col-span-2 @sm:grid-cols-2">
+      <p className="text-sm font-medium @sm:col-span-2">{t('scheda.heatingSection.title')}</p>
+      <FieldHint className="@sm:col-span-2">{t('scheda.registryNote')}</FieldHint>
 
       <FormFieldWrapper label={t('scheda.heatingSection.typeLabel')}>
         <Controller control={control} name="heatingType" render={({ field }) => (
@@ -49,7 +49,7 @@ function PropertyHeatingSection({ form }: PropertyHeatingSectionProps) {
       </FormFieldWrapper>
 
       <Controller control={control} name="hasRadiators" render={({ field }) => (
-        <label className={cn(toggleBoxEndClass, 'sm:col-span-2')}>
+        <label className={cn(toggleBoxEndClass, '@sm:col-span-2')}>
           <Switch checked={field.value} onCheckedChange={field.onChange} />
           {t('scheda.heatingSection.hasRadiators')}
         </label>

@@ -9,9 +9,11 @@ const FADE_OUT_MS = 300
 
 type WelcomeScreenProps = {
   onComplete: () => void
+  // a tela só fecha quando o que está por trás já pode ser mostrado
+  ready: boolean
 }
 
-function WelcomeScreen({ onComplete }: WelcomeScreenProps) {
+function WelcomeScreen({ onComplete, ready }: WelcomeScreenProps) {
   const { t } = useTranslation('login')
   const words = t('welcomeScreen.title').split(' ')
   const [visibleCount, setVisibleCount] = useState(0)
@@ -23,9 +25,11 @@ function WelcomeScreen({ onComplete }: WelcomeScreenProps) {
       return () => clearTimeout(timer)
     }
 
+    if (!ready) return
+
     const closeTimer = setTimeout(() => setClosing(true), COMPLETE_DELAY_MS)
     return () => clearTimeout(closeTimer)
-  }, [visibleCount, words.length])
+  }, [visibleCount, words.length, ready])
 
   useEffect(() => {
     if (!closing) return
@@ -59,7 +63,7 @@ function WelcomeScreen({ onComplete }: WelcomeScreenProps) {
         </div>
 
         <div className="h-1 w-48 overflow-hidden rounded-full bg-muted">
-          <div className="h-full w-full animate-[wlc-progress_2.6s_linear_forwards] bg-gradient-to-r from-primary via-amber-400 to-primary" />
+          <div className="h-full w-1/2 animate-[wlc-loading_1.2s_ease-in-out_infinite] bg-primary" />
         </div>
       </div>
     </div>

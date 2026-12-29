@@ -38,9 +38,9 @@ function PropertySummary({ property }: { property: SiteDetail }) {
       </p>
       <NegotiableNote negotiable={hasPrice && property.detail?.negotiable} />
 
-      <section className="mt-10" aria-labelledby="specs">
+      <section className="@container mt-10" aria-labelledby="specs">
         <SectionTitle id="specs">{dict.property.details}</SectionTitle>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-5 @lg:grid-cols-3">
           {[...buildSpecs(property, locale, dict), ...buildExtraSpecs(property, dict), ...buildListingSpecs(property, locale, dict)].map((spec, index) => (
             <div key={`${spec.label}-${index}`} className="min-w-0">
               <dt className="text-[0.78rem] text-site-muted">{spec.label}</dt>

@@ -71,7 +71,7 @@
   },
   "formFields": {
     "origin": "Origem do compromisso",
-    "originPlaceholder": "Por qual canal o cliente encontrou o imóvel",
+    "originPlaceholder": "Selecione o canal de origem",
     "originHint": "Canal pelo qual o cliente encontrou o imóvel. Siglas exibidas na agenda: IM = Immobiliare.it, S = Redes sociais, C = Placa, V = Vitrine, P = Proposto pela imobiliária.",
     "title": "Título",
     "titlePlaceholder": "Visita ao imóvel com cliente",
@@ -201,7 +201,8 @@
     "onlyCalls": "Mostrar só ligações",
     "visibleUsers": "Calendários a visualizar",
     "visibleUsersPlaceholder": "Adicionar colega",
-    "goToDate": "Ir para a data"
+    "goToDate": "Ir para a data",
+    "clearDate": "Limpar data"
   },
   "hoverCard": {
     "timeRange": "{{date}} das {{start}} às {{end}}",

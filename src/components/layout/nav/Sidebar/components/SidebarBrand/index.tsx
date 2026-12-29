@@ -32,7 +32,7 @@ function SidebarBrand({ expanded, open, onToggle }: SidebarBrandProps) {
           type="button"
           onClick={onToggle}
           title={label}
-          className="flex size-8 items-center justify-center rounded-lg bg-white/10 text-sidebar-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+          className="flex size-8 cursor-pointer items-center justify-center rounded-lg bg-white/10 text-sidebar-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
         >
           {open ? <ChevronLeft size={16} /> : <ChevronRight size={16} />}
           <span className="sr-only">{label}</span>

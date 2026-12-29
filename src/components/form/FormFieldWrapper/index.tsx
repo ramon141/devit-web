@@ -58,7 +58,7 @@ function FormFieldWrapper({
         {siteField && <SiteFieldBadge siteField={siteField} />}
         {hint && (
           <Tooltip>
-            <TooltipTrigger render={<InfoIcon className="size-4 text-muted-foreground" />} />
+            <TooltipTrigger render={<InfoIcon className="-my-0.5 size-4 text-muted-foreground" />} />
             <TooltipContent className={typeof hint === 'string' ? 'max-w-xs' : 'max-w-sm'}>{hint}</TooltipContent>
           </Tooltip>
         )}

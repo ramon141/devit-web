@@ -1,11 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import dayjs, { type Dayjs } from 'dayjs'
+import { useIsDesktop } from '@/shared/hooks/ui/useIsDesktop'
 import RangeMonth from './RangeMonth'
 import { type DateRangeValue, type RangePosition, nextRange } from './rangeUtils'
-
-const CALENDARS_COUNT = 2
-
-const CALENDAR_INDEXES = Array.from({ length: CALENDARS_COUNT }, (_, index) => index)
 
 const FOCUSABLE_DAY_SELECTOR = '[role="gridcell"][tabindex="0"]'
 
@@ -40,6 +37,9 @@ function RangeCalendar(props: RangeCalendarProps) {
   const [hovered, setHovered] = useState<Dayjs | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const { position, handleSelect } = useRangeSelection(props)
+  // dois meses lado a lado não cabem no celular
+  const calendarsCount = useIsDesktop() ? 2 : 1
+  const calendarIndexes = Array.from({ length: calendarsCount }, (_, index) => index)
 
   // Ao abrir, o dia de referência recebe o foco
   useEffect(() => {
@@ -48,8 +48,8 @@ function RangeCalendar(props: RangeCalendarProps) {
 
   return (
     <div ref={containerRef} className="flex">
-      {CALENDAR_INDEXES.map((index) => (
-        <div key={index} className={index < CALENDARS_COUNT - 1 ? 'border-r border-border' : undefined}>
+      {calendarIndexes.map((index) => (
+        <div key={index} className={index < calendarsCount - 1 ? 'border-r border-border' : undefined}>
           <RangeMonth
             month={baseMonth.add(index, 'month')}
             range={value}
@@ -57,7 +57,7 @@ function RangeCalendar(props: RangeCalendarProps) {
             position={position}
             focusDay={value[0] ?? dayjs()}
             showPrevious={index === 0}
-            showNext={index === CALENDARS_COUNT - 1}
+            showNext={index === calendarsCount - 1}
             onPrevious={() => setBaseMonth(baseMonth.subtract(1, 'month'))}
             onNext={() => setBaseMonth(baseMonth.add(1, 'month'))}
             onSelect={handleSelect}

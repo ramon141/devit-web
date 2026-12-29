@@ -18,9 +18,15 @@ function CalendarEventChip({ arg }: CalendarEventChipProps) {
   const isCallDone = event.type === CalendarEventType.call_completed
   const isCallTodo = event.type === CalendarEventType.call_scheduled
 
+  // na semana a coluna é estreita: o horário ocupa uma linha e o título vai para a de baixo
+  const isWeek = arg.view.type === 'timeGridWeek'
+  const wrap = isWeek ? 'h-full flex-wrap content-start' : ''
+
   return (
-    <div className={`flex w-full items-center gap-1 overflow-hidden ${isCallDone ? 'opacity-60' : ''}`}>
-      {showTime && <span>{arg.timeText}</span>}
+    <div
+      className={`flex w-full items-center gap-1 overflow-hidden ${wrap} ${isCallDone ? 'opacity-60' : ''}`}
+    >
+      {showTime && <span className={`whitespace-nowrap ${isWeek ? 'basis-full' : ''}`}>{arg.timeText}</span>}
 
       <span
         className="size-2 shrink-0 rounded-full ring-1 ring-white"
@@ -36,7 +42,9 @@ function CalendarEventChip({ arg }: CalendarEventChipProps) {
       {isCallTodo && <Phone className="size-3 shrink-0" />}
       {isCallDone && <Check className="size-3 shrink-0" />}
 
-      <span className={`truncate ${isCallDone ? 'line-through' : ''}`}>{arg.event.title}</span>
+      <span className={`truncate ${isWeek ? 'flex-1 basis-0' : ''} ${isCallDone ? 'line-through' : ''}`}>
+        {arg.event.title}
+      </span>
     </div>
   )
 }

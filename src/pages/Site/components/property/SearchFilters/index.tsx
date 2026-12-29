@@ -16,7 +16,7 @@ type SearchFiltersProps = {
 
 const HERO_FORM =
   'grid gap-4 rounded-2xl bg-white/95 p-6 text-site-ink shadow-[0_20px_60px_-20px_rgb(11_11_11/0.35)] ' +
-  'backdrop-blur sm:grid-cols-2 lg:grid-cols-5'
+  'backdrop-blur sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5'
 
 /**
  * Formulário de busca: cada combinação de filtro vira query string em
@@ -95,7 +95,7 @@ function SearchFilters({ current, variant = 'panel' }: SearchFiltersProps) {
 
       {!compact && <PanelFields dict={dict} register={register} />}
 
-      <div className={compact ? 'flex items-end' : 'flex flex-wrap gap-3 pt-1'}>
+      <div className={compact ? 'flex items-end lg:col-span-2 xl:col-span-1' : 'flex flex-wrap gap-3 pt-1'}>
         <Button type="submit" className="w-full">
           <SearchIcon data-icon="inline-start" />
           {dict.search.submit}

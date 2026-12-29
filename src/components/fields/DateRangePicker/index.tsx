@@ -37,7 +37,8 @@ function DateRangePicker({ label, value, onChange, id }: DateRangePickerProps) {
   const invalid = hasOnlyStart && (open || isIncompleteFromCalendar)
 
   return (
-    <FormFieldWrapper id={id} label={label} htmlFor={inputId}>
+    // no celular ocupa a linha inteira: o período não cabe em meia largura
+    <FormFieldWrapper id={id} label={label} htmlFor={inputId} className="max-sm:col-span-full">
       <div ref={anchorRef} className="relative">
         <Input
           id={inputId}

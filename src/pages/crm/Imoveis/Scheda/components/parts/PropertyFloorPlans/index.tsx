@@ -38,7 +38,7 @@ function PropertyFloorPlans({ propertyId }: PropertyFloorPlansProps) {
       {floorPlans.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t('scheda.floorPlans.empty')}</p>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 @sm:grid-cols-3 @2xl:grid-cols-5">
           {floorPlans.map((plan) => (
             <div key={plan.id} className="overflow-hidden rounded-lg ring-1 ring-border">
               {plan.attachment?.mimeType?.startsWith('image/') && plan.attachment.url ? (

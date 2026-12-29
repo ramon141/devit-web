@@ -4,6 +4,10 @@
     position: relative;
     overflow: hidden;
   }
+  /* o nome começa abaixo da marca-d'água */
+  .founder h3 {
+    margin-top: 3.5rem;
+  }
   .founder-mark {
     position: absolute;
     right: 14px;

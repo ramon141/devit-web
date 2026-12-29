@@ -42,10 +42,10 @@ export const buildMonthWeeks = (month: Dayjs): (Dayjs | null)[][] => {
   return weeks
 }
 
-// Primeira letra da abreviação do dia da semana (mesmo critério do MUI)
+// Primeira letra do nome do dia: a abreviação em português começa por número ("2ª")
 export const buildWeekdayLabels = (): string[] =>
   Array.from({ length: DAYS_PER_WEEK }, (_, index) =>
-    dayjs().startOf('week').add(index, 'day').format('dd').charAt(0).toUpperCase()
+    dayjs().startOf('week').add(index, 'day').format('dddd').charAt(0).toUpperCase()
   )
 
 // Regra do MUI: início → fim; fim antes do início recomeça; início novo depois do fim limpa o fim

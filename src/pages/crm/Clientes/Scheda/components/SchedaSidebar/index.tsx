@@ -58,7 +58,7 @@ function SchedaSidebar({
               onClick={() => onSelect(section.value)}
               className={cn(
                 'flex shrink-0 items-center gap-2 rounded-lg border-l-[3px]',
-                'border-transparent px-2.5 py-2 text-left text-sm',
+                'border-transparent px-2.5 py-2 text-left text-sm lg:py-1.5',
                 'whitespace-nowrap text-foreground transition-colors hover:bg-accent',
                 isActive && 'border-primary bg-accent font-semibold'
               )}
@@ -75,13 +75,13 @@ function SchedaSidebar({
       </div>
 
       {activeValue === 'dati' && (
-        <div className="flex justify-end gap-2">
-          <Button type="button" variant="outline" onClick={onCancel}>
+        <div className="flex justify-end gap-2 lg:sticky lg:-bottom-3 lg:-mb-3 lg:bg-card lg:py-3">
+          <Button type="button" variant="outline" size="sm" onClick={onCancel}>
             <XIcon data-icon="inline-start" />
             {tImoveis('formFields.cancel')}
           </Button>
 
-          <Button type="submit" form={formId}>
+          <Button type="submit" size="sm" form={formId}>
             <SaveIcon data-icon="inline-start" />
             {t('schedaDati.saveButton')}
           </Button>

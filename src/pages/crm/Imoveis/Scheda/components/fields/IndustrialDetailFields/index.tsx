@@ -35,7 +35,7 @@ function IndustrialDetailFields({ form }: IndustrialDetailFieldsProps) {
         <Input {...register('allowedActivities')} />
       </FormFieldWrapper>
 
-      <div className="flex items-center gap-4 sm:col-span-2">
+      <div className="flex items-center gap-4 @sm:col-span-2">
         <Controller control={control} name="hasOverheadCrane" render={({ field }) => (
           <label className={toggleBoxClass}>
             <Switch checked={field.value} onCheckedChange={field.onChange} />

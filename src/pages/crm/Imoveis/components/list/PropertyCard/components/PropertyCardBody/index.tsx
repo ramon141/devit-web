@@ -19,7 +19,7 @@ function PropertyCardBody({ property }: PropertyCardBodyProps) {
   const region = property.address?.region
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-4 sm:flex-row">
+    <div className="flex min-w-0 flex-1 flex-col gap-4 @lg:flex-row">
       <div
         className="flex h-36 w-full shrink-0 items-center justify-center overflow-hidden
           rounded-lg bg-muted sm:w-48"

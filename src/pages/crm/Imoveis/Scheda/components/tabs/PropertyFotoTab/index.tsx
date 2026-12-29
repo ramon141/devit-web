@@ -98,7 +98,7 @@ function PropertyFotoTab({ propertyId }: PropertyFotoTabProps) {
       {photos.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t('scheda.fotoTab.empty')}</p>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 @sm:grid-cols-3 @2xl:grid-cols-5">
           {photos.map((photo) => (
             <PhotoCard key={photo.id} photo={photo} onSetCover={setCover} onRemove={removePhoto} />
           ))}

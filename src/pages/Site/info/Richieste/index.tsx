@@ -71,7 +71,7 @@ function Richieste() {
         />
 
         {requestType === 'search' && (
-          <div>
+          <div className="space-y-1.5">
             <Label htmlFor="maxBudget">{t('richieste.maxBudgetLabel')}</Label>
             <Input id="maxBudget" type="number" min={0} {...register('maxBudget')} />
             {errors.maxBudget && (
@@ -80,13 +80,13 @@ function Richieste() {
           </div>
         )}
 
-        <div>
+        <div className="space-y-1.5">
           <Label htmlFor="name">{t('richieste.nameLabel')}</Label>
           <Input id="name" {...register('name')} />
           {errors.name && <p className="mt-1 text-sm text-destructive">{errors.name.message}</p>}
         </div>
 
-        <div>
+        <div className="space-y-1.5">
           <Label htmlFor="email">{t('richieste.emailLabel')}</Label>
           <Input id="email" type="email" {...register('email')} />
           {errors.email && (
@@ -94,7 +94,7 @@ function Richieste() {
           )}
         </div>
 
-        <div>
+        <div className="space-y-1.5">
           <Label htmlFor="phone">{t('richieste.phoneLabel')}</Label>
           <PhoneInput id="phone" {...register('phone')} />
           {errors.phone && (
@@ -102,7 +102,7 @@ function Richieste() {
           )}
         </div>
 
-        <div>
+        <div className="space-y-1.5">
           <Label htmlFor="message">{t('richieste.messageLabel')}</Label>
           <Textarea id="message" rows={4} {...register('message')} />
           {errors.message && (

@@ -32,7 +32,8 @@ function ShellLayout({ isDesktop, title, description, children }: ShellLayoutPro
             className={cn(
               'flex-1 animate-in fade-in slide-in-from-bottom-2 duration-300',
               isDesktop
-                ? 'mb-4 flex flex-col overflow-y-auto overflow-x-hidden px-1 -mx-1 pb-20'
+                // folga à direita: a barra de rolagem não cobre a borda dos cards
+                ? 'mb-4 flex flex-col overflow-y-auto overflow-x-hidden -ml-1 -mr-5 pl-1 pr-5 pb-20'
                 : 'm-4 mb-[calc(1rem+env(safe-area-inset-bottom))] overflow-auto rounded-2xl',
             )}
           >

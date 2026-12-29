@@ -51,7 +51,7 @@ function DataTableCard<TRow>({
       )}
 
       {fieldColumns.length > 0 && (
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-border/60 pt-3">
+        <dl className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-3 border-t border-border/60 pt-3">
           {fieldColumns.map((column, index) => (
             <div key={index} className={cn('min-w-0', column.mobileFullWidth && 'col-span-2')}>
               <dt className="text-xs text-muted-foreground">{column.header}</dt>

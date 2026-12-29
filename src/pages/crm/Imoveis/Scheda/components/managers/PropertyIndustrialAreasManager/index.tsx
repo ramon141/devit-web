@@ -21,7 +21,7 @@ function PropertyIndustrialAreasManager({ propertyId }: PropertyIndustrialAreasM
   const industrialAreaTypeOptions = getIndustrialAreaTypeOptions(t)
 
   return (
-    <div className="sm:col-span-2">
+    <div className="@sm:col-span-2">
       <p className="mb-2 text-sm font-medium">{t('scheda.industrialAreasManager.title')}</p>
 
       <div className="grid gap-2">

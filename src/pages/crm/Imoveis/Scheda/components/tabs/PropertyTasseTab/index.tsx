@@ -6,7 +6,7 @@ type PropertyTasseTabProps = {
 
 function PropertyTasseTab({ propertyId }: PropertyTasseTabProps) {
   return (
-    <div className="grid gap-6 sm:grid-cols-2">
+    <div className="grid gap-6 @sm:grid-cols-2">
       <PropertyFeesManager propertyId={propertyId} />
     </div>
   )

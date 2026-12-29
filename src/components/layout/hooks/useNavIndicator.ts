@@ -6,7 +6,8 @@ const TRACK_DURATION_MS = 700
 function moveIndicator(nav: HTMLElement, indicator: HTMLElement) {
   const target = nav.querySelector<HTMLElement>(ACTIVE_SELECTOR)
 
-  if (!target) {
+  // Item dentro de um grupo fechado (inert) não recebe destaque
+  if (!target || target.closest('[inert]')) {
     indicator.style.opacity = '0'
 
     return

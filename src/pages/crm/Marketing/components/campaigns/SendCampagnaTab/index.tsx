@@ -1,7 +1,6 @@
-import { MailIcon, MessageCircleIcon, SendIcon, UsersIcon } from 'lucide-react'
+import { SendIcon, UsersIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { MarketingCampaignControllerSendBodyChannel } from '@/api/generated/models/marketingCampaignControllerSendBodyChannel'
 import { Button } from '@/components/ui/display/button'
 import { Input } from '@/components/ui/form/input'
 import { Textarea } from '@/components/ui/form/textarea'
@@ -14,16 +13,22 @@ import RecipientGroupDialog from '@/pages/crm/Marketing/components/campaigns/Rec
 import type { GroupKind } from '@/pages/crm/Marketing/utils/leadGroup'
 import PrefillBanner from '@/pages/crm/Marketing/components/campaigns/PrefillBanner'
 import CheckboxListPicker from '@/pages/crm/Marketing/components/campaigns/CheckboxListPicker'
+import ChannelPicker from '@/pages/crm/Marketing/components/campaigns/ChannelPicker'
 import { useSendCampaign } from '@/pages/crm/Marketing/hooks/campaigns/useSendCampaign'
+import { useWhatsappUnavailableReason } from '@/pages/crm/Marketing/hooks/campaigns/useWhatsappUnavailableReason'
 
 function SendCampagnaTab() {
   const { t } = useTranslation('marketing')
   const [lastResult, setLastResult] = useState<{ sent: number; failed: number; skipped: number } | null>(null)
   const [groupKind, setGroupKind] = useState<GroupKind | null>(null)
   const campaign = useSendCampaign()
+  const whatsappUnavailableReason = useWhatsappUnavailableReason()
+
+  // A conexão pode cair com o canal já escolhido: o envio também precisa travar
+  const channelBlocked = !campaign.isEmail && whatsappUnavailableReason !== null
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid gap-4 xl:grid-cols-2">
       <PrefillBanner />
 
       <Card>
@@ -31,25 +36,11 @@ function SendCampagnaTab() {
           <CardTitle>{t('sendCampaign.recipientsTitle')}</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4">
-          <div className="flex gap-2">
-            <Button
-              type="button"
-              variant={campaign.channel === MarketingCampaignControllerSendBodyChannel.email ? 'default' : 'outline'}
-              onClick={() => campaign.setChannel(MarketingCampaignControllerSendBodyChannel.email)}
-            >
-              <MailIcon data-icon="inline-start" />
-              {t('templateChannelOptions.email')}
-            </Button>
-
-            <Button
-              type="button"
-              variant={campaign.channel === MarketingCampaignControllerSendBodyChannel.whatsapp ? 'default' : 'outline'}
-              onClick={() => campaign.setChannel(MarketingCampaignControllerSendBodyChannel.whatsapp)}
-            >
-              <MessageCircleIcon data-icon="inline-start" />
-              {t('templateChannelOptions.whatsapp')}
-            </Button>
-          </div>
+          <ChannelPicker
+            channel={campaign.channel}
+            onChange={campaign.setChannel}
+            whatsappUnavailableReason={whatsappUnavailableReason}
+          />
 
           <div className="flex justify-end">
             <Button type="button" variant="outline" size="sm" onClick={() => setGroupKind('person')}>
@@ -123,7 +114,7 @@ function SendCampagnaTab() {
         </CardContent>
       </Card>
 
-      <Card className="lg:col-span-2">
+      <Card className="xl:col-span-2">
         <CardHeader>
           <CardTitle>{t('sendCampaign.contentTitle')}</CardTitle>
         </CardHeader>
@@ -166,7 +157,7 @@ function SendCampagnaTab() {
 
             <Button
               type="button"
-              disabled={!campaign.canSend || campaign.isSending}
+              disabled={!campaign.canSend || campaign.isSending || channelBlocked}
               onClick={() => campaign.onSend(setLastResult)}
               className="ml-auto"
             >

@@ -12,7 +12,7 @@ function PropertyLocationMapField({ latitude, longitude, onSelect }: PropertyLoc
   const { t } = useTranslation('imoveis')
 
   return (
-    <div className="grid gap-2 sm:col-span-2">
+    <div className="grid gap-2 @sm:col-span-2">
       <p className="text-xs text-muted-foreground">{t('scheda.locationDetailSection.mapHint')}</p>
 
       <MapPicker

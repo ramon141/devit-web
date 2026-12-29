@@ -74,7 +74,7 @@ function PersonContactSection({ form }: PersonContactSectionProps) {
         />
       </FormFieldWrapper>
 
-      <div className="sm:col-span-2">
+      <div className="@md:col-span-2">
         <FormFieldWrapper
           id="modal-field-tertiaryPhone"
           label={t('personFormFields.tertiaryPhone')}
@@ -90,7 +90,7 @@ function PersonContactSection({ form }: PersonContactSectionProps) {
         </FormFieldWrapper>
       </div>
 
-      <div className="sm:col-span-2">
+      <div className="@md:col-span-2">
         <FormFieldWrapper
           id="modal-field-website"
           label={t('personFormFields.website')}
