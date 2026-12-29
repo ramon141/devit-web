@@ -25,7 +25,7 @@ function ClientGroupHeader(props: ClientGroupHeaderProps) {
       className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left"
     >
       <Avatar>
-        <AvatarFallback className={reachable ? 'bg-accent font-semibold text-foreground' : ''}>
+        <AvatarFallback className={reachable ? 'bg-accent font-semibold text-amber-700' : ''}>
           {getInitials(name)}
         </AvatarFallback>
       </Avatar>

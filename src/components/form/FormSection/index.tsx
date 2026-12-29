@@ -14,7 +14,7 @@ function FormSection({ icon: Icon, title, children, className }: FormSectionProp
   return (
     <section className={cn('@container grid gap-4 rounded-xl border border-border/70 p-4', className)}>
       <div className="flex items-center gap-2.5">
-        <span className="flex size-8 items-center justify-center rounded-lg bg-primary/20">
+        <span className="flex size-8 items-center justify-center rounded-lg bg-primary/20 text-amber-700">
           <Icon className="size-4" />
         </span>
 

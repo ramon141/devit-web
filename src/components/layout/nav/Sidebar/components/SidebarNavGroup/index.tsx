@@ -25,7 +25,7 @@ function SidebarNavChildren({ item, onNavigate }: SidebarNavGroupProps) {
             cn(
               'relative z-10 flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
               isActive
-                ? 'text-primary-foreground'
+                ? 'text-sidebar-primary-foreground'
                 : 'text-sidebar-foreground/60 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
             )
           }

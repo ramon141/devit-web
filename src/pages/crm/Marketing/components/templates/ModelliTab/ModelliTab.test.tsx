@@ -28,9 +28,9 @@ function useTemplateList() {
 }
 
 async function clickRowAction(index: number) {
-  const row = (await screen.findByText('Promo estate')).closest('tr')
+  const row = (await screen.findByText('Promo estate')).closest<HTMLElement>('[data-slot="card"]')
 
-  if (!row) throw new Error('linha do modelo não encontrada')
+  if (!row) throw new Error('cartão do modelo não encontrado')
 
   await userEvent.setup().click(at(within(row).getAllByRole('button'), index))
 }

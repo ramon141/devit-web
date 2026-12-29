@@ -24,7 +24,7 @@ import { getErrorMessageFromRequest } from '@/shared/utils/errors/getErrorMessag
 const TRIGGER_CLASS = [
   'group/export h-10 cursor-pointer gap-2 rounded-full px-5',
   'border-[1.5px] border-primary/35 bg-primary/10',
-  'font-semibold tracking-[0.2px] text-foreground shadow-none',
+  'font-semibold tracking-[0.2px] text-amber-700 shadow-none',
   'transition-all duration-200 ease-in-out',
   'hover:border-primary hover:text-primary-foreground',
   'hover:bg-[linear-gradient(135deg,#ffd633_0%,#ffbf00_100%)]',
@@ -42,7 +42,7 @@ const MENU_CLASS =
 
 const ITEM_CLASS = [
   'mx-1 cursor-pointer gap-2 rounded-md py-1.5 text-base',
-  'transition-colors focus:bg-primary/10 focus:text-foreground',
+  'transition-colors focus:bg-primary/10 focus:text-amber-700',
   'data-highlighted:bg-primary/10 data-highlighted:text-foreground',
 ].join(' ')
 

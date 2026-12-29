@@ -20,7 +20,7 @@ function splitTitles() {
     const isHero = element.closest('[data-hero]')
 
     gsap.from(split.lines, {
-      yPercent: 110,
+      yPercent: 130,
       duration: 1.2,
       stagger: 0.09,
       ease: 'power4.out',

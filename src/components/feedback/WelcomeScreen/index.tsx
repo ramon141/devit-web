@@ -54,7 +54,7 @@ function WelcomeScreen({ onComplete, ready }: WelcomeScreenProps) {
         <WelcomeWords words={words} visibleCount={visibleCount} />
 
         <div
-          className="animate-[wlc-badge-in_0.5s_ease-out_forwards] rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-bold tracking-wide opacity-0"
+          className="animate-[wlc-badge-in_0.5s_ease-out_forwards] rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-amber-700 text-sm font-bold tracking-wide opacity-0"
           style={{ animationDelay: '1.6s' }}
         >
           <span className="bg-gradient-to-r from-primary via-amber-400 to-primary bg-clip-text text-transparent">

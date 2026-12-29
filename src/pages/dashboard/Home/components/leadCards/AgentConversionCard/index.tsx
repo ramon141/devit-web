@@ -38,7 +38,7 @@ function AgentConversionCard() {
             </p>
           </div>
 
-          <Badge className="shrink-0 bg-accent text-accent-foreground">
+          <Badge className="shrink-0 bg-accent text-amber-700">
             {conversionRate(agent.total, agent.converted)}%
           </Badge>
         </DashboardListItem>

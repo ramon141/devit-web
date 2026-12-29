@@ -41,7 +41,7 @@ function DashboardCard({ title, count, isLoading = false, children }: DashboardC
 
         {!isLoading && count !== undefined && (
           <CardAction>
-            <Badge className="h-7 min-w-7 rounded-full bg-accent px-1.5 text-accent-foreground">
+            <Badge className="h-7 min-w-7 rounded-full bg-accent px-1.5 text-amber-700">
               {count}
             </Badge>
           </CardAction>

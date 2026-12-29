@@ -27,7 +27,7 @@ function DashboardSection() {
       <TabsContent value="whatsapp" keepMounted={false} className="grid gap-4">
         <ChannelStatusDashboard channel="whatsapp" />
 
-        <p className="flex items-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm">
+        <p className="flex items-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm text-amber-800">
           <InfoIcon className="size-4 shrink-0" />
           {t('index.whatsappHint')}
         </p>

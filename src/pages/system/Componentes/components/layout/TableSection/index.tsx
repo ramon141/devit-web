@@ -19,7 +19,7 @@ const properties = [
 
 function statusVariantClass(status: string) {
   if (status === 'venduto') return 'bg-muted text-muted-foreground'
-  if (status === 'riservato') return 'bg-accent text-primary'
+  if (status === 'riservato') return 'bg-accent text-amber-700'
   return 'bg-success/10 text-success'
 }
 

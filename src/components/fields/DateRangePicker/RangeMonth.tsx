@@ -106,7 +106,7 @@ function RangeMonth({ month, showPrevious, showNext, onPrevious, onNext, ...sele
   const labelId = useId()
 
   return (
-    <div className="w-[296px] px-2 pb-2">
+    <div className="w-[18.5rem] px-2 pb-2">
       <MonthHeader
         month={month}
         labelId={labelId}

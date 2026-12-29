@@ -28,6 +28,11 @@
   .split-line {
     will-change: transform;
   }
+  /* folga para a cedilha e as descendentes não serem cortadas pela máscara */
+  .split-line-mask {
+    padding-bottom: 0.18em;
+    margin-bottom: -0.18em;
+  }
 
   /* ---------- chi siamo: o palazzo acende as janelas ---------- */
   .about-hero {

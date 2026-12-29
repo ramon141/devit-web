@@ -51,18 +51,6 @@
     background: rgb(255 204 0 / 0.22);
     border: 2px solid rgb(224 180 0 / 0.9);
   }
-  .mappa-attr {
-    position: absolute;
-    right: 8px;
-    bottom: 6px;
-    margin: 0;
-    z-index: 2;
-    font-size: 0.62rem;
-    color: rgb(11 11 11 / 0.55);
-    background: rgb(255 255 255 / 0.7);
-    padding: 2px 6px;
-    border-radius: 4px;
-  }
   .mappa-google {
     aspect-ratio: 16 / 9;
     overflow: hidden;

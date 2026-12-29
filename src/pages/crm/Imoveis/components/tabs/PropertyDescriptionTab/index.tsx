@@ -55,7 +55,7 @@ function PropertyDescriptionTab({ form, onSubmit, propertyId }: PropertyDescript
         </FormFieldWrapper>
 
         <div className="grid gap-4 @sm:col-span-2 @2xl:grid-cols-2">
-          <section className="grid content-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3">
+          <section className="grid content-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-900">
             <div className="flex items-center gap-2 text-sm font-medium text-amber-900">
               <LockIcon className="size-4" />
               {t('descriptionTab.internalTitle')}

@@ -7,6 +7,8 @@ import ConfirmPopup from '@/components/feedback/ConfirmPopup'
 import DataTable, { type DataTableColumn } from '@/components/list/DataTable'
 import type { CommunicationOptOutWithRelations } from '@/api/generated/models'
 import { formatDate } from '@/shared/utils/format/formatDate'
+import ChannelBadge from '@/pages/crm/Marketing/components/ChannelBadge'
+import PersonCell from '@/pages/crm/Marketing/components/optout/PersonCell'
 import { useOptOutActions } from '@/pages/crm/Marketing/hooks/optout/useOptOutActions'
 
 type OptOutTableProps = {
@@ -25,8 +27,14 @@ function OptOutTable({ optOuts, isLoading }: OptOutTableProps) {
   }
 
   const columns: DataTableColumn<CommunicationOptOutWithRelations>[] = [
-    { header: t('optOutTable.person'), cell: (row) => row.person?.name ?? '—' },
-    { header: t('optOutTable.channel'), cell: (row) => t(`templateChannelOptions.${row.channel}`) },
+    {
+      header: t('optOutTable.person'),
+      cell: (row) => <PersonCell name={row.person?.name} />,
+    },
+    {
+      header: t('optOutTable.channel'),
+      cell: (row) => <ChannelBadge channel={row.channel} />,
+    },
     { header: t('optOutTable.reason'), cell: (row) => row.reason ?? '—' },
     { header: t('optOutTable.date'), cell: (row) => formatDate(row.createdAt) },
     {

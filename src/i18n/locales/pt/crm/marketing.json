@@ -119,6 +119,8 @@
     "deleteConfirm": "Excluir"
   },
   "modelliTab": {
+    "edit": "Editar modelo",
+    "delete": "Excluir modelo",
     "searchPlaceholder": "Buscar modelo...",
     "newLabel": "Novo modelo"
   },
@@ -152,6 +154,7 @@
     "deleteConfirm": "Excluir"
   },
   "rimozioniTab": {
+    "total": "Total de descadastros",
     "newLabel": "Novo descadastro"
   },
   "storicoTab": {

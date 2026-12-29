@@ -15,7 +15,7 @@ function WhatsappConnectionCard({ target }: { target: WhatsappTarget }) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-3">
-          <span className="flex size-10 items-center justify-center rounded-xl bg-accent">
+          <span className="flex size-10 items-center justify-center rounded-xl bg-accent text-amber-700">
             <Icon className="size-5" />
           </span>
           {t(`whatsappConnection.title.${target}`)}

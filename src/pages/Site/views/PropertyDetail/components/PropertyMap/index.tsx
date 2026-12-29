@@ -51,7 +51,6 @@ function PropertyMap({ lat, lng, radiusMeters, exactLocation, purpose, label }: 
 
       <figure className="mappa-static m-0" aria-label={label}>
         <MapPinsLayer pins={pins} activeId={null} onSelect={ignoreSelect} />
-        <figcaption className="mappa-attr">{dict.map.attribution}</figcaption>
       </figure>
 
       <div className="mt-4 text-sm text-site-ink-soft">

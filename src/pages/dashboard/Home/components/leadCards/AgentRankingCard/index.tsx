@@ -21,7 +21,7 @@ function AgentRankingCard() {
 
       {agents.map((agent, index) => (
         <DashboardListItem key={agent.agentId}>
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold">
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-amber-700">
             {index + 1}
           </span>
 

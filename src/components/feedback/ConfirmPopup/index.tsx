@@ -53,7 +53,7 @@ function ConfirmPopup({
               'flex size-14 items-center justify-center rounded-full ring-8',
               variant === 'destructive'
                 ? 'bg-destructive text-white ring-destructive/15'
-                : 'bg-accent text-primary ring-accent/50'
+                : 'bg-accent text-amber-700 ring-accent/50'
             )}
           >
             <TriangleAlert className="size-6" />

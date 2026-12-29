@@ -41,7 +41,7 @@ function ContactForm() {
       <TurnstileWidget onToken={setTurnstileToken} />
 
       <Button type="submit" disabled={isSubmitting} className="justify-self-start px-7">
-        <SendIcon data-icon="inline-start" />
+        <SendIcon />
         {t('contatti.submit')}
       </Button>
     </form>

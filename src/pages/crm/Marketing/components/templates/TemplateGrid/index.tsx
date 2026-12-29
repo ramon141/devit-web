@@ -1,18 +1,18 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ConfirmPopup from '@/components/feedback/ConfirmPopup'
-import DataTable from '@/components/list/DataTable'
+import { Skeleton } from '@/components/ui/display/skeleton'
 import type { CommunicationTemplate } from '@/api/generated/models'
 import { useDeleteTemplate } from '@/pages/crm/Marketing/hooks/templates/useDeleteTemplate'
-import { buildTemplateTableColumns } from '@/pages/crm/Marketing/components/templates/TemplateTable/components/TemplateTableColumns'
+import TemplateCard from '@/pages/crm/Marketing/components/templates/TemplateCard'
 
-type TemplateTableProps = {
+type TemplateGridProps = {
   templates: CommunicationTemplate[]
   isLoading: boolean
   onEdit: (template: CommunicationTemplate) => void
 }
 
-function TemplateTable({ templates, isLoading, onEdit }: TemplateTableProps) {
+function TemplateGrid({ templates, isLoading, onEdit }: TemplateGridProps) {
   const { t } = useTranslation('marketing')
   const [deleteTarget, setDeleteTarget] = useState<CommunicationTemplate | null>(null)
   const { handleDelete } = useDeleteTemplate()
@@ -22,17 +22,27 @@ function TemplateTable({ templates, isLoading, onEdit }: TemplateTableProps) {
     setDeleteTarget(null)
   }
 
-  const columns = buildTemplateTableColumns({ onEdit, onDelete: setDeleteTarget })
-
   return (
     <>
-      <DataTable
-        columns={columns}
-        data={templates}
-        keyExtractor={(template) => template.id ?? ''}
-        isLoading={isLoading}
-        emptyMessage={t('templateTable.empty')}
-      />
+      <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+        {isLoading &&
+          [1, 2, 3].map((item) => <Skeleton key={item} className="h-64 rounded-xl" />)}
+
+        {templates.map((template) => (
+          <TemplateCard
+            key={template.id}
+            template={template}
+            onEdit={onEdit}
+            onDelete={setDeleteTarget}
+          />
+        ))}
+      </div>
+
+      {!isLoading && templates.length === 0 && (
+        <p className="mb-4 rounded-xl border border-dashed p-10 text-center text-muted-foreground">
+          {t('templateTable.empty')}
+        </p>
+      )}
 
       <ConfirmPopup
         open={!!deleteTarget}
@@ -47,4 +57,4 @@ function TemplateTable({ templates, isLoading, onEdit }: TemplateTableProps) {
   )
 }
 
-export default TemplateTable
+export default TemplateGrid

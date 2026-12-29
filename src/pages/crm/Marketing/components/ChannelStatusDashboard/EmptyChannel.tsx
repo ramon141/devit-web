@@ -10,7 +10,7 @@ function EmptyChannel() {
   return (
     <Card>
       <CardContent className="grid justify-items-center gap-3 py-10 text-center">
-        <span className="flex size-14 items-center justify-center rounded-2xl bg-accent">
+        <span className="flex size-14 items-center justify-center rounded-2xl bg-accent text-amber-700">
           <SendIcon className="size-6" />
         </span>
 

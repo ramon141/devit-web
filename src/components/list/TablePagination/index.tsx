@@ -85,7 +85,7 @@ function TablePagination({
               className={cn(
                 baseButton,
                 item === page && 'font-bold text-primary-foreground',
-                item === page + 1 && 'bg-primary/20 text-foreground',
+                item === page + 1 && 'bg-primary/20 text-amber-800',
                 item !== page && item !== page + 1 && 'bg-white hover:bg-accent',
               )}
               onClick={() => onPageChange(item)}

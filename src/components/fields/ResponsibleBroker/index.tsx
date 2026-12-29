@@ -15,7 +15,7 @@ function ResponsibleBroker({ broker, since }: ResponsibleBrokerProps) {
 
   return (
     <div className="flex min-w-0 items-center gap-3 text-sm">
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-amber-700">
         <BadgeCheckIcon className="size-5" />
       </div>
 

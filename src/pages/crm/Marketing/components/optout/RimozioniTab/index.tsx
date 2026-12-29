@@ -4,6 +4,7 @@ import { PlusIcon } from 'lucide-react'
 import { Button } from '@/components/ui/display/button'
 import { useOptOutList } from '@/pages/crm/Marketing/hooks/optout/useOptOutList'
 import OptOutTable from '@/pages/crm/Marketing/components/optout/OptOutTable'
+import OptOutSummary from '@/pages/crm/Marketing/components/optout/OptOutSummary'
 import OptOutFormModal from '@/pages/crm/Marketing/components/optout/OptOutFormModal'
 
 // Sub-aba RIMOZIONI: opt-out de comunicações. Sem link de auto-descadastro
@@ -14,8 +15,10 @@ function RimozioniTab() {
   const [open, setOpen] = useState(false)
 
   return (
-    <div>
-      <div className="mb-4 flex justify-end">
+    <div className="grid gap-4">
+      <OptOutSummary optOuts={optOuts} isLoading={isLoading} />
+
+      <div className="flex justify-end">
         <Button onClick={() => setOpen(true)} className="gap-1.5">
           <PlusIcon className="size-4" />
           {t('rimozioniTab.newLabel')}

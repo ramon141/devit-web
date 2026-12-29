@@ -119,6 +119,8 @@
     "deleteConfirm": "Elimina"
   },
   "modelliTab": {
+    "edit": "Modifica modello",
+    "delete": "Elimina modello",
     "searchPlaceholder": "Cerca modello...",
     "newLabel": "Nuovo modello"
   },
@@ -152,6 +154,7 @@
     "deleteConfirm": "Elimina"
   },
   "rimozioniTab": {
+    "total": "Totale disiscrizioni",
     "newLabel": "Nuova rimozione"
   },
   "storicoTab": {

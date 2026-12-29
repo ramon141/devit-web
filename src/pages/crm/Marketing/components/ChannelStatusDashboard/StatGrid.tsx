@@ -29,7 +29,7 @@ function StatGrid({ rows, labels, total, isLoading }: StatGridProps) {
           title={labels[index] ?? ''}
           value={row.total ?? 0}
           icon={ActivityIcon}
-          tone="bg-accent"
+          tone="bg-accent text-amber-700"
           isLoading={false}
         />
       ))}
