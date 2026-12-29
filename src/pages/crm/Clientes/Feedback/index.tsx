@@ -34,6 +34,7 @@ function Feedback({ personId, hideFilters = false }: FeedbackProps) {
         </div>
       ) : (
         <ListToolbar
+          embedded={Boolean(personId)}
           search={list.search}
           onSearchChange={list.onSearchChange}
           searchPlaceholder={t('feedback.searchPlaceholder')}

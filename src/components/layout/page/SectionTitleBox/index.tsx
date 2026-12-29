@@ -9,7 +9,9 @@ type SectionTitleBoxProps = {
 // Título da seção: rola junto com o conteúdo (só a barra superior é fixa).
 // A ação da página (ex: Exportar) entra no slot da direita via PageHeaderAction.
 function SectionTitleBox({ title, description }: SectionTitleBoxProps) {
-  const { setActionSlot } = usePageHeader()
+  const { setActionSlot, bandSlot } = usePageHeader()
+
+  if (bandSlot) return null
 
   return (
     <div className="mt-px mb-4 hidden shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl bg-card px-4 py-4 ring-1 ring-border lg:flex">

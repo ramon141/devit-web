@@ -26,7 +26,7 @@ function PropertyKindTabs({ activeKind, onChange }: PropertyKindTabsProps) {
   ]
 
   return (
-    <div id="proprieta-kind-tabs" className="flex overflow-x-auto [scrollbar-width:none]">
+    <div id="proprieta-kind-tabs" className="relative z-10 flex overflow-x-auto [scrollbar-width:none]">
       {tabs.map(({ kind, label, icon: KindIcon }) => (
         <Button
           key={kind}

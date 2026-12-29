@@ -10,9 +10,11 @@ function PageHeaderProvider({ children }: { children: ReactNode }) {
 
   const [actionSlot, setActionSlot] = useState<HTMLElement | null>(null)
 
+  const [bandSlot, setBandSlot] = useState<HTMLElement | null>(null)
+
   const value = useMemo(
-    () => ({ header, setPageHeader: setHeader, actionSlot, setActionSlot }),
-    [header, actionSlot],
+    () => ({ header, setPageHeader: setHeader, actionSlot, setActionSlot, bandSlot, setBandSlot }),
+    [header, actionSlot, bandSlot],
   )
 
   return <PageHeaderContext.Provider value={value}>{children}</PageHeaderContext.Provider>

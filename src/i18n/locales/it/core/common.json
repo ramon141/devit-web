@@ -61,6 +61,7 @@
     "cancel": "Annulla"
   },
   "listToolbar": {
+    "loading": "Caricamento",
     "searchLabel": "Cerca",
     "searchPlaceholder": "Cerca...",
     "newLabel": "Nuovo"

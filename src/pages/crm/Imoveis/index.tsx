@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import AppLayout from '@/components/layout/shell/AppLayout'
+import PageHeaderAction from '@/components/layout/page/PageHeaderAction'
+import ExportMenu from '@/components/list/ExportMenu'
 import TablePagination from '@/components/list/TablePagination'
 import PropertyListHeader from '@/pages/crm/Imoveis/components/list/PropertyListHeader'
 import PropertyResults from '@/pages/crm/Imoveis/components/list/PropertyResults'
@@ -14,7 +16,7 @@ function Imoveis() {
   const list = usePropertyList()
 
   return (
-    <AppLayout title={t('list.pageTitle')} description={t('list.pageDescription')} hideTitleBox>
+    <AppLayout title={t('list.pageTitle')} description={t('list.pageDescription')}>
       <PropertyTour />
 
       <PropertyListHeader
@@ -22,8 +24,11 @@ function Imoveis() {
         onSearchChange={list.onSearchChange}
         filters={list.filters}
         setFilters={list.setFilters}
-        where={list.where}
       />
+
+      <PageHeaderAction>
+        <ExportMenu path="/properties/export" params={{ filter: { where: list.where } }} />
+      </PageHeaderAction>
 
       <PropertyViewToolbar totalItems={list.totalItems} viewMode={viewMode} onViewModeChange={setViewMode} />
 

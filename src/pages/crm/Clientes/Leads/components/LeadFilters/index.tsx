@@ -1,9 +1,6 @@
-import { filterPanelClass } from '@/shared/lib/filterPanel'
 import { toggleBoxEndClass } from '@/shared/lib/toggleBox'
-import { SearchIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/lib/utils'
-import { Input } from '@/components/ui/form/input'
 import { Checkbox } from '@/components/ui/form/checkbox'
 import SelectField from '@/components/fields/SelectField'
 import SearchableSelect from '@/components/fields/SearchableSelect'
@@ -18,7 +15,7 @@ import { useLeadPropertyInterestOptions } from '@/pages/crm/Clientes/Leads/hooks
 import type { LeadBoardFilters } from '@/pages/crm/Clientes/Leads/hooks/useLeadBoard'
 
 // Colunas pela largura do conteúdo, porque o menu lateral reduz o espaço
-const GRID_CLASS = '@md:grid-cols-2 @xl:grid-cols-3 @4xl:grid-cols-4'
+const GRID_CLASS = '@md:grid-cols-2 @xl:grid-cols-3'
 
 type LeadFiltersProps = {
   filters: LeadBoardFilters
@@ -36,22 +33,8 @@ function LeadFilters({ filters, onChange }: LeadFiltersProps) {
   }
 
   return (
-    <div className="@container mb-4">
-      <div className={cn('grid w-full grid-cols-1 items-end gap-3', GRID_CLASS, filterPanelClass)}>
-      <div className="@xl:col-span-3 @4xl:col-span-1">
-        <FormFieldWrapper id="leads-search-filter" label={t('common:listToolbar.searchLabel')}>
-          <div className="relative">
-            <SearchIcon className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              className="pl-9"
-              placeholder={t('leads.filters.searchPlaceholder')}
-              value={filters.search}
-              onChange={(event) => update({ search: event.target.value })}
-            />
-          </div>
-        </FormFieldWrapper>
-      </div>
-
+    <div className="@container w-full">
+      <div className={cn('grid w-full grid-cols-1 items-end gap-3', GRID_CLASS)}>
       <FormFieldWrapper id="leads-source-filter" label={t('leads.filters.sourcePlaceholder')}>
         <SelectField
           value={filters.source}
@@ -72,6 +55,7 @@ function LeadFilters({ filters, onChange }: LeadFiltersProps) {
 
       <FormFieldWrapper
         id="leads-assignedTo-filter"
+        className="@md:col-span-2 @xl:col-span-1"
         label={t('leads.filters.assignedToPlaceholder')}
         disabledReason={filters.onlyMine ? t('leads.filters.assignedToDisabledReason') : undefined}
       >
@@ -84,7 +68,7 @@ function LeadFilters({ filters, onChange }: LeadFiltersProps) {
         />
       </FormFieldWrapper>
 
-      <div id="leads-property-filter" className="@md:col-span-2 @4xl:col-span-3">
+      <div id="leads-property-filter" className="@md:col-span-2">
         <MultiSelectField
           label={t('leads.filters.propertyPlaceholder')}
           values={filters.propertyIds}
@@ -97,7 +81,7 @@ function LeadFilters({ filters, onChange }: LeadFiltersProps) {
 
       <label
         id="leads-onlyMine-filter"
-        className={toggleBoxEndClass}
+        className={cn(toggleBoxEndClass, '@md:col-span-2 @xl:col-span-1')}
       >
         <Checkbox
           checked={filters.onlyMine}

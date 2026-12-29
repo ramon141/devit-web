@@ -10,6 +10,7 @@ import { useEditModalState } from '@/shared/hooks/ui/useEditModalState'
 import { useUtentiTour, MODAL_TOUR_START_STEP } from '@/pages/Amministrazione/Utenti/hooks/useUtentiTour'
 import { useTourModalSync } from '@/shared/hooks/tour/useTourModalSync'
 import UserTable from '@/pages/Amministrazione/Utenti/components/UserTable'
+import UserSummary from '@/pages/Amministrazione/Utenti/components/UserSummary'
 import UserFormModal from '@/pages/Amministrazione/Utenti/components/UserFormModal'
 
 function Utenti() {
@@ -57,6 +58,8 @@ function Utenti() {
         searchWrapperId="utenti-search-filter"
         newButtonId="utenti-new-btn"
       />
+
+      <UserSummary />
 
       <UserTable users={users} isLoading={isLoading} onEdit={openEdit} />
 

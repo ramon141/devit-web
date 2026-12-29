@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { HousePlusIcon } from 'lucide-react'
-import { Button } from '@/components/ui/display/button'
+import NewRecordButton from '@/components/list/NewRecordButton'
 import PropertyKindPickerModal from '@/pages/crm/Imoveis/components/modals/PropertyKindPickerModal'
 
 const NEW_PROPERTY_PATH = '/gestionale/proprieta/nuovo'
@@ -19,14 +19,12 @@ function PropertyNewButton() {
 
   return (
     <>
-      <Button
+      <NewRecordButton
         id="proprieta-new-btn"
+        label={t('list.newLabel')}
+        icon={HousePlusIcon}
         onClick={() => setOpen(true)}
-        className="h-10 gap-2 rounded-lg px-4 text-sm font-medium shadow-none max-sm:flex-1"
-      >
-        <HousePlusIcon className="size-5" />
-        {t('list.newLabel')}
-      </Button>
+      />
 
       <PropertyKindPickerModal open={open} onOpenChange={setOpen} onSelect={handleSelect} />
     </>

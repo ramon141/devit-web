@@ -6,17 +6,15 @@ type PageHeaderActionProps = {
   children: ReactNode
 }
 
-// Desktop: renderiza a ação dentro do section title (slot do DesktopHeader).
-// Mobile: o header desktop fica oculto, então a ação aparece inline na página.
+// A ação vai para a faixa da lista ou para o título da seção.
+// Sem nenhum dos dois (celular), aparece inline na página.
 function PageHeaderAction({ children }: PageHeaderActionProps) {
-  const { actionSlot } = usePageHeader()
+  const { actionSlot, bandSlot } = usePageHeader()
+  const slot = bandSlot ?? actionSlot
 
-  return (
-    <>
-      {actionSlot && createPortal(children, actionSlot)}
-      <div className="mb-3 flex justify-end lg:hidden">{children}</div>
-    </>
-  )
+  if (slot) return createPortal(children, slot)
+
+  return <div className="mb-3 flex justify-end lg:hidden">{children}</div>
 }
 
 export default PageHeaderAction

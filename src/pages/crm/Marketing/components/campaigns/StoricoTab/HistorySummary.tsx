@@ -1,7 +1,7 @@
 import { CheckCheckIcon, EyeIcon, MegaphoneIcon, TriangleAlertIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { MarketingCampaignControllerList200Item } from '@/api/generated/models'
-import StatTiles, { type StatTile } from '@/pages/crm/Marketing/components/StatTiles'
+import StatTiles, { type StatTile } from '@/components/list/StatTiles'
 import { toPercent } from '@/pages/crm/Marketing/utils/toPercent'
 
 interface HistorySummaryProps {

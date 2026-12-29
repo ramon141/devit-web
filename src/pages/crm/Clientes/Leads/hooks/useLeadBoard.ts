@@ -60,7 +60,7 @@ export function useLeadBoard() {
         { relation: 'leadNeighborhoods', scope: { include: [{ relation: 'neighborhood' }] } },
       ],
     },
-  })
+  }, { query: { meta: { isList: true } } })
 
   // Solicitações ligadas ao imóvel escolhido (sugeridas pelo cruzamento ou manuais)
   const { data: propertyLinks } = useLeadPropertyControllerFind(

@@ -2,7 +2,8 @@ import { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TargetIcon } from 'lucide-react'
 import { DndContext, DragOverlay } from '@dnd-kit/core'
-import { Button } from '@/components/ui/display/button'
+import ListHeader from '@/components/list/ListHeader'
+import NewRecordButton from '@/components/list/NewRecordButton'
 import ConfirmPopup from '@/components/feedback/ConfirmPopup'
 import JoyrideWrapper from '@/components/feedback/JoyrideWrapper'
 import TourFab from '@/components/feedback/TourFab'
@@ -75,18 +76,16 @@ function Leads() {
       />
       <TourFab onClick={startTour} />
 
-      <div className="mb-4 flex justify-end">
-        <Button
-          id="leads-new-btn"
-          onClick={handleNew}
-          className="h-10 gap-2 rounded-lg px-4 text-sm font-medium shadow-none"
-        >
-          <TargetIcon className="size-5" />
-          {t('leads.newButton')}
-        </Button>
-      </div>
-
-      <LeadFilters filters={filters} onChange={setFilters} />
+      <ListHeader
+        search={filters.search}
+        onSearchChange={(search) => setFilters({ ...filters, search })}
+        searchPlaceholder={t('leads.filters.searchPlaceholder')}
+        searchWrapperId="leads-search-filter"
+        actions={
+          <NewRecordButton id="leads-new-btn" label={t('leads.newButton')} icon={TargetIcon} onClick={handleNew} />
+        }
+        filters={<LeadFilters filters={filters} onChange={setFilters} />}
+      />
 
       <DndContext
         accessibility={dndAccessibility}

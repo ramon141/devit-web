@@ -3,8 +3,6 @@ import { createContext } from 'react'
 export type PageHeader = {
   title: string
   description?: string
-  // A página desenha o próprio cabeçalho e dispensa o título padrão
-  hideTitleBox?: boolean
 }
 
 export type PageHeaderContextValue = {
@@ -12,6 +10,9 @@ export type PageHeaderContextValue = {
   setPageHeader: (header: PageHeader) => void
   actionSlot: HTMLElement | null
   setActionSlot: (slot: HTMLElement | null) => void
+  // Espaço de ações da faixa de lista; quando existe, substitui o título padrão
+  bandSlot: HTMLElement | null
+  setBandSlot: (slot: HTMLElement | null) => void
 }
 
 export const emptyHeader: PageHeader = { title: '' }

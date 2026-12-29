@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import ConfirmPopup from '@/components/feedback/ConfirmPopup'
 import DataTable from '@/components/list/DataTable'
 import type { UserExcludingPasswordHashWithRelations } from '@/api/generated/models'
+import { useAvatarUrls } from '@/pages/Amministrazione/Utenti/hooks/useAvatarUrls'
 import { useDeleteUser } from '@/pages/Amministrazione/Utenti/hooks/useDeleteUser'
 import { buildUserTableColumns } from '@/pages/Amministrazione/Utenti/components/UserTable/components/UserTableColumns'
 
@@ -17,6 +18,7 @@ function UserTable({ users, isLoading, onEdit }: UserTableProps) {
   const [deleteTarget, setDeleteTarget] =
     useState<UserExcludingPasswordHashWithRelations | null>(null)
   const { handleDelete } = useDeleteUser()
+  const avatarUrls = useAvatarUrls(users)
 
   function confirmDelete() {
     if (deleteTarget?.id) handleDelete(deleteTarget.id)
@@ -26,6 +28,7 @@ function UserTable({ users, isLoading, onEdit }: UserTableProps) {
   const columns = buildUserTableColumns({
     onEdit,
     onDelete: setDeleteTarget,
+    avatarUrls,
   })
 
   return (

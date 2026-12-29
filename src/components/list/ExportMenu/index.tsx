@@ -17,7 +17,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/overlay/dropdown-menu'
 import { downloadExport, printExport, type ExportFormat } from '@/shared/utils/files/downloadExport'
-import { cn } from '@/shared/lib/utils'
 import { useToast } from '@/app/hooks/useToast'
 import { getErrorMessageFromRequest } from '@/shared/utils/errors/getErrorMessageFromRequest'
 
@@ -70,11 +69,10 @@ function IconBadge({ color, icon: Icon }: IconBadgeProps) {
 type ExportMenuProps = {
   path: string
   params?: Record<string, unknown>
-  className?: string
 }
 
 // Botão "Esporta" com menu PDF / Excel / Stampa, usado nas telas de listagem.
-function ExportMenu({ path, params = {}, className }: ExportMenuProps) {
+function ExportMenu({ path, params = {} }: ExportMenuProps) {
   const { t } = useTranslation('common')
   const { toastPromise } = useToast()
   const [isExporting, setIsExporting] = useState(false)
@@ -113,7 +111,7 @@ function ExportMenu({ path, params = {}, className }: ExportMenuProps) {
         render={
           <Button
             variant="outline"
-            className={cn(TRIGGER_CLASS, className)}
+            className={TRIGGER_CLASS}
             disabled={isExporting}
           >
             <DownloadIcon className={ICON_CLASS} />

@@ -1,7 +1,7 @@
 import { MailIcon, MessageCircleIcon, UserMinusIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { CommunicationOptOutWithRelations } from '@/api/generated/models'
-import StatTiles, { type StatTile } from '@/pages/crm/Marketing/components/StatTiles'
+import StatTiles, { type StatTile } from '@/components/list/StatTiles'
 import { CHANNEL_TONES } from '@/pages/crm/Marketing/utils/channelTones'
 
 interface OptOutSummaryProps {

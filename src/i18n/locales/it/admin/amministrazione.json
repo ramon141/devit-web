@@ -1,4 +1,10 @@
 {
+  "userSummary": {
+    "total": "Utenti totali",
+    "active": "Attivi",
+    "inactive": "Inattivi",
+    "admins": "Amministratori"
+  },
   "common": {
     "parentLabel": "Amministrazione"
   },

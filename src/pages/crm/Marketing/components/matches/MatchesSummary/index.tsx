@@ -1,6 +1,6 @@
 import { HomeIcon, TriangleAlertIcon, UsersIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import StatTiles, { type StatTile } from '@/pages/crm/Marketing/components/StatTiles'
+import StatTiles, { type StatTile } from '@/components/list/StatTiles'
 import { MAX_MATCHES, type MatchGroup } from '@/pages/crm/Marketing/hooks/matches/useCompatibleMatches'
 import type { useMatchSelection } from '@/pages/crm/Marketing/hooks/matches/useMatchSelection'
 

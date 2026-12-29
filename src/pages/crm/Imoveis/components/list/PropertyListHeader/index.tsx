@@ -1,43 +1,36 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import ListHeader from '@/components/list/ListHeader'
+import PropertyAdvancedToggle from '@/pages/crm/Imoveis/components/list/PropertyAdvancedToggle'
 import PropertyFilters from '@/pages/crm/Imoveis/components/list/PropertyFilters'
-import PropertyHeaderTitle from '@/pages/crm/Imoveis/components/list/PropertyHeaderTitle'
-import PropertyHeaderSearch from '@/pages/crm/Imoveis/components/list/PropertyHeaderSearch'
 import PropertyKindTabs from '@/pages/crm/Imoveis/components/list/PropertyKindTabs'
+import PropertyNewButton from '@/pages/crm/Imoveis/components/list/PropertyNewButton'
 import type { PropertyListState } from '@/pages/crm/Imoveis/hooks/usePropertyList'
-import { filterPanelClass } from '@/shared/lib/filterPanel'
-import { cn } from '@/shared/lib/utils'
 
-type PropertyListHeaderProps = Pick<
-  PropertyListState,
-  'search' | 'onSearchChange' | 'filters' | 'setFilters' | 'where'
->
+type PropertyListHeaderProps = Pick<PropertyListState, 'search' | 'onSearchChange' | 'filters' | 'setFilters'>
 
-// Cabeçalho da lista: faixa escura com título, ações e busca, e os filtros logo abaixo
-function PropertyListHeader({ search, onSearchChange, filters, setFilters, where }: PropertyListHeaderProps) {
+// Cabeçalho da lista de imóveis, com as abas de tipo e os filtros avançados
+function PropertyListHeader({ search, onSearchChange, filters, setFilters }: PropertyListHeaderProps) {
+  const { t } = useTranslation('imoveis')
   const [showAdvanced, setShowAdvanced] = useState(false)
 
   return (
-    <div className="mb-4 shrink-0">
-      <div className="grid gap-4 rounded-2xl bg-linear-to-b from-sidebar-accent to-sidebar px-3 pt-5 lg:px-6">
-        <PropertyHeaderTitle where={where} />
-
-        <PropertyHeaderSearch
-          search={search}
-          onSearchChange={onSearchChange}
-          showAdvanced={showAdvanced}
-          onToggleAdvanced={() => setShowAdvanced((value) => !value)}
-        />
-
-        <PropertyKindTabs
-          activeKind={filters.kind}
-          onChange={(kind) => setFilters({ ...filters, kind })}
-        />
-      </div>
-
-      <div className={cn(filterPanelClass, 'mx-3 rounded-t-none border-t-0 lg:mx-6')}>
-        <PropertyFilters filters={filters} onChange={setFilters} showAdvanced={showAdvanced} />
-      </div>
-    </div>
+    <ListHeader
+      search={search}
+      onSearchChange={onSearchChange}
+      searchPlaceholder={t('list.searchPlaceholder')}
+      searchWrapperId="proprieta-search-filter"
+      searchExtra={
+        <PropertyAdvancedToggle active={showAdvanced} onClick={() => setShowAdvanced((value) => !value)} />
+      }
+      actions={<PropertyNewButton />}
+      tabs={<PropertyKindTabs activeKind={filters.kind} onChange={(kind) => setFilters({ ...filters, kind })} />}
+      filters={
+        <div className="w-full">
+          <PropertyFilters filters={filters} onChange={setFilters} showAdvanced={showAdvanced} />
+        </div>
+      }
+    />
   )
 }
 
