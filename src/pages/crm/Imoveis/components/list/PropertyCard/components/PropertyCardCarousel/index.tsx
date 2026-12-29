@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { ChevronLeftIcon, ChevronRightIcon, ImageIcon } from 'lucide-react'
-import { Button } from '@/components/ui/display/button'
+import { ImageIcon } from 'lucide-react'
 import type { Attachment, PropertyPhoto } from '@/api/generated/models'
+import CarouselControls from './CarouselControls'
 
 type PropertyCardCarouselProps = {
   photos?: (PropertyPhoto & { attachment?: Attachment })[]
@@ -17,56 +16,45 @@ function photoUrls(photos: PropertyCardCarouselProps['photos'] = []) {
 }
 
 function PropertyCardCarousel({ photos, title }: PropertyCardCarouselProps) {
-  const { t } = useTranslation('imoveis')
   const [index, setIndex] = useState(0)
-  const urls = photoUrls(photos)
+  const [direction, setDirection] = useState(1)
+  const [brokenUrls, setBrokenUrls] = useState<string[]>([])
+  const urls = photoUrls(photos).filter((url) => !brokenUrls.includes(url))
   const current = index < urls.length ? index : 0
 
-  const move = (step: number) => setIndex((current + step + urls.length) % urls.length)
+  const url = urls[current]
+
+  const slideClass = direction > 0 ? 'slide-in-from-right' : 'slide-in-from-left'
+
+  const move = (step: number) => {
+    setDirection(step)
+    setIndex((current + step + urls.length) % urls.length)
+  }
 
   return (
     <div
       className="relative flex h-36 w-full shrink-0 items-center justify-center
         overflow-hidden rounded-lg bg-muted sm:w-48"
     >
-      {urls.length > 0 ? (
+      {url ? (
         <img
-          src={urls[current]}
+          // A key recria a imagem e dispara a animação a cada troca
+          key={url}
+          src={url}
           alt={title}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover"
+          // Arquivo ausente no armazenamento: passa para a próxima foto
+          onError={() => setBrokenUrls((previous) => [...previous, url])}
+          className={`h-full w-full object-cover animate-in fade-in duration-300
+            motion-reduce:animate-none ${slideClass}`}
         />
       ) : (
         <ImageIcon className="size-8 text-muted-foreground/60" />
       )}
 
       {urls.length > 1 && (
-        <>
-          <Button
-            variant="secondary"
-            size="icon-sm"
-            className="absolute left-1"
-            aria-label={t('list.previousPhoto')}
-            onClick={() => move(-1)}
-          >
-            <ChevronLeftIcon className="size-4" />
-          </Button>
-
-          <Button
-            variant="secondary"
-            size="icon-sm"
-            className="absolute right-1"
-            aria-label={t('list.nextPhoto')}
-            onClick={() => move(1)}
-          >
-            <ChevronRightIcon className="size-4" />
-          </Button>
-
-          <span className="absolute bottom-1 rounded-full bg-black/60 px-2 text-xs text-white">
-            {current + 1}/{urls.length}
-          </span>
-        </>
+        <CarouselControls current={current} total={urls.length} onMove={move} />
       )}
     </div>
   )

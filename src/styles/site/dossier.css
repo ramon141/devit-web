@@ -205,6 +205,8 @@
     display: flex;
     gap: 12px;
     align-items: baseline;
+    max-width: calc(100% - 36px);
+    white-space: nowrap;
     margin: 0;
     padding: 8px 18px 14px;
     border-radius: 12px 12px 0 0;
@@ -214,6 +216,18 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-site-ink);
+  }
+  @media (max-width: 479px) {
+    .dossier-tab {
+      left: 10px;
+      max-width: calc(100% - 20px);
+      padding-inline: 12px;
+      letter-spacing: 0.04em;
+    }
+  }
+  .dossier-tab > :first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .dossier-tab-ref {
     color: var(--color-site-muted);

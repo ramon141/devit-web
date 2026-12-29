@@ -150,7 +150,7 @@ const LIST_INCLUDE: NonNullable<PropertyControllerFindParams['filter']>['include
     relation: 'propertyPhotos',
     scope: {
       fields: { id: true, propertyId: true, cover: true, attachmentId: true },
-      include: [{ relation: 'attachment', scope: { fields: { id: true, url: true } } }],
+      include: [{ relation: 'attachment', scope: { fields: { id: true, url: true, path: true } } }],
     },
   },
   { relation: 'propertyDetail' },
