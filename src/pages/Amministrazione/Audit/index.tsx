@@ -4,9 +4,11 @@ import TourFab from '@/components/feedback/TourFab'
 import { useAuditLogList } from '@/pages/Amministrazione/Audit/hooks/useAuditLogList'
 import { useAuditTour } from '@/pages/Amministrazione/Audit/hooks/useAuditTour'
 import AuditLogTable from '@/pages/Amministrazione/Audit/components/AuditLogTable'
+import AuditLogFilters from '@/pages/Amministrazione/Audit/components/AuditLogFilters'
 
 function Audit() {
-  const { logs, isLoading, totalItems, pageSize, page, setPage } = useAuditLogList()
+  const { logs, isLoading, totalItems, pageSize, page, setPage, filters, setFilters } =
+    useAuditLogList()
   const { run, stepIndex, tourKey, steps, handleJoyrideCallback, startTour } = useAuditTour()
 
   return (
@@ -19,6 +21,8 @@ function Audit() {
         onEvent={handleJoyrideCallback}
       />
       <TourFab onClick={startTour} />
+
+      <AuditLogFilters filters={filters} onChange={setFilters} />
 
       <div id="audit-table">
         <AuditLogTable logs={logs} isLoading={isLoading} />

@@ -1,0 +1,253 @@
+/* FullCalendar — visual da agenda */
+.devit-calendar {
+  container-type: inline-size;
+}
+
+.devit-calendar .fc {
+  --fc-border-color: color-mix(in srgb, var(--border) 70%, transparent);
+  --fc-page-bg-color: var(--card);
+  --fc-neutral-bg-color: #f7f7f4;
+  --fc-list-event-hover-bg-color: var(--accent);
+  --fc-today-bg-color: #fffbeb;
+  --fc-now-indicator-color: #d97706;
+}
+
+/* Barra superior: mês à esquerda, navegação e visões à direita */
+.devit-calendar .fc .fc-toolbar-title {
+  font-size: 1.2rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.devit-calendar .fc .fc-toolbar-title::first-letter {
+  text-transform: uppercase;
+}
+
+.devit-calendar .fc .fc-toolbar-chunk {
+  display: flex;
+  align-items: center;
+}
+
+.devit-calendar .fc .fc-button-group {
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9999px;
+  background: var(--muted);
+}
+
+.devit-calendar .fc .fc-button {
+  margin: 0;
+  border: none;
+  border-radius: 9999px;
+  padding: 0.35rem 0.85rem;
+  background: transparent;
+  box-shadow: none;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.devit-calendar .fc .fc-button-group > .fc-button {
+  border-radius: 9999px;
+}
+
+.devit-calendar .fc .fc-toolbar-chunk > .fc-button {
+  background: var(--muted);
+}
+
+.devit-calendar .fc .fc-button:not(:disabled):hover {
+  background: var(--accent);
+}
+
+.devit-calendar .fc .fc-button:focus-visible {
+  outline: 2px solid var(--ring);
+  box-shadow: none;
+}
+
+.devit-calendar .fc .fc-button-primary:not(:disabled).fc-button-active {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+}
+
+/* Grade: sem moldura externa, só as linhas entre os dias */
+.devit-calendar .fc-theme-standard .fc-scrollgrid {
+  border: none;
+}
+
+.devit-calendar .fc .fc-scrollgrid-section > * {
+  border-right-width: 0;
+}
+
+.devit-calendar .fc .fc-scrollgrid-section > th,
+.devit-calendar .fc .fc-scrollgrid-section > td {
+  border-left-width: 0;
+}
+
+.devit-calendar .fc .fc-scrollgrid-section table tr > *:first-child {
+  border-left-width: 0;
+}
+
+.devit-calendar .fc .fc-scrollgrid-section table tr > *:last-child {
+  border-right-width: 0;
+}
+
+.devit-calendar .fc .fc-col-header-cell {
+  border-width: 0 0 1px;
+}
+
+.devit-calendar .fc .fc-col-header-cell-cushion {
+  padding-block: 0.6rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.devit-calendar .fc .fc-day-sat:not(.fc-col-header-cell, .fc-day-today),
+.devit-calendar .fc .fc-day-sun:not(.fc-col-header-cell, .fc-day-today) {
+  background-color: #fcfcfa;
+}
+
+.devit-calendar .fc .fc-daygrid-day {
+  transition: background-color 120ms;
+}
+
+.devit-calendar .fc .fc-daygrid-day:hover {
+  background-color: var(--accent);
+  cursor: pointer;
+}
+
+.devit-calendar .fc .fc-daygrid-day-frame {
+  min-height: 7rem;
+}
+
+.devit-calendar .fc .fc-daygrid-day-top {
+  flex-direction: row;
+  padding: 4px;
+}
+
+.devit-calendar .fc .fc-daygrid-day-number {
+  display: grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 4px;
+  border-radius: 9999px;
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.devit-calendar .fc .fc-day-today .fc-daygrid-day-number {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 700;
+}
+
+.devit-calendar .fc .fc-timegrid-slot {
+  height: 1.75rem;
+}
+
+.devit-calendar .fc .fc-timegrid-slot-minor {
+  border-top-style: none;
+}
+
+.devit-calendar .fc .fc-timegrid-slot-label,
+.devit-calendar .fc .fc-timegrid-axis {
+  border-width: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+/* Compromissos: a cor fica na barra lateral e num fundo suave, com texto escuro */
+.devit-calendar .fc .fc-event {
+  border: none;
+  cursor: grab;
+  font-size: 0.75rem;
+}
+
+.devit-calendar .fc .fc-daygrid-event,
+.devit-calendar .fc .fc-timegrid-event {
+  overflow: hidden;
+  border-radius: 8px;
+  padding: 3px 6px 3px 10px;
+  box-shadow: none;
+}
+
+.devit-calendar .fc .fc-daygrid-event::before,
+.devit-calendar .fc .fc-timegrid-event::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 4px;
+  background: rgb(255 255 255 / 82%);
+}
+
+.devit-calendar .fc .fc-event-main {
+  position: relative;
+  z-index: 1;
+}
+
+.devit-calendar .fc .fc-daygrid-event:hover::before,
+.devit-calendar .fc .fc-timegrid-event:hover::before {
+  background: rgb(255 255 255 / 70%);
+}
+
+.devit-calendar .fc .fc-daygrid-more-link {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Visão em lista */
+.devit-calendar .fc .fc-list {
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.devit-calendar .fc .fc-list-event td {
+  padding-block: 0.75rem;
+}
+
+/* Calendário estreito: título numa linha, botões embaixo */
+@container (max-width: 800px) {
+  .devit-calendar .fc .fc-header-toolbar {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .devit-calendar .fc .fc-toolbar-chunk:last-child {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .devit-calendar .fc .fc-toolbar-chunk:last-child > * {
+    margin-left: 0;
+  }
+}
+
+/* Celular: textos menores, para os sete dias caberem sem cortar */
+@container (max-width: 400px) {
+  .devit-calendar .fc .fc-button {
+    padding-inline: 0.6rem;
+  }
+
+  .devit-calendar .fc .fc-col-header-cell-cushion,
+  .devit-calendar .fc .fc-daygrid-day-number {
+    padding-inline: 1px;
+    font-size: 0.75rem;
+  }
+
+  .devit-calendar .fc .fc-daygrid-day-frame {
+    min-height: 4.5rem;
+  }
+
+  .devit-calendar .fc .fc-daygrid-event,
+  .devit-calendar .fc .fc-timegrid-event {
+    padding-inline: 5px 1px;
+    font-size: 0.625rem;
+  }
+}

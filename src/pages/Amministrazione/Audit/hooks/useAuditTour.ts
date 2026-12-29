@@ -13,6 +13,12 @@ export function useAuditTour() {
       placement: 'bottom',
     },
     {
+      target: '#audit-filters',
+      title: t('tour.audit.filters.title'),
+      content: t('tour.audit.filters.content'),
+      placement: 'bottom',
+    },
+    {
       target: '#audit-table',
       title: t('tour.audit.table.title'),
       content: t('tour.audit.table.content'),

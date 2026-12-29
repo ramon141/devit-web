@@ -10,6 +10,7 @@ import type { AuditLogWithRelations } from '@/api/generated/models'
 import { screen, server, userEvent, waitFor, within } from '@/test'
 import { renderAdmin, first } from '@/pages/Amministrazione/test/adminTestUtils'
 import Audit from '@/pages/Amministrazione/Audit'
+import { buildAuditWhere, emptyAuditFilters } from '@/pages/Amministrazione/Audit/hooks/auditWhere'
 
 type AuditFilter = { skip?: number; limit?: number }
 
@@ -108,5 +109,22 @@ describe('Tela de auditoria', () => {
     renderAdmin(<Audit />)
 
     expect(await screen.findByText('Nessun log trovato.')).toBeInTheDocument()
+  })
+})
+
+describe('Filtros da auditoria', () => {
+  it('sem filtros não envia condição', () => {
+    expect(buildAuditWhere(emptyAuditFilters)).toBeUndefined()
+  })
+
+  it('combina os preenchidos e ignora ID e IP incompletos', () => {
+    const where = buildAuditWhere({
+      ...emptyAuditFilters,
+      action: 'update',
+      entityId: 'ab48bd80',
+      ip: '192.168.',
+    })
+
+    expect(where).toEqual({ and: [{ action: 'update' }] })
   })
 })

@@ -88,7 +88,7 @@ function Agenda() {
         allDay: event.allDay ?? false,
         backgroundColor: getEventColor(event),
         borderColor: getEventColor(event),
-        textColor: '#fff',
+        textColor: 'var(--foreground)',
         extendedProps: { event },
       })),
     [events]
@@ -209,15 +209,14 @@ function Agenda() {
         onClearDate={handleClearDate}
       />
 
-      <div ref={calendarBoxRef} id="agenda-calendar" className="devit-calendar rounded-xl bg-card p-3">
+      <div ref={calendarBoxRef} id="agenda-calendar" className="devit-calendar rounded-2xl border bg-card p-4">
         <FullCalendar
           ref={calendarRef}
           plugins={[dayGridPlugin, timeGridPlugin, listPlugin, interactionPlugin]}
           initialView="dayGridMonth"
           headerToolbar={{
-            left: 'prev,next today',
-            center: 'title',
-            right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek',
+            left: 'title',
+            right: 'prev,today,next dayGridMonth,timeGridWeek,timeGridDay,listWeek',
           }}
           locales={[itLocale, ptLocale]}
           locale={i18n.language === 'pt' ? 'pt-br' : 'it'}

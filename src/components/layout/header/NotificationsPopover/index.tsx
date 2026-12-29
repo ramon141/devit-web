@@ -69,22 +69,30 @@ function NotificationsPopover() {
         }
       />
 
-      <PopoverContent className="w-80">
+      <PopoverContent
+        align="end"
+        className="w-80 shadow-xl duration-300 ease-out data-open:zoom-in-90"
+      >
         <PopoverHeader>
           <PopoverTitle>{t('notificationsPopover.title')}</PopoverTitle>
         </PopoverHeader>
 
-        <div className="grid gap-1">
+        <div className="grid divide-y divide-border">
           {!isLoading && notifications.length === 0 && (
             <p className="py-4 text-center text-xs text-muted-foreground">
               {t('notificationsPopover.empty')}
             </p>
           )}
 
-          {notifications.map((notification) => (
+          {notifications.map((notification, index) => (
             <div
               key={notification.id}
-              className="grid gap-0.5 rounded-lg px-2 py-1.5 hover:bg-accent hover:text-accent-foreground"
+              // Entrada em cascata: cada item começa um pouco depois do anterior
+              style={{ animationDelay: `${index * 60}ms` }}
+              className="grid gap-0.5 px-2 py-2 hover:bg-accent
+                hover:text-accent-foreground motion-safe:animate-in motion-safe:fade-in-0
+                motion-safe:slide-in-from-top-2 motion-safe:duration-300
+                motion-safe:fill-mode-backwards"
             >
               <p className="text-xs font-semibold text-muted-foreground">
                 {notificationTypeLabels[notification.type] ?? notification.type}

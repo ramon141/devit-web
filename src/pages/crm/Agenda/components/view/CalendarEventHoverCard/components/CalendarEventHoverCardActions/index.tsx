@@ -2,6 +2,7 @@ import { ACTION_COLORS } from '@/shared/lib/actionColors'
 import { useTranslation } from 'react-i18next'
 import { Copy, FileText, Pencil, Printer, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/display/button'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/overlay/tooltip'
 
 type CalendarEventHoverCardActionsProps = {
   onEdit: () => void
@@ -19,17 +20,24 @@ type ActionButtonProps = {
 
 function ActionButton({ label, onClick, children }: ActionButtonProps) {
   return (
-    <Button
-      type="button"
-      variant="ghost"
-      size="icon-xs"
-      title={label}
-      aria-label={label}
-      onClick={onClick}
-      className="text-white/90 hover:bg-white/20 hover:text-white"
-    >
-      {children}
-    </Button>
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-xs"
+            aria-label={label}
+            onClick={onClick}
+            className="text-foreground hover:bg-accent"
+          />
+        }
+      >
+        {children}
+      </TooltipTrigger>
+
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
   )
 }
 

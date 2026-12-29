@@ -82,7 +82,8 @@
       "PropertyAcousticCertification": "Certificação acústica",
       "PropertyMortgageStatus": "Situação hipotecária",
       "PropertyUrbanRegularity": "Regularidade urbanística",
-      "PropertyFloorPlan": "Planta do imóvel"
+      "PropertyFloorPlan": "Planta do imóvel",
+      "HomeVideo": "Vídeo da home"
     }
   },
   "auditPage": {
@@ -314,6 +315,10 @@
       "table": {
         "title": "Lista de eventos",
         "content": "Cada linha registra uma ação: o tipo de ação, a entidade afetada, o id da entidade, o usuário responsável e a data/hora."
+      },
+      "filters": {
+        "title": "Filtros",
+        "content": "Combine os filtros para encontrar ações específicas. Imóvel, origem e tipo de alteração valem para o histórico dos imóveis. ID da entidade e endereço IP precisam ser informados por completo."
       }
     },
     "utenti": {
@@ -521,5 +526,38 @@
     "brown": "Marrom",
     "orange": "Laranja",
     "blue": "Azul"
+  },
+  "auditFilters": {
+    "all": "Todos",
+    "action": "Ação",
+    "entity": "Entidade",
+    "user": "Usuário",
+    "property": "Imóvel",
+    "source": "Origem",
+    "category": "Tipo de alteração",
+    "entityId": "ID da entidade",
+    "ip": "Endereço IP",
+    "period": "Período",
+    "invalidEntityId": "Informe o ID completo",
+    "invalidIp": "Informe o IP completo",
+    "sources": {
+      "management": "Gestão",
+      "import": "Importação",
+      "chatbot": "Chatbot"
+    },
+    "categories": {
+      "data": "Dados",
+      "price": "Preço",
+      "status": "Situação",
+      "activation": "Ativação",
+      "owner": "Proprietário",
+      "responsible": "Responsável",
+      "photos": "Fotos",
+      "documents": "Documentos",
+      "features": "Características",
+      "rooms": "Ambientes",
+      "fees": "Despesas",
+      "details": "Detalhes"
+    }
   }
 }

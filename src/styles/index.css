@@ -3,6 +3,8 @@
 @import "shadcn/tailwind.css";
 @import "./fonts.css";
 @import "./site/index.css";
+@import "./calendar.css";
+@import "./calendar-motion.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -333,102 +335,6 @@ body {
   0% { opacity: 0.25; transform: scale(0); }
   50% { opacity: 0.1; transform: scale(1.6); }
   100% { opacity: 0.25; transform: scale(1.2); }
-}
-
-/* FullCalendar — restyle per allinearsi al design system Devit */
-.devit-calendar .fc {
-  --fc-border-color: var(--border);
-  --fc-page-bg-color: var(--card);
-  --fc-neutral-bg-color: var(--muted);
-  --fc-list-event-hover-bg-color: var(--muted);
-  --fc-today-bg-color: var(--accent);
-  --fc-button-bg-color: var(--card);
-  --fc-button-border-color: var(--border);
-  --fc-button-text-color: var(--foreground);
-  --fc-button-hover-bg-color: var(--muted);
-  --fc-button-hover-border-color: var(--border);
-  --fc-button-active-bg-color: var(--primary);
-  --fc-button-active-border-color: var(--primary);
-  font-family: var(--sans);
-}
-
-.devit-calendar .fc .fc-button {
-  text-transform: capitalize;
-  border-radius: var(--radius);
-  box-shadow: none;
-  font-weight: 500;
-  padding: 0.4rem 0.8rem;
-}
-
-.devit-calendar .fc .fc-button-primary:not(:disabled).fc-button-active {
-  color: var(--primary-foreground);
-}
-
-.devit-calendar .fc .fc-toolbar-title {
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-
-.devit-calendar {
-  container-type: inline-size;
-}
-
-.devit-calendar .fc .fc-toolbar-chunk {
-  display: flex;
-  align-items: center;
-}
-
-/* Calendário estreito: o título ganha uma linha só dele e os botões não quebram */
-@container (max-width: 800px) {
-  .devit-calendar .fc .fc-header-toolbar {
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .devit-calendar .fc .fc-toolbar-chunk:nth-child(2) {
-    order: -1;
-    width: 100%;
-    justify-content: center;
-  }
-}
-
-/* Celular: cabeçalho dos dias menor, para os sete caberem sem cortar */
-@container (max-width: 400px) {
-  .devit-calendar .fc .fc-col-header-cell-cushion,
-  .devit-calendar .fc .fc-daygrid-day-number {
-    padding-inline: 1px;
-    font-size: 0.75rem;
-  }
-
-  .devit-calendar .fc .fc-timegrid .fc-col-header-cell-cushion,
-  .devit-calendar .fc .fc-timegrid .fc-timegrid-event {
-    padding-inline: 1px;
-    font-size: 0.625rem;
-  }
-}
-
-.devit-calendar .fc .fc-daygrid-day-frame,
-.devit-calendar .fc .fc-timegrid-slot {
-  border-radius: 0;
-}
-
-.devit-calendar .fc-theme-standard .fc-scrollgrid,
-.devit-calendar .fc-theme-standard td,
-.devit-calendar .fc-theme-standard th {
-  border-color: var(--border);
-}
-
-.devit-calendar .fc .fc-daygrid-day-number,
-.devit-calendar .fc .fc-col-header-cell-cushion {
-  color: var(--foreground);
-}
-
-.devit-calendar .fc .fc-event {
-  border: none;
-  border-radius: 6px;
-  padding: 1px 4px;
-  font-size: 0.75rem;
-  cursor: grab;
 }
 
 /* Scrollbar sottile per tutto il sistema */

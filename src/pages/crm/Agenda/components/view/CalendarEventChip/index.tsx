@@ -26,7 +26,7 @@ function CalendarEventChip({ arg }: CalendarEventChipProps) {
     <div
       className={`flex w-full items-center gap-1 overflow-hidden ${wrap} ${isCallDone ? 'opacity-60' : ''}`}
     >
-      {showTime && <span className={`whitespace-nowrap ${isWeek ? 'basis-full' : ''}`}>{arg.timeText}</span>}
+      {showTime && <span className={`whitespace-nowrap font-semibold tabular-nums ${isWeek ? 'basis-full' : ''}`}>{arg.timeText}</span>}
 
       <span
         className="size-2 shrink-0 rounded-full ring-1 ring-white"
@@ -34,7 +34,7 @@ function CalendarEventChip({ arg }: CalendarEventChipProps) {
       />
 
       {event.origin && (
-        <span className="shrink-0 rounded bg-white/30 px-1 text-[10px] font-semibold">
+        <span className="shrink-0 rounded bg-black/10 px-1 text-[10px] font-semibold">
           {EVENT_ORIGIN_ACRONYM[event.origin]}
         </span>
       )}

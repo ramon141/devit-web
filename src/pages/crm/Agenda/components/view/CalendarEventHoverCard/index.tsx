@@ -86,12 +86,12 @@ function CalendarEventHoverCard({
       }}
     >
       <div
-        className="flex items-start justify-between gap-3 px-3 py-2 text-white"
-        style={{ backgroundColor: getEventColor(event) }}
+        className="flex items-start justify-between gap-3 border-b border-l-4 px-3 py-2"
+        style={{ borderLeftColor: getEventColor(event) }}
       >
         <div className="min-w-0">
           <p className="truncate font-semibold">{event.title}</p>
-          <p className="text-xs text-white/85">{timeRange}</p>
+          <p className="text-xs text-muted-foreground">{timeRange}</p>
         </div>
 
         <CalendarEventHoverCardActions
