@@ -45,6 +45,7 @@ function Profilo() {
               key={user.id}
               form={form}
               isEditing={isEditing}
+              isSelf
               avatarFiles={avatarFiles}
               setAvatarFiles={setAvatarFiles}
               avatarUrl={avatarUrl}

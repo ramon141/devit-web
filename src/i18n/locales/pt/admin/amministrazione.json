@@ -482,6 +482,9 @@
     "description": "Escolha o vídeo de abertura da página inicial do site"
   },
   "videoHome": {
+    "preview": "Pré-visualização",
+    "play": "Reproduzir vídeo",
+    "pause": "Pausar vídeo",
     "live": "No ar no site",
     "currentCustom": "Vídeo atual do site",
     "currentDefault": "Vídeo atual: padrão",

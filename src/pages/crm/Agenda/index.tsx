@@ -29,7 +29,7 @@ import { useDeleteCalendarEvent } from '@/pages/crm/Agenda/hooks/useDeleteCalend
 import { useRescheduleCalendarEvent } from '@/pages/crm/Agenda/hooks/useRescheduleCalendarEvent'
 import CalendarEventFormModal from '@/pages/crm/Agenda/components/form/CalendarEventFormModal'
 import CalendarEventPreviewModal from '@/pages/crm/Agenda/components/view/CalendarEventPreviewModal'
-import AgendaFilters from '@/pages/crm/Agenda/components/view/AgendaFilters'
+import AgendaHeader from '@/pages/crm/Agenda/components/view/AgendaHeader'
 import CalendarEventChip from '@/pages/crm/Agenda/components/view/CalendarEventChip'
 import CalendarEventHoverCard from '@/pages/crm/Agenda/components/view/CalendarEventHoverCard'
 import type { HoverCardState } from '@/pages/crm/Agenda/components/view/CalendarEventHoverCard'
@@ -174,15 +174,7 @@ function Agenda() {
     setFormOpen(true)
   }
 
-  function handleEventDrop(arg: EventDropArg) {
-    if (!arg.event.id || !arg.event.start || !arg.event.end) return
-
-    reschedule(arg.event.id, arg.event.start.toISOString(), arg.event.end.toISOString()).catch(() =>
-      arg.revert()
-    )
-  }
-
-  function handleEventResize(arg: EventResizeDoneArg) {
+  function handleReschedule(arg: EventDropArg | EventResizeDoneArg) {
     if (!arg.event.id || !arg.event.start || !arg.event.end) return
 
     reschedule(arg.event.id, arg.event.start.toISOString(), arg.event.end.toISOString()).catch(() =>
@@ -209,7 +201,8 @@ function Agenda() {
       />
       <TourFab onClick={startTour} />
 
-      <AgendaFilters
+      <AgendaHeader
+        onNewClick={() => handleDateClick(dayjs().format('YYYY-MM-DD'))}
         filters={filters}
         onChange={setFilters}
         onGoToDate={handleGoToDate}
@@ -242,8 +235,8 @@ function Agenda() {
           dateClick={(arg) => handleDateClick(arg.dateStr)}
           eventMouseEnter={handleEventMouseEnter}
           eventMouseLeave={scheduleHoverClose}
-          eventDrop={handleEventDrop}
-          eventResize={handleEventResize}
+          eventDrop={handleReschedule}
+          eventResize={handleReschedule}
         />
       </div>
 

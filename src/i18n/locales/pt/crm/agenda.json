@@ -1,5 +1,6 @@
 {
   "page": {
+    "newLabel": "Novo compromisso",
     "title": "Agenda",
     "description": "Compromissos e agendamentos da agência",
     "breadcrumb": "Agenda",

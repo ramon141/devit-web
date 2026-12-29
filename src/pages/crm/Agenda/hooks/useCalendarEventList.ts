@@ -4,6 +4,7 @@ import { useCalendarEventControllerFind } from '@/api/generated/api'
 import { CalendarEventType } from '@/api/generated/models'
 import type { CalendarEventWithRelations } from '@/api/generated/models'
 import { UserInfo } from '@/app/auth'
+import { KEEP_PREVIOUS_DATA } from '@/shared/constants/ui/queryOptions'
 import { toLikePattern } from '@/shared/utils/text/toLikePattern'
 
 const VISIBLE_USER_IDS_KEY = 'agenda.visibleUserIds'
@@ -103,7 +104,7 @@ export function useCalendarEventList() {
       order: ['startAt ASC'],
       include: ['lead', 'owner', 'createdBy'],
     },
-  })
+  }, KEEP_PREVIOUS_DATA)
 
   return {
     events: events ?? EMPTY_EVENTS,

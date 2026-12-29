@@ -482,6 +482,9 @@
     "description": "Scegli il video di apertura della pagina iniziale del sito"
   },
   "videoHome": {
+    "preview": "Anteprima",
+    "play": "Riproduci video",
+    "pause": "Metti in pausa",
     "live": "Online sul sito",
     "currentCustom": "Video attuale del sito",
     "currentDefault": "Video attuale: predefinito",

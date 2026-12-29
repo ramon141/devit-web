@@ -1,8 +1,6 @@
-import { filterPanelClass } from '@/shared/lib/filterPanel'
 import { toggleBoxClass } from '@/shared/lib/toggleBox'
 import { cn } from '@/shared/lib/utils'
 import { useTranslation } from 'react-i18next'
-import { Input } from '@/components/ui/form/input'
 import { Checkbox } from '@/components/ui/form/checkbox'
 import SearchableSelect from '@/components/fields/SearchableSelect'
 import FormFieldWrapper from '@/components/form/FormFieldWrapper'
@@ -34,18 +32,7 @@ function AgendaFilters({
   }
 
   return (
-    <div
-      className={cn('mb-3 grid grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-4', filterPanelClass)}
-    >
-      <FormFieldWrapper label={t('agenda:filters.search')} htmlFor="agenda-search-filter">
-        <Input
-          id="agenda-search-filter"
-          placeholder={t('agenda:filters.searchPlaceholder')}
-          value={filters.search}
-          onChange={(event) => update({ search: event.target.value })}
-        />
-      </FormFieldWrapper>
-
+    <div className="grid w-full grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <GoToDateField onGoToDate={onGoToDate} onClear={onClearDate} />
 
       <FormFieldWrapper
@@ -72,7 +59,7 @@ function AgendaFilters({
         </label>
       </FormFieldWrapper>
 
-      <div id="agenda-visibleUsers-filter" className="sm:col-span-2 xl:col-span-4">
+      <div id="agenda-visibleUsers-filter" className="sm:col-span-2 lg:col-span-3">
         <MultiSelectField
           label={t('agenda:filters.visibleUsers')}
           placeholder={t('agenda:filters.visibleUsersPlaceholder')}

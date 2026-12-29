@@ -82,6 +82,7 @@
   "error_message_proposal_not_found": "A proposta indicada não existe.",
   "error_message_invalid_tracked_link": "Link inválido.",
   "error_message_privileged_field_change": "Você não tem permissão para alterar este campo.",
+  "error_message_self_deactivation": "Você não pode inativar o seu próprio usuário.",
   "error_message_duplicate_photo": "Esta foto já está vinculada a este imóvel.",
   "error_message_photo_file_not_found": "O arquivo informado não existe.",
   "error_message_photo_not_image": "O arquivo precisa ser uma imagem para virar foto do imóvel.",

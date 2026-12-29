@@ -5,13 +5,17 @@ import { Button } from '@/components/ui/display/button'
 import ConfirmPopup from '@/components/feedback/ConfirmPopup'
 import HeaderTitle from '@/components/list/ListHeader/components/HeaderTitle'
 import { useHomeVideo } from '@/pages/Amministrazione/VideoHome/hooks/useHomeVideo'
-import CurrentVideo from '@/pages/Amministrazione/VideoHome/components/CurrentVideo'
-import NewVideoCard from '@/pages/Amministrazione/VideoHome/components/NewVideoCard'
+import VideoStage from '@/pages/Amministrazione/VideoHome/components/VideoStage'
+import UploadPanel from '@/pages/Amministrazione/VideoHome/components/UploadPanel'
+import { useVideoSelection } from '@/pages/Amministrazione/VideoHome/hooks/useVideoSelection'
+import { useObjectUrl } from '@/shared/hooks/ui/useObjectUrl'
 
 function VideoHome() {
   const { t } = useTranslation('amministrazione')
   const [confirmOpen, setConfirmOpen] = useState(false)
   const { video, isLoading, isBusy, publish, reset } = useHomeVideo()
+  const selection = useVideoSelection()
+  const previewUrl = useObjectUrl(selection.file)
 
   const resetButton = video && (
     <Button
@@ -26,17 +30,18 @@ function VideoHome() {
   )
 
   return (
-    <div
-      className="grid gap-5 rounded-2xl bg-linear-to-b from-sidebar-accent
-        to-sidebar px-3 py-5 lg:px-6"
-    >
-      <HeaderTitle actions={resetButton} />
-
-      <div className="grid items-start gap-6 xl:grid-cols-[3fr_2fr]">
-        <CurrentVideo url={video?.url} isLoading={isLoading} />
-
-        <NewVideoCard isBusy={isBusy} publish={publish} />
+    <div className="grid gap-4">
+      <div className="rounded-2xl bg-linear-to-b from-sidebar-accent to-sidebar px-3 py-5 lg:px-6">
+        <HeaderTitle actions={resetButton} />
       </div>
+
+      <VideoStage
+        currentUrl={video?.url ?? undefined}
+        previewUrl={previewUrl ?? undefined}
+        isLoading={isLoading}
+      />
+
+      <UploadPanel {...{ selection, isBusy, publish }} />
 
       <ConfirmPopup
         open={confirmOpen}

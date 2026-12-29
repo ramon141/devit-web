@@ -1,10 +1,10 @@
 import { useId, type ReactNode } from 'react'
 import { useIsFetching } from '@tanstack/react-query'
-import { Loader2Icon, SearchIcon } from 'lucide-react'
+import { SearchIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Input } from '@/components/ui/form/input'
 import { Label } from '@/components/ui/form/label'
-import LoadingBar from '@/components/list/ListHeader/components/LoadingBar'
+import SearchingIcon from '@/components/list/ListHeader/components/SearchingIcon'
 
 export type HeaderSearchProps = {
   search: string
@@ -27,9 +27,9 @@ function HeaderSearch({ search, onSearchChange, searchPlaceholder, searchWrapper
         {t('listToolbar.searchLabel')}
       </Label>
 
-      <div className="relative flex h-14 items-center overflow-hidden gap-2 rounded-xl bg-card pr-1.5 pl-3 has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50">
+      <div className="flex h-14 items-center gap-2 rounded-xl bg-card pr-1.5 pl-3 has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50">
         {isFetching ? (
-          <Loader2Icon className="size-4 shrink-0 animate-spin text-amber-700" />
+          <SearchingIcon />
         ) : (
           <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
         )}
@@ -43,8 +43,6 @@ function HeaderSearch({ search, onSearchChange, searchPlaceholder, searchWrapper
         />
 
         {searchExtra}
-
-        {isFetching && <LoadingBar />}
       </div>
     </div>
   )
