@@ -3,13 +3,15 @@
     "pageTitle": "Immobili",
     "pageDescription": "Gestisci il portafoglio immobiliare dell'agenzia",
     "breadcrumb": "Immobili",
-    "searchPlaceholder": "Codice, titolo o descrizione...",
+    "searchPlaceholder": "Cerca per codice, titolo...",
     "newLabel": "Nuovo immobile",
     "emptyCards": "Nessun immobile trovato.",
     "emptyMap": "Nessun immobile con coordinate impostate.",
     "viewTable": "Visualizza in tabella",
     "viewCards": "Visualizza in schede",
-    "viewMap": "Visualizza sulla mappa"
+    "viewMap": "Visualizza sulla mappa",
+    "previousPhoto": "Foto precedente",
+    "nextPhoto": "Foto successiva"
   },
   "filters": {
     "categoryLabel": "Categoria",

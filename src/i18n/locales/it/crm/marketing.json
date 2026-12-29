@@ -181,6 +181,8 @@
     "empty": "Nessun invio trovato per questa campagna"
   },
   "sendCampaign": {
+    "peopleTitle": "Persone",
+    "footerSummary": "Destinatari: {{recipients}}, immobili: {{properties}}",
     "recipientsTitle": "Destinatari",
     "propertiesTitle": "Immobili da allegare",
     "contentTitle": "Contenuto",

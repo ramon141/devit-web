@@ -13,14 +13,13 @@ import { Button } from '@/components/ui/display/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/overlay/tooltip'
 import { usePropertyList } from '@/pages/crm/Imoveis/hooks/usePropertyList'
 import { useProprietaTour } from '@/pages/crm/Imoveis/hooks/useProprietaTour'
+import { useViewMode, type ViewMode } from '@/pages/crm/Imoveis/hooks/useViewMode'
 import PropertyTable from '@/pages/crm/Imoveis/components/list/PropertyTable'
 import PropertyCard from '@/pages/crm/Imoveis/components/list/PropertyCard'
 import PropertyMapView from '@/pages/crm/Imoveis/components/list/PropertyMapView'
 import PropertyFilters from '@/pages/crm/Imoveis/components/list/PropertyFilters'
 import PropertyKindTabs from '@/pages/crm/Imoveis/components/list/PropertyKindTabs'
 import PropertyKindPickerModal from '@/pages/crm/Imoveis/components/modals/PropertyKindPickerModal'
-
-type ViewMode = 'table' | 'cards' | 'map'
 
 const VIEW_OPTIONS = [
   { mode: 'table', icon: TableIcon, labelKey: 'list.viewTable' },
@@ -35,7 +34,7 @@ const VIEW_OPTIONS = [
 function Imoveis() {
   const { t } = useTranslation('imoveis')
   const navigate = useNavigate()
-  const [viewMode, setViewMode] = useState<ViewMode>('table')
+  const [viewMode, setViewMode] = useViewMode()
   const [kindPickerOpen, setKindPickerOpen] = useState(false)
   const {
     properties,

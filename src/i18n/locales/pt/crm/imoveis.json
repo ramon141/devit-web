@@ -3,13 +3,15 @@
     "pageTitle": "Imóveis",
     "pageDescription": "Gerencie o portfólio de imóveis da agência",
     "breadcrumb": "Imóveis",
-    "searchPlaceholder": "Código, título ou descrição...",
+    "searchPlaceholder": "Buscar por código, título...",
     "newLabel": "Novo imóvel",
     "emptyCards": "Nenhum imóvel encontrado.",
     "emptyMap": "Nenhum imóvel com coordenadas definidas.",
     "viewTable": "Ver em tabela",
     "viewCards": "Ver em cards",
-    "viewMap": "Ver no mapa"
+    "viewMap": "Ver no mapa",
+    "previousPhoto": "Foto anterior",
+    "nextPhoto": "Próxima foto"
   },
   "filters": {
     "categoryLabel": "Categoria",

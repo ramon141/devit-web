@@ -1,8 +1,8 @@
-import FormFieldWrapper from '@/components/form/FormFieldWrapper'
+import { SearchIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Input } from '@/components/ui/form/input'
-import { Checkbox } from '@/components/ui/form/checkbox'
-import { Label } from '@/components/ui/form/label'
+import { cn } from '@/shared/lib/utils'
+import CheckboxListRow from './CheckboxListRow'
 
 export type CheckboxListItem = {
   id: string
@@ -19,6 +19,8 @@ type CheckboxListPickerProps = {
   onSearchChange: (value: string) => void
   searchPlaceholder: string
   emptyMessage: string
+  withAvatar?: boolean
+  listClassName?: string
 }
 
 // Picker genérico com checkbox + busca, usado pra destinatários e imóveis
@@ -32,46 +34,44 @@ function CheckboxListPicker({
   onSearchChange,
   searchPlaceholder,
   emptyMessage,
+  withAvatar = false,
+  listClassName = 'max-h-56',
 }: CheckboxListPickerProps) {
   const { t } = useTranslation('common')
 
   return (
     <div className="grid grid-cols-1 gap-2">
-      <FormFieldWrapper label={t('listToolbar.searchLabel')}>
+      <div className="relative">
+        <SearchIcon
+          className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+        />
         <Input
+          aria-label={t('listToolbar.searchLabel')}
           value={search}
           onChange={(event) => onSearchChange(event.target.value)}
           placeholder={searchPlaceholder}
+          className="pl-9"
         />
-      </FormFieldWrapper>
+      </div>
 
-      <div className="grid max-h-56 grid-cols-1 gap-1 overflow-y-auto overflow-x-hidden rounded-md border p-2">
-        {items.length === 0 && <p className="py-4 text-center text-sm text-muted-foreground">{emptyMessage}</p>}
+      <div
+        className={cn(
+          'flex flex-col gap-1 overflow-x-hidden overflow-y-auto rounded-lg border p-2',
+          listClassName
+        )}
+      >
+        {items.length === 0 && (
+          <p className="py-4 text-center text-sm text-muted-foreground">{emptyMessage}</p>
+        )}
 
         {items.map((item) => (
-          <Label
+          <CheckboxListRow
             key={item.id}
-            className={
-              item.disabled
-                ? 'flex items-center gap-2 rounded-md px-2 py-1.5 text-sm opacity-50'
-                : 'flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent'
-            }
-          >
-            <Checkbox
-              checked={selectedIds.includes(item.id)}
-              disabled={item.disabled}
-              onCheckedChange={() => onToggle(item.id)}
-            />
-            <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
-              <span className="min-w-0 flex-1 break-words leading-tight sm:truncate">{item.label}</span>
-
-              {item.sublabel && (
-                <span className="break-all text-xs text-muted-foreground sm:shrink-0">
-                  {item.sublabel}
-                </span>
-              )}
-            </span>
-          </Label>
+            item={item}
+            checked={selectedIds.includes(item.id)}
+            withAvatar={withAvatar}
+            onToggle={() => onToggle(item.id)}
+          />
         ))}
       </div>
     </div>
