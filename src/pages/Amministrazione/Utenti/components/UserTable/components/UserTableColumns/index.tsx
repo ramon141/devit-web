@@ -3,6 +3,7 @@ import type { DataTableColumn } from '@/components/list/DataTable'
 import type { UserExcludingPasswordHashWithRelations } from '@/api/generated/models'
 import { getAccessLevelOptions } from '@/pages/Amministrazione/Utenti/schemas/userSchema'
 import { getOptionLabel } from '@/shared/utils/convert/getOptionLabel'
+import UserStatusSwitch from '@/pages/Amministrazione/Utenti/components/UserStatusSwitch'
 import UserNameCell from '@/pages/Amministrazione/Utenti/components/UserNameCell'
 import i18n from '@/i18n'
 import UserTableActions from '@/pages/Amministrazione/Utenti/components/UserTable/components/UserTableColumns/components/UserTableActions'
@@ -39,11 +40,7 @@ export function buildUserTableColumns({
     },
     {
       header: t('userTableColumns.status'),
-      cell: (user) => (
-        <StatusBadge value={user.active ? 'active' : 'inactive'}>
-          {user.active ? t('userTableColumns.active') : t('userTableColumns.inactive')}
-        </StatusBadge>
-      ),
+      cell: (user) => <UserStatusSwitch user={user} />,
     },
     {
       header: t('userTableColumns.actions'),

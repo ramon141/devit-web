@@ -1,4 +1,26 @@
 {
+  "userStatus": {
+    "error": "Não foi possível alterar o status",
+    "activate": {
+      "title": "Ativar usuário",
+      "description": "Deseja ativar o usuário \"{{fullName}}\"? O acesso ao sistema será liberado.",
+      "confirm": "Ativar",
+      "pending": "Ativando usuário...",
+      "success": "Usuário ativado"
+    },
+    "deactivate": {
+      "title": "Inativar usuário",
+      "description": "Deseja inativar o usuário \"{{fullName}}\"? O acesso ao sistema será bloqueado.",
+      "confirm": "Inativar",
+      "pending": "Inativando usuário...",
+      "success": "Usuário inativado"
+    }
+  },
+  "categorySummary": {
+    "total": "Total de categorias",
+    "active": "Ativas",
+    "inactive": "Inativas"
+  },
   "userSummary": {
     "total": "Total de usuários",
     "active": "Ativos",
@@ -96,6 +118,7 @@
     "deleteConfirm": "Excluir"
   },
   "categoryTableColumns": {
+    "kind": "Tipo",
     "name": "Nome",
     "slug": "Slug",
     "order": "Ordem",
@@ -147,6 +170,10 @@
   "userFormModal": {
     "editTitle": "Editar usuário",
     "newTitle": "Novo usuário"
+  },
+  "listFilters": {
+    "all": "Todos",
+    "allFeminine": "Todas"
   },
   "userTable": {
     "empty": "Nenhum usuário encontrado.",
@@ -455,6 +482,7 @@
     "description": "Escolha o vídeo de abertura da página inicial do site"
   },
   "videoHome": {
+    "live": "No ar no site",
     "currentCustom": "Vídeo atual do site",
     "currentDefault": "Vídeo atual: padrão",
     "newVideo": "Novo vídeo",

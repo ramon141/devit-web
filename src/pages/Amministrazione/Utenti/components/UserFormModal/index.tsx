@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { UserInfo } from '@/app/auth'
 import ModalRegister from '@/components/feedback/ModalRegister'
 import FormModalFooter from '@/components/form/FormModalFooter'
 import type { UserExcludingPasswordHashWithRelations } from '@/api/generated/models'
@@ -28,6 +29,7 @@ function UserFormModal({ open, onOpenChange, user }: UserFormModalProps) {
         <UserFormFields
           form={form}
           isEditing={isEditing}
+          isSelf={!!user?.id && user.id === UserInfo.getUserId()}
           avatarFiles={avatarFiles}
           setAvatarFiles={setAvatarFiles}
           avatarUrl={avatarUrl}

@@ -1,6 +1,6 @@
 import { toggleBoxEndClass } from '@/shared/lib/toggleBox'
 import { useMemo } from 'react'
-import { Controller, useFormState, type UseFormReturn } from 'react-hook-form'
+import { Controller, useFormState, useWatch, type UseFormReturn } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { Input } from '@/components/ui/form/input'
 import { Switch } from '@/components/ui/form/switch'
@@ -8,12 +8,14 @@ import FormFieldWrapper from '@/components/form/FormFieldWrapper'
 import SelectField from '@/components/fields/SelectField'
 import AvatarUpload from '@/components/files/AvatarUpload'
 import { getAccessLevelOptions, type UserFormValues } from '@/pages/Amministrazione/Utenti/schemas/userSchema'
+import { getAvatarStyle } from '@/pages/Amministrazione/Utenti/utils/getAvatarStyle'
 import { BROKER_COLORS } from '@/shared/constants/ui/brokerColors'
 import { cn } from '@/shared/lib/utils'
 
 type UserFormFieldsProps = {
   form: UseFormReturn<UserFormValues>
   isEditing: boolean
+  isSelf: boolean
   avatarFiles: File[]
   setAvatarFiles: (files: File[]) => void
   avatarUrl?: string
@@ -24,11 +26,13 @@ function initials(fullName: string) {
   return ((parts[0]?.[0] ?? '') + (parts[1]?.[0] ?? '')).toUpperCase()
 }
 
-function UserFormFields({ form, isEditing, avatarFiles, setAvatarFiles, avatarUrl }: UserFormFieldsProps) {
+function UserFormFields({ form, isEditing, isSelf, avatarFiles, setAvatarFiles, avatarUrl }: UserFormFieldsProps) {
   const { t } = useTranslation('amministrazione')
-  const { register, control, watch } = form
+  const { register, control } = form
   const { errors } = useFormState({ control })
   const accessLevelOptions = useMemo(() => getAccessLevelOptions(t), [t])
+  const calendarColor = useWatch({ control, name: 'calendarColor' })
+  const fullName = useWatch({ control, name: 'fullName' })
 
   return (
     <div className="grid gap-4 sm:grid-cols-2">
@@ -38,7 +42,8 @@ function UserFormFields({ form, isEditing, avatarFiles, setAvatarFiles, avatarUr
           value={avatarFiles}
           onChange={setAvatarFiles}
           currentUrl={avatarUrl}
-          fallbackText={initials(watch('fullName') ?? '')}
+          fallbackText={initials(fullName ?? '')}
+          fallbackStyle={calendarColor ? getAvatarStyle(calendarColor) : undefined}
           hint={isEditing ? t('userFormFields.avatarHint') : undefined}
         />
       </div>
@@ -126,7 +131,8 @@ function UserFormFields({ form, isEditing, avatarFiles, setAvatarFiles, avatarUr
         name="active"
         render={({ field }) => (
           <label id="modal-field-active" className={toggleBoxEndClass}>
-            <Switch checked={field.value} onCheckedChange={field.onChange} />
+            {/* Ninguém desativa o próprio acesso */}
+            <Switch checked={field.value} onCheckedChange={field.onChange} disabled={isSelf} />
             <span className="text-sm">{t('userFormFields.activeLabel')}</span>
           </label>
         )}

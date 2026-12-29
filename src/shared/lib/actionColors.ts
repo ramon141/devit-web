@@ -3,8 +3,8 @@
 // Nos itens do ActionsMenu use a propriedade `color`.
 export const ACTION_COLORS = {
   view: '#2563eb',
-  edit: '#d97706',
-  delete: '#dc2626',
+  edit: '#64748b',
+  delete: '#e5656b',
   share: '#0284c7',
   duplicate: '#0d9488',
 } as const

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/display/button'
 import type { DataTableColumn } from '@/components/list/DataTable'
 import type { PropertyCategory } from '@/api/generated/models'
 import i18n from '@/i18n'
+import CategoryNameCell from '@/pages/Amministrazione/Categorie/components/CategoryNameCell'
 
 type BuildCategoryTableColumnsProps = {
   onEdit: (category: PropertyCategory) => void
@@ -20,9 +21,21 @@ export function buildCategoryTableColumns({
   return [
     {
       header: t('categoryTableColumns.name'),
-      cell: (category) => <span className="font-medium">{category.name}</span>,
+      cell: (category) => <CategoryNameCell category={category} />,
     },
-    { header: t('categoryTableColumns.slug'), cell: (category) => category.slug },
+    {
+      header: t('categoryTableColumns.kind'),
+      cell: (category) =>
+        category.kind ? t(`categoryFormModal.kinds.${category.kind}`) : '—',
+    },
+    {
+      header: t('categoryTableColumns.slug'),
+      cell: (category) => (
+        <span className="rounded-md bg-muted px-2 py-1 text-xs text-muted-foreground">
+          {category.slug}
+        </span>
+      ),
+    },
     { header: t('categoryTableColumns.order'), cell: (category) => category.displayOrder ?? '—' },
     {
       header: t('categoryTableColumns.status'),

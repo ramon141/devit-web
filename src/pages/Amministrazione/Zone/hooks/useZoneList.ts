@@ -1,13 +1,35 @@
 import { KEEP_PREVIOUS_DATA } from '@/shared/constants/ui/queryOptions'
+import { useState } from 'react'
 import { useZoneControllerCount, useZoneControllerFind } from '@/api/generated/api'
 import { useListPagination } from '@/shared/hooks/ui/useListPagination'
 import { toLikePattern } from '@/shared/utils/text/toLikePattern'
+
+export type ZoneFiltersValues = {
+  cityId: string
+  region: string
+}
+
+function buildWhere(search: string, { cityId, region }: ZoneFiltersValues) {
+  const where = {
+    ...(search && { name: { ilike: toLikePattern(search) } }),
+    ...(cityId && { cityId }),
+    ...(region && { region }),
+  }
+
+  return Object.keys(where).length > 0 ? where : undefined
+}
 
 export function useZoneList() {
   const { search, debouncedSearch, page, setPage, pageSize, skip, onSearchChange } =
     useListPagination()
 
-  const where = debouncedSearch ? { name: { ilike: toLikePattern(debouncedSearch) } } : undefined
+  const [filters, setFilters] = useState<ZoneFiltersValues>({ cityId: '', region: '' })
+  const where = buildWhere(debouncedSearch, filters)
+
+  function handleFiltersChange(next: ZoneFiltersValues) {
+    setFilters(next)
+    setPage(1)
+  }
 
   const { data: zones, isLoading } = useZoneControllerFind({
     filter: { where, order: ['name ASC'], include: [{ relation: 'cityRef' }], limit: pageSize, skip },
@@ -24,5 +46,7 @@ export function useZoneList() {
     setPage,
     search,
     onSearchChange,
+    filters,
+    setFilters: handleFiltersChange,
   }
 }

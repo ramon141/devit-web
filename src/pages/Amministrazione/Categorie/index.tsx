@@ -13,6 +13,7 @@ import {
 } from '@/pages/Amministrazione/Categorie/hooks/useCategorieTour'
 import { useTourModalSync } from '@/shared/hooks/tour/useTourModalSync'
 import CategoryTable from '@/pages/Amministrazione/Categorie/components/CategoryTable'
+import CategorySummary from '@/pages/Amministrazione/Categorie/components/CategorySummary'
 import CategoryFormModal from '@/pages/Amministrazione/Categorie/components/CategoryFormModal'
 
 function Categorie() {
@@ -59,6 +60,8 @@ function Categorie() {
         searchWrapperId="categorie-search-filter"
         newButtonId="categorie-new-btn"
       />
+
+      <CategorySummary />
 
       <CategoryTable categories={categories} isLoading={isLoading} onEdit={openEdit} />
 

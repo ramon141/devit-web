@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import type { UserExcludingPasswordHashWithRelations } from '@/api/generated/models'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/display/avatar'
 import { getInitials } from '@/shared/utils/format/getInitials'
-import { getAvatarStyle } from './getAvatarStyle'
+import { getAvatarStyle } from '@/pages/Amministrazione/Utenti/utils/getAvatarStyle'
 
 interface UserNameCellProps {
   user: UserExcludingPasswordHashWithRelations

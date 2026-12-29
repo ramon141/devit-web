@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef } from 'react'
+import { useEffect, useId, useMemo, useRef, type CSSProperties } from 'react'
 import { PencilIcon } from 'lucide-react'
 import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from '@/components/ui/display/avatar'
 import { Label } from '@/components/ui/form/label'
@@ -9,6 +9,7 @@ type AvatarUploadProps = {
   onChange: (files: File[]) => void
   currentUrl?: string
   fallbackText?: string
+  fallbackStyle?: CSSProperties
   hint?: string
   disabled?: boolean
 }
@@ -16,11 +17,14 @@ type AvatarUploadProps = {
 type AvatarUploadButtonProps = {
   imageUrl?: string
   fallbackText?: string
+  fallbackStyle?: CSSProperties
   disabled: boolean
   onClick: () => void
 }
 
-function AvatarUploadButton({ imageUrl, fallbackText, disabled, onClick }: AvatarUploadButtonProps) {
+function AvatarUploadButton(props: AvatarUploadButtonProps) {
+  const { imageUrl, fallbackText, fallbackStyle, disabled, onClick } = props
+
   return (
     <button
       type="button"
@@ -28,9 +32,16 @@ function AvatarUploadButton({ imageUrl, fallbackText, disabled, onClick }: Avata
       disabled={disabled}
       onClick={onClick}
     >
-      <Avatar className="size-20">
+      {/* Com foto, a cor contorna a imagem; sem foto, o próprio fundo já leva a cor */}
+      <Avatar
+        className={imageUrl && fallbackStyle ? 'size-20 border-4' : 'size-20'}
+        style={imageUrl ? { borderColor: fallbackStyle?.backgroundColor } : undefined}
+      >
         <AvatarImage src={imageUrl} alt={fallbackText} />
-        <AvatarFallback>{fallbackText}</AvatarFallback>
+
+        <AvatarFallback className="border-2 border-transparent" style={fallbackStyle}>
+          {fallbackText}
+        </AvatarFallback>
       </Avatar>
 
       <AvatarBadge className="size-7 [&>svg]:size-3.5">
@@ -46,6 +57,7 @@ function AvatarUpload({
   onChange,
   currentUrl,
   fallbackText,
+  fallbackStyle,
   hint,
   disabled = false,
 }: AvatarUploadProps) {
@@ -74,6 +86,7 @@ function AvatarUpload({
         <AvatarUploadButton
           imageUrl={previewUrl ?? currentUrl}
           fallbackText={fallbackText}
+          fallbackStyle={fallbackStyle}
           disabled={disabled}
           onClick={() => inputRef.current?.click()}
         />

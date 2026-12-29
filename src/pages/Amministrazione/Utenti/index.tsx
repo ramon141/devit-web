@@ -9,13 +9,14 @@ import { useUserList } from '@/pages/Amministrazione/Utenti/hooks/useUserList'
 import { useEditModalState } from '@/shared/hooks/ui/useEditModalState'
 import { useUtentiTour, MODAL_TOUR_START_STEP } from '@/pages/Amministrazione/Utenti/hooks/useUtentiTour'
 import { useTourModalSync } from '@/shared/hooks/tour/useTourModalSync'
+import UserFilters from '@/pages/Amministrazione/Utenti/components/UserFilters'
 import UserTable from '@/pages/Amministrazione/Utenti/components/UserTable'
 import UserSummary from '@/pages/Amministrazione/Utenti/components/UserSummary'
 import UserFormModal from '@/pages/Amministrazione/Utenti/components/UserFormModal'
 
 function Utenti() {
   const { t } = useTranslation('amministrazione')
-  const { users, isLoading, totalItems, pageSize, page, setPage, search, onSearchChange } =
+  const { users, isLoading, totalItems, pageSize, page, setPage, search, onSearchChange, filters, setFilters } =
     useUserList()
   const { open, setOpen, editing, openNew, openEdit } =
     useEditModalState<UserExcludingPasswordHashWithRelations>()
@@ -57,6 +58,7 @@ function Utenti() {
         newIcon={UserCogIcon}
         searchWrapperId="utenti-search-filter"
         newButtonId="utenti-new-btn"
+        filters={<UserFilters filters={filters} onChange={setFilters} />}
       />
 
       <UserSummary />
