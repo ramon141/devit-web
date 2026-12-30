@@ -68,17 +68,6 @@ import type {
   AttachmentControllerFindByIdParams,
   AttachmentControllerFindParams,
   AttachmentWithRelations,
-  AuditLogControllerCount400,
-  AuditLogControllerCount401,
-  AuditLogControllerCount403,
-  AuditLogControllerCount422,
-  AuditLogControllerCountParams,
-  AuditLogControllerFind400,
-  AuditLogControllerFind401,
-  AuditLogControllerFind403,
-  AuditLogControllerFind422,
-  AuditLogControllerFindParams,
-  AuditLogWithRelations,
   AuthControllerForgotPassword200,
   AuthControllerForgotPassword400,
   AuthControllerForgotPassword415,
@@ -1334,6 +1323,29 @@ import type {
   SalesRentalsReportControllerUpcomingRenewals401,
   SalesRentalsReportControllerUpcomingRenewals422,
   SalesRentalsReportControllerUpcomingRenewalsParams,
+  SystemLogControllerFind200,
+  SystemLogControllerFind400,
+  SystemLogControllerFind401,
+  SystemLogControllerFind403,
+  SystemLogControllerFind422,
+  SystemLogControllerFindParams,
+  SystemLogControllerGetEntities400,
+  SystemLogControllerGetEntities401,
+  SystemLogControllerGetEntities403,
+  SystemLogControllerGetEntities422,
+  SystemLogControllerGetIpLocation200,
+  SystemLogControllerGetIpLocation400,
+  SystemLogControllerGetIpLocation401,
+  SystemLogControllerGetIpLocation403,
+  SystemLogControllerGetIpLocation422,
+  SystemLogControllerGetIpLocationParams,
+  SystemLogControllerGetRoutes400,
+  SystemLogControllerGetRoutes401,
+  SystemLogControllerGetRoutes403,
+  SystemLogControllerGetRoutes422,
+  SystemLogExportControllerExportCsv400,
+  SystemLogExportControllerExportCsv422,
+  SystemLogExportControllerExportCsvParams,
   UserControllerCount400,
   UserControllerCount401,
   UserControllerCount403,
@@ -1950,194 +1962,6 @@ export function useAttachmentControllerFind<TData = Awaited<ReturnType<typeof at
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getAttachmentControllerFindQueryOptions(params,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
-
-  return query;
-}
-
-
-
-
-
-/**
- * @summary Count Audit Logs
- */
-export const auditLogControllerCount = (
-    params?: AuditLogControllerCountParams,
- options?: SecondParameter<typeof mutator>,signal?: AbortSignal
-) => {
-      
-      
-      return mutator<LoopbackCount>(
-      {url: `/audit-logs/count`, method: 'GET',
-        params, signal
-    },
-      options);
-    }
-  
-
-
-
-export const getAuditLogControllerCountQueryKey = (params?: AuditLogControllerCountParams,) => {
-    return [
-    `/audit-logs/count`, ...(params ? [params]: [])
-    ] as const;
-    }
-
-    
-export const getAuditLogControllerCountQueryOptions = <TData = Awaited<ReturnType<typeof auditLogControllerCount>>, TError = ErrorType<AuditLogControllerCount400 | AuditLogControllerCount401 | AuditLogControllerCount403 | AuditLogControllerCount422>>(params?: AuditLogControllerCountParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof auditLogControllerCount>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getAuditLogControllerCountQueryKey(params);
-
-  
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof auditLogControllerCount>>> = ({ signal }) => auditLogControllerCount(params, requestOptions, signal);
-
-      
-
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof auditLogControllerCount>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type AuditLogControllerCountQueryResult = NonNullable<Awaited<ReturnType<typeof auditLogControllerCount>>>
-export type AuditLogControllerCountQueryError = ErrorType<AuditLogControllerCount400 | AuditLogControllerCount401 | AuditLogControllerCount403 | AuditLogControllerCount422>
-
-
-export function useAuditLogControllerCount<TData = Awaited<ReturnType<typeof auditLogControllerCount>>, TError = ErrorType<AuditLogControllerCount400 | AuditLogControllerCount401 | AuditLogControllerCount403 | AuditLogControllerCount422>>(
- params: undefined |  AuditLogControllerCountParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof auditLogControllerCount>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof auditLogControllerCount>>,
-          TError,
-          Awaited<ReturnType<typeof auditLogControllerCount>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useAuditLogControllerCount<TData = Awaited<ReturnType<typeof auditLogControllerCount>>, TError = ErrorType<AuditLogControllerCount400 | AuditLogControllerCount401 | AuditLogControllerCount403 | AuditLogControllerCount422>>(
- params?: AuditLogControllerCountParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof auditLogControllerCount>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof auditLogControllerCount>>,
-          TError,
-          Awaited<ReturnType<typeof auditLogControllerCount>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useAuditLogControllerCount<TData = Awaited<ReturnType<typeof auditLogControllerCount>>, TError = ErrorType<AuditLogControllerCount400 | AuditLogControllerCount401 | AuditLogControllerCount403 | AuditLogControllerCount422>>(
- params?: AuditLogControllerCountParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof auditLogControllerCount>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Count Audit Logs
- */
-
-export function useAuditLogControllerCount<TData = Awaited<ReturnType<typeof auditLogControllerCount>>, TError = ErrorType<AuditLogControllerCount400 | AuditLogControllerCount401 | AuditLogControllerCount403 | AuditLogControllerCount422>>(
- params?: AuditLogControllerCountParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof auditLogControllerCount>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getAuditLogControllerCountQueryOptions(params,options)
-
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
-
-  query.queryKey = queryOptions.queryKey ;
-
-  return query;
-}
-
-
-
-
-
-/**
- * @summary List Audit Logs
- */
-export const auditLogControllerFind = (
-    params?: AuditLogControllerFindParams,
- options?: SecondParameter<typeof mutator>,signal?: AbortSignal
-) => {
-      
-      
-      return mutator<AuditLogWithRelations[]>(
-      {url: `/audit-logs`, method: 'GET',
-        params, signal
-    },
-      options);
-    }
-  
-
-
-
-export const getAuditLogControllerFindQueryKey = (params?: AuditLogControllerFindParams,) => {
-    return [
-    `/audit-logs`, ...(params ? [params]: [])
-    ] as const;
-    }
-
-    
-export const getAuditLogControllerFindQueryOptions = <TData = Awaited<ReturnType<typeof auditLogControllerFind>>, TError = ErrorType<AuditLogControllerFind400 | AuditLogControllerFind401 | AuditLogControllerFind403 | AuditLogControllerFind422>>(params?: AuditLogControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof auditLogControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
-) => {
-
-const {query: queryOptions, request: requestOptions} = options ?? {};
-
-  const queryKey =  queryOptions?.queryKey ?? getAuditLogControllerFindQueryKey(params);
-
-  
-
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof auditLogControllerFind>>> = ({ signal }) => auditLogControllerFind(params, requestOptions, signal);
-
-      
-
-      
-
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof auditLogControllerFind>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
-}
-
-export type AuditLogControllerFindQueryResult = NonNullable<Awaited<ReturnType<typeof auditLogControllerFind>>>
-export type AuditLogControllerFindQueryError = ErrorType<AuditLogControllerFind400 | AuditLogControllerFind401 | AuditLogControllerFind403 | AuditLogControllerFind422>
-
-
-export function useAuditLogControllerFind<TData = Awaited<ReturnType<typeof auditLogControllerFind>>, TError = ErrorType<AuditLogControllerFind400 | AuditLogControllerFind401 | AuditLogControllerFind403 | AuditLogControllerFind422>>(
- params: undefined |  AuditLogControllerFindParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof auditLogControllerFind>>, TError, TData>> & Pick<
-        DefinedInitialDataOptions<
-          Awaited<ReturnType<typeof auditLogControllerFind>>,
-          TError,
-          Awaited<ReturnType<typeof auditLogControllerFind>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useAuditLogControllerFind<TData = Awaited<ReturnType<typeof auditLogControllerFind>>, TError = ErrorType<AuditLogControllerFind400 | AuditLogControllerFind401 | AuditLogControllerFind403 | AuditLogControllerFind422>>(
- params?: AuditLogControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof auditLogControllerFind>>, TError, TData>> & Pick<
-        UndefinedInitialDataOptions<
-          Awaited<ReturnType<typeof auditLogControllerFind>>,
-          TError,
-          Awaited<ReturnType<typeof auditLogControllerFind>>
-        > , 'initialData'
-      >, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-export function useAuditLogControllerFind<TData = Awaited<ReturnType<typeof auditLogControllerFind>>, TError = ErrorType<AuditLogControllerFind400 | AuditLogControllerFind401 | AuditLogControllerFind403 | AuditLogControllerFind422>>(
- params?: AuditLogControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof auditLogControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary List Audit Logs
- */
-
-export function useAuditLogControllerFind<TData = Awaited<ReturnType<typeof auditLogControllerFind>>, TError = ErrorType<AuditLogControllerFind400 | AuditLogControllerFind401 | AuditLogControllerFind403 | AuditLogControllerFind422>>(
- params?: AuditLogControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof auditLogControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
- , queryClient?: QueryClient 
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
-
-  const queryOptions = getAuditLogControllerFindQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
@@ -7302,6 +7126,475 @@ export function useLeadControllerFind<TData = Awaited<ReturnType<typeof leadCont
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getLeadControllerFindQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Entities present in the logs
+ */
+export const systemLogControllerGetEntities = (
+    
+ options?: SecondParameter<typeof mutator>,signal?: AbortSignal
+) => {
+      
+      
+      return mutator<string[]>(
+      {url: `/logs/entities`, method: 'GET', signal
+    },
+      options);
+    }
+  
+
+
+
+export const getSystemLogControllerGetEntitiesQueryKey = () => {
+    return [
+    `/logs/entities`
+    ] as const;
+    }
+
+    
+export const getSystemLogControllerGetEntitiesQueryOptions = <TData = Awaited<ReturnType<typeof systemLogControllerGetEntities>>, TError = ErrorType<SystemLogControllerGetEntities400 | SystemLogControllerGetEntities401 | SystemLogControllerGetEntities403 | SystemLogControllerGetEntities422>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetEntities>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getSystemLogControllerGetEntitiesQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof systemLogControllerGetEntities>>> = ({ signal }) => systemLogControllerGetEntities(requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetEntities>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type SystemLogControllerGetEntitiesQueryResult = NonNullable<Awaited<ReturnType<typeof systemLogControllerGetEntities>>>
+export type SystemLogControllerGetEntitiesQueryError = ErrorType<SystemLogControllerGetEntities400 | SystemLogControllerGetEntities401 | SystemLogControllerGetEntities403 | SystemLogControllerGetEntities422>
+
+
+export function useSystemLogControllerGetEntities<TData = Awaited<ReturnType<typeof systemLogControllerGetEntities>>, TError = ErrorType<SystemLogControllerGetEntities400 | SystemLogControllerGetEntities401 | SystemLogControllerGetEntities403 | SystemLogControllerGetEntities422>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetEntities>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof systemLogControllerGetEntities>>,
+          TError,
+          Awaited<ReturnType<typeof systemLogControllerGetEntities>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSystemLogControllerGetEntities<TData = Awaited<ReturnType<typeof systemLogControllerGetEntities>>, TError = ErrorType<SystemLogControllerGetEntities400 | SystemLogControllerGetEntities401 | SystemLogControllerGetEntities403 | SystemLogControllerGetEntities422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetEntities>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof systemLogControllerGetEntities>>,
+          TError,
+          Awaited<ReturnType<typeof systemLogControllerGetEntities>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSystemLogControllerGetEntities<TData = Awaited<ReturnType<typeof systemLogControllerGetEntities>>, TError = ErrorType<SystemLogControllerGetEntities400 | SystemLogControllerGetEntities401 | SystemLogControllerGetEntities403 | SystemLogControllerGetEntities422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetEntities>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Entities present in the logs
+ */
+
+export function useSystemLogControllerGetEntities<TData = Awaited<ReturnType<typeof systemLogControllerGetEntities>>, TError = ErrorType<SystemLogControllerGetEntities400 | SystemLogControllerGetEntities401 | SystemLogControllerGetEntities403 | SystemLogControllerGetEntities422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetEntities>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getSystemLogControllerGetEntitiesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Export system logs as CSV
+ */
+export const systemLogExportControllerExportCsv = (
+    params?: SystemLogExportControllerExportCsvParams,
+ options?: SecondParameter<typeof mutator>,signal?: AbortSignal
+) => {
+      
+      
+      return mutator<Blob>(
+      {url: `/logs/export/csv`, method: 'GET',
+        params,
+        responseType: 'blob', signal
+    },
+      options);
+    }
+  
+
+
+
+export const getSystemLogExportControllerExportCsvQueryKey = (params?: SystemLogExportControllerExportCsvParams,) => {
+    return [
+    `/logs/export/csv`, ...(params ? [params]: [])
+    ] as const;
+    }
+
+    
+export const getSystemLogExportControllerExportCsvQueryOptions = <TData = Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>, TError = ErrorType<SystemLogExportControllerExportCsv400 | SystemLogExportControllerExportCsv422>>(params?: SystemLogExportControllerExportCsvParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getSystemLogExportControllerExportCsvQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>> = ({ signal }) => systemLogExportControllerExportCsv(params, requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type SystemLogExportControllerExportCsvQueryResult = NonNullable<Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>>
+export type SystemLogExportControllerExportCsvQueryError = ErrorType<SystemLogExportControllerExportCsv400 | SystemLogExportControllerExportCsv422>
+
+
+export function useSystemLogExportControllerExportCsv<TData = Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>, TError = ErrorType<SystemLogExportControllerExportCsv400 | SystemLogExportControllerExportCsv422>>(
+ params: undefined |  SystemLogExportControllerExportCsvParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>,
+          TError,
+          Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSystemLogExportControllerExportCsv<TData = Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>, TError = ErrorType<SystemLogExportControllerExportCsv400 | SystemLogExportControllerExportCsv422>>(
+ params?: SystemLogExportControllerExportCsvParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>,
+          TError,
+          Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSystemLogExportControllerExportCsv<TData = Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>, TError = ErrorType<SystemLogExportControllerExportCsv400 | SystemLogExportControllerExportCsv422>>(
+ params?: SystemLogExportControllerExportCsvParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Export system logs as CSV
+ */
+
+export function useSystemLogExportControllerExportCsv<TData = Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>, TError = ErrorType<SystemLogExportControllerExportCsv400 | SystemLogExportControllerExportCsv422>>(
+ params?: SystemLogExportControllerExportCsvParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogExportControllerExportCsv>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getSystemLogExportControllerExportCsvQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Approximate location of an IP
+ */
+export const systemLogControllerGetIpLocation = (
+    params: SystemLogControllerGetIpLocationParams,
+ options?: SecondParameter<typeof mutator>,signal?: AbortSignal
+) => {
+      
+      
+      return mutator<SystemLogControllerGetIpLocation200>(
+      {url: `/logs/ip-location`, method: 'GET',
+        params, signal
+    },
+      options);
+    }
+  
+
+
+
+export const getSystemLogControllerGetIpLocationQueryKey = (params?: SystemLogControllerGetIpLocationParams,) => {
+    return [
+    `/logs/ip-location`, ...(params ? [params]: [])
+    ] as const;
+    }
+
+    
+export const getSystemLogControllerGetIpLocationQueryOptions = <TData = Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>, TError = ErrorType<SystemLogControllerGetIpLocation400 | SystemLogControllerGetIpLocation401 | SystemLogControllerGetIpLocation403 | SystemLogControllerGetIpLocation422>>(params: SystemLogControllerGetIpLocationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getSystemLogControllerGetIpLocationQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>> = ({ signal }) => systemLogControllerGetIpLocation(params, requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type SystemLogControllerGetIpLocationQueryResult = NonNullable<Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>>
+export type SystemLogControllerGetIpLocationQueryError = ErrorType<SystemLogControllerGetIpLocation400 | SystemLogControllerGetIpLocation401 | SystemLogControllerGetIpLocation403 | SystemLogControllerGetIpLocation422>
+
+
+export function useSystemLogControllerGetIpLocation<TData = Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>, TError = ErrorType<SystemLogControllerGetIpLocation400 | SystemLogControllerGetIpLocation401 | SystemLogControllerGetIpLocation403 | SystemLogControllerGetIpLocation422>>(
+ params: SystemLogControllerGetIpLocationParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>,
+          TError,
+          Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSystemLogControllerGetIpLocation<TData = Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>, TError = ErrorType<SystemLogControllerGetIpLocation400 | SystemLogControllerGetIpLocation401 | SystemLogControllerGetIpLocation403 | SystemLogControllerGetIpLocation422>>(
+ params: SystemLogControllerGetIpLocationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>,
+          TError,
+          Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSystemLogControllerGetIpLocation<TData = Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>, TError = ErrorType<SystemLogControllerGetIpLocation400 | SystemLogControllerGetIpLocation401 | SystemLogControllerGetIpLocation403 | SystemLogControllerGetIpLocation422>>(
+ params: SystemLogControllerGetIpLocationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Approximate location of an IP
+ */
+
+export function useSystemLogControllerGetIpLocation<TData = Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>, TError = ErrorType<SystemLogControllerGetIpLocation400 | SystemLogControllerGetIpLocation401 | SystemLogControllerGetIpLocation403 | SystemLogControllerGetIpLocation422>>(
+ params: SystemLogControllerGetIpLocationParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetIpLocation>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getSystemLogControllerGetIpLocationQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary Routes present in the logs
+ */
+export const systemLogControllerGetRoutes = (
+    
+ options?: SecondParameter<typeof mutator>,signal?: AbortSignal
+) => {
+      
+      
+      return mutator<string[]>(
+      {url: `/logs/routes`, method: 'GET', signal
+    },
+      options);
+    }
+  
+
+
+
+export const getSystemLogControllerGetRoutesQueryKey = () => {
+    return [
+    `/logs/routes`
+    ] as const;
+    }
+
+    
+export const getSystemLogControllerGetRoutesQueryOptions = <TData = Awaited<ReturnType<typeof systemLogControllerGetRoutes>>, TError = ErrorType<SystemLogControllerGetRoutes400 | SystemLogControllerGetRoutes401 | SystemLogControllerGetRoutes403 | SystemLogControllerGetRoutes422>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetRoutes>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getSystemLogControllerGetRoutesQueryKey();
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof systemLogControllerGetRoutes>>> = ({ signal }) => systemLogControllerGetRoutes(requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetRoutes>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type SystemLogControllerGetRoutesQueryResult = NonNullable<Awaited<ReturnType<typeof systemLogControllerGetRoutes>>>
+export type SystemLogControllerGetRoutesQueryError = ErrorType<SystemLogControllerGetRoutes400 | SystemLogControllerGetRoutes401 | SystemLogControllerGetRoutes403 | SystemLogControllerGetRoutes422>
+
+
+export function useSystemLogControllerGetRoutes<TData = Awaited<ReturnType<typeof systemLogControllerGetRoutes>>, TError = ErrorType<SystemLogControllerGetRoutes400 | SystemLogControllerGetRoutes401 | SystemLogControllerGetRoutes403 | SystemLogControllerGetRoutes422>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetRoutes>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof systemLogControllerGetRoutes>>,
+          TError,
+          Awaited<ReturnType<typeof systemLogControllerGetRoutes>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSystemLogControllerGetRoutes<TData = Awaited<ReturnType<typeof systemLogControllerGetRoutes>>, TError = ErrorType<SystemLogControllerGetRoutes400 | SystemLogControllerGetRoutes401 | SystemLogControllerGetRoutes403 | SystemLogControllerGetRoutes422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetRoutes>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof systemLogControllerGetRoutes>>,
+          TError,
+          Awaited<ReturnType<typeof systemLogControllerGetRoutes>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSystemLogControllerGetRoutes<TData = Awaited<ReturnType<typeof systemLogControllerGetRoutes>>, TError = ErrorType<SystemLogControllerGetRoutes400 | SystemLogControllerGetRoutes401 | SystemLogControllerGetRoutes403 | SystemLogControllerGetRoutes422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetRoutes>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Routes present in the logs
+ */
+
+export function useSystemLogControllerGetRoutes<TData = Awaited<ReturnType<typeof systemLogControllerGetRoutes>>, TError = ErrorType<SystemLogControllerGetRoutes400 | SystemLogControllerGetRoutes401 | SystemLogControllerGetRoutes403 | SystemLogControllerGetRoutes422>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerGetRoutes>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getSystemLogControllerGetRoutesQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  query.queryKey = queryOptions.queryKey ;
+
+  return query;
+}
+
+
+
+
+
+/**
+ * @summary List system logs
+ */
+export const systemLogControllerFind = (
+    params?: SystemLogControllerFindParams,
+ options?: SecondParameter<typeof mutator>,signal?: AbortSignal
+) => {
+      
+      
+      return mutator<SystemLogControllerFind200>(
+      {url: `/logs`, method: 'GET',
+        params, signal
+    },
+      options);
+    }
+  
+
+
+
+export const getSystemLogControllerFindQueryKey = (params?: SystemLogControllerFindParams,) => {
+    return [
+    `/logs`, ...(params ? [params]: [])
+    ] as const;
+    }
+
+    
+export const getSystemLogControllerFindQueryOptions = <TData = Awaited<ReturnType<typeof systemLogControllerFind>>, TError = ErrorType<SystemLogControllerFind400 | SystemLogControllerFind401 | SystemLogControllerFind403 | SystemLogControllerFind422>>(params?: SystemLogControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getSystemLogControllerFindQueryKey(params);
+
+  
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof systemLogControllerFind>>> = ({ signal }) => systemLogControllerFind(params, requestOptions, signal);
+
+      
+
+      
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerFind>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type SystemLogControllerFindQueryResult = NonNullable<Awaited<ReturnType<typeof systemLogControllerFind>>>
+export type SystemLogControllerFindQueryError = ErrorType<SystemLogControllerFind400 | SystemLogControllerFind401 | SystemLogControllerFind403 | SystemLogControllerFind422>
+
+
+export function useSystemLogControllerFind<TData = Awaited<ReturnType<typeof systemLogControllerFind>>, TError = ErrorType<SystemLogControllerFind400 | SystemLogControllerFind401 | SystemLogControllerFind403 | SystemLogControllerFind422>>(
+ params: undefined |  SystemLogControllerFindParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerFind>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof systemLogControllerFind>>,
+          TError,
+          Awaited<ReturnType<typeof systemLogControllerFind>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSystemLogControllerFind<TData = Awaited<ReturnType<typeof systemLogControllerFind>>, TError = ErrorType<SystemLogControllerFind400 | SystemLogControllerFind401 | SystemLogControllerFind403 | SystemLogControllerFind422>>(
+ params?: SystemLogControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerFind>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof systemLogControllerFind>>,
+          TError,
+          Awaited<ReturnType<typeof systemLogControllerFind>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSystemLogControllerFind<TData = Awaited<ReturnType<typeof systemLogControllerFind>>, TError = ErrorType<SystemLogControllerFind400 | SystemLogControllerFind401 | SystemLogControllerFind403 | SystemLogControllerFind422>>(
+ params?: SystemLogControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List system logs
+ */
+
+export function useSystemLogControllerFind<TData = Awaited<ReturnType<typeof systemLogControllerFind>>, TError = ErrorType<SystemLogControllerFind400 | SystemLogControllerFind401 | SystemLogControllerFind403 | SystemLogControllerFind422>>(
+ params?: SystemLogControllerFindParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof systemLogControllerFind>>, TError, TData>>, request?: SecondParameter<typeof mutator>}
+ , queryClient?: QueryClient 
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getSystemLogControllerFindQueryOptions(params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

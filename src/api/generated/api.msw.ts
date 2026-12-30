@@ -24,7 +24,6 @@ import type {
   AgendaReportControllerStatusSummary200Item,
   Attachment,
   AttachmentWithRelations,
-  AuditLogWithRelations,
   AuthControllerForgotPassword200,
   AuthControllerLogin200,
   AuthControllerRefresh200,
@@ -178,6 +177,8 @@ import type {
   SalesRentalsReportControllerByAgent200Item,
   SalesRentalsReportControllerSalesByStatus200Item,
   SalesRentalsReportControllerUpcomingRenewals200Item,
+  SystemLogControllerFind200,
+  SystemLogControllerGetIpLocation200,
   UserExcludingPasswordHash,
   UserExcludingPasswordHashWithRelations,
   UserHomeWidgetControllerList200,
@@ -196,10 +197,6 @@ export const getAttachmentControllerFindByIdResponseMock = (overrideResponse: Pa
 export const getAttachmentControllerCreateResponseMock = (overrideResponse: Partial< Attachment > = {}): Attachment => ({id: faker.string.alpha({length: {min: 10, max: 20}}), bodyBase64: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), mimeType: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 100}}), null]), size: faker.helpers.arrayElement([faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), null]), path: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), originalName: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 255}}), null]), createdAt: `${faker.date.past().toISOString().split('.')[0]}Z`, updatedAt: `${faker.date.past().toISOString().split('.')[0]}Z`, url: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), ...overrideResponse})
 
 export const getAttachmentControllerFindResponseMock = (): AttachmentWithRelations[] => (Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({id: faker.string.alpha({length: {min: 10, max: 20}}), bodyBase64: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), mimeType: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 100}}), null]), size: faker.helpers.arrayElement([faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), null]), path: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), originalName: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 255}}), null]), createdAt: `${faker.date.past().toISOString().split('.')[0]}Z`, updatedAt: `${faker.date.past().toISOString().split('.')[0]}Z`, url: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null])})))
-
-export const getAuditLogControllerCountResponseMock = (overrideResponse: Partial< LoopbackCount > = {}): LoopbackCount => ({count: faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), ...overrideResponse})
-
-export const getAuditLogControllerFindResponseMock = (): AuditLogWithRelations[] => (Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({id: faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), action: faker.helpers.arrayElement(['create','update','delete','login','logout','export'] as const), entity: faker.string.alpha({length: {min: 10, max: 40}}), entityId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), previousData: {}, newData: {}, propertyId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), source: faker.helpers.arrayElement([faker.helpers.arrayElement(['management','import','chatbot'] as const), null]), category: faker.helpers.arrayElement([faker.helpers.arrayElement(['data','price','status','activation','owner','responsible','photos','documents','features','rooms','fees','details'] as const), null]), changes: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({field: faker.string.alpha({length: {min: 10, max: 20}}), previous: {}, new: {}})), ip: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), createdAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), userId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), user: {id: faker.string.alpha({length: {min: 10, max: 20}}), fullName: faker.string.alpha({length: {min: 1, max: 150}}), email: faker.internet.email(), passwordHash: faker.string.alpha({length: {min: 10, max: 255}}), accessLevel: faker.helpers.arrayElement(['admin','broker'] as const), emailConfirmedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), passwordChangedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), sessionsRevokedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), lastLoginAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), phone: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 30}}), null]), brokerCode: faker.helpers.arrayElement([faker.string.alpha({length: {min: 1, max: 20}}), null]), active: faker.datatype.boolean(), createdAt: `${faker.date.past().toISOString().split('.')[0]}Z`, updatedAt: `${faker.date.past().toISOString().split('.')[0]}Z`, avatarId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), calendarColor: faker.helpers.arrayElement([faker.helpers.fromRegExp('^#[0-9A-Fa-f]{6}$'), null])}, foreignKey: {}})))
 
 export const getAuthControllerForgotPasswordResponseMock = (overrideResponse: Partial< AuthControllerForgotPassword200 > = {}): AuthControllerForgotPassword200 => ({message: faker.string.alpha({length: {min: 10, max: 20}}), ...overrideResponse})
 
@@ -296,6 +293,16 @@ export const getLeadControllerFindByIdResponseMock = (overrideResponse: Partial<
 export const getLeadControllerCreateResponseMock = (overrideResponse: Partial< Lead > = {}): Lead => ({purpose: faker.helpers.arrayElement([faker.helpers.arrayElement(['rent','sale','rent_or_sale'] as const), null]), expiresAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), minBudget: faker.helpers.arrayElement([faker.number.float({min: 0, max: 999999999999, fractionDigits: 2}), null]), minAreaSqm: faker.helpers.arrayElement([faker.number.float({min: 0, max: 99999999, fractionDigits: 2}), null]), maxAreaSqm: faker.helpers.arrayElement([faker.number.float({min: 0, max: 99999999, fractionDigits: 2}), null]), minRooms: faker.helpers.arrayElement([faker.number.float({min: 0, max: 32767, fractionDigits: 2}), null]), maxRooms: faker.helpers.arrayElement([faker.number.float({min: 0, max: 32767, fractionDigits: 2}), null]), minBedrooms: faker.helpers.arrayElement([faker.number.float({min: 0, max: 32767, fractionDigits: 2}), null]), maxBedrooms: faker.helpers.arrayElement([faker.number.float({min: 0, max: 32767, fractionDigits: 2}), null]), minBathrooms: faker.helpers.arrayElement([faker.number.float({min: 0, max: 32767, fractionDigits: 2}), null]), maxBathrooms: faker.helpers.arrayElement([faker.number.float({min: 0, max: 32767, fractionDigits: 2}), null]), minFloor: faker.helpers.arrayElement([faker.number.float({min: -5, max: 200, fractionDigits: 2}), null]), maxFloor: faker.helpers.arrayElement([faker.number.float({min: -5, max: 200, fractionDigits: 2}), null]), wantsElevator: faker.datatype.boolean(), wantsParking: faker.datatype.boolean(), wantsTerrace: faker.datatype.boolean(), wantsBalcony: faker.datatype.boolean(), wantsGarden: faker.datatype.boolean(), wantsCondominium: faker.datatype.boolean(), wantsLowFloor: faker.datatype.boolean(), wantsMidFloor: faker.datatype.boolean(), wantsHighFloor: faker.datatype.boolean(), wantsTopFloor: faker.datatype.boolean(), wantsBarrierFree: faker.datatype.boolean(), id: faker.string.alpha({length: {min: 10, max: 20}}), externalId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 120}}), null]), name: faker.helpers.fromRegExp('\S'), phone: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 30}}), null]), email: faker.helpers.arrayElement([faker.internet.email(), null]), firstContactAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), status: faker.helpers.arrayElement([faker.helpers.arrayElement(['new','contacted','negotiating','converted','lost'] as const), null]), source: faker.helpers.arrayElement([faker.helpers.arrayElement(['portal','site','phone','referral','social_media','walk_in','whatsapp_chatbot','showcase','internet','other'] as const), null]), kanbanPosition: faker.helpers.arrayElement([faker.number.float({min: 0, max: 2147483647, fractionDigits: 2}), null]), convertedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), lossReason: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), notes: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), requestType: faker.helpers.arrayElement([faker.helpers.arrayElement(['search','valuation','contact'] as const), null]), maxBudget: faker.helpers.arrayElement([faker.number.float({min: 0, max: 999999999999, fractionDigits: 2}), null]), subject: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 200}}), null]), syncedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), createdAt: `${faker.date.past().toISOString().split('.')[0]}Z`, updatedAt: `${faker.date.past().toISOString().split('.')[0]}Z`, lastChangedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), lastChangedById: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), categoryId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), assignedToId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), assignedReception: faker.helpers.arrayElement([faker.helpers.arrayElement(['naples','portici'] as const), null]), marketingOptOutAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), ...overrideResponse})
 
 export const getLeadControllerFindResponseMock = (): LeadWithRelations[] => (Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({purpose: faker.helpers.arrayElement([faker.helpers.arrayElement(['rent','sale','rent_or_sale'] as const), null]), expiresAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), minBudget: faker.helpers.arrayElement([faker.number.float({min: 0, max: 999999999999, fractionDigits: 2}), null]), minAreaSqm: faker.helpers.arrayElement([faker.number.float({min: 0, max: 99999999, fractionDigits: 2}), null]), maxAreaSqm: faker.helpers.arrayElement([faker.number.float({min: 0, max: 99999999, fractionDigits: 2}), null]), minRooms: faker.helpers.arrayElement([faker.number.float({min: 0, max: 32767, fractionDigits: 2}), null]), maxRooms: faker.helpers.arrayElement([faker.number.float({min: 0, max: 32767, fractionDigits: 2}), null]), minBedrooms: faker.helpers.arrayElement([faker.number.float({min: 0, max: 32767, fractionDigits: 2}), null]), maxBedrooms: faker.helpers.arrayElement([faker.number.float({min: 0, max: 32767, fractionDigits: 2}), null]), minBathrooms: faker.helpers.arrayElement([faker.number.float({min: 0, max: 32767, fractionDigits: 2}), null]), maxBathrooms: faker.helpers.arrayElement([faker.number.float({min: 0, max: 32767, fractionDigits: 2}), null]), minFloor: faker.helpers.arrayElement([faker.number.float({min: -5, max: 200, fractionDigits: 2}), null]), maxFloor: faker.helpers.arrayElement([faker.number.float({min: -5, max: 200, fractionDigits: 2}), null]), wantsElevator: faker.datatype.boolean(), wantsParking: faker.datatype.boolean(), wantsTerrace: faker.datatype.boolean(), wantsBalcony: faker.datatype.boolean(), wantsGarden: faker.datatype.boolean(), wantsCondominium: faker.datatype.boolean(), wantsLowFloor: faker.datatype.boolean(), wantsMidFloor: faker.datatype.boolean(), wantsHighFloor: faker.datatype.boolean(), wantsTopFloor: faker.datatype.boolean(), wantsBarrierFree: faker.datatype.boolean(), id: faker.string.alpha({length: {min: 10, max: 20}}), externalId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 120}}), null]), name: faker.helpers.fromRegExp('\S'), phone: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 30}}), null]), email: faker.helpers.arrayElement([faker.internet.email(), null]), firstContactAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), status: faker.helpers.arrayElement([faker.helpers.arrayElement(['new','contacted','negotiating','converted','lost'] as const), null]), source: faker.helpers.arrayElement([faker.helpers.arrayElement(['portal','site','phone','referral','social_media','walk_in','whatsapp_chatbot','showcase','internet','other'] as const), null]), kanbanPosition: faker.helpers.arrayElement([faker.number.float({min: 0, max: 2147483647, fractionDigits: 2}), null]), convertedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), lossReason: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), notes: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), requestType: faker.helpers.arrayElement([faker.helpers.arrayElement(['search','valuation','contact'] as const), null]), maxBudget: faker.helpers.arrayElement([faker.number.float({min: 0, max: 999999999999, fractionDigits: 2}), null]), subject: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 200}}), null]), syncedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), createdAt: `${faker.date.past().toISOString().split('.')[0]}Z`, updatedAt: `${faker.date.past().toISOString().split('.')[0]}Z`, lastChangedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), lastChangedById: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), categoryId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), assignedToId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), assignedReception: faker.helpers.arrayElement([faker.helpers.arrayElement(['naples','portici'] as const), null]), marketingOptOutAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), lastChangedBy: {id: faker.string.alpha({length: {min: 10, max: 20}}), fullName: faker.string.alpha({length: {min: 1, max: 150}}), email: faker.internet.email(), passwordHash: faker.string.alpha({length: {min: 10, max: 255}}), accessLevel: faker.helpers.arrayElement(['admin','broker'] as const), emailConfirmedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), passwordChangedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), sessionsRevokedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), lastLoginAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), phone: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 30}}), null]), brokerCode: faker.helpers.arrayElement([faker.string.alpha({length: {min: 1, max: 20}}), null]), active: faker.datatype.boolean(), createdAt: `${faker.date.past().toISOString().split('.')[0]}Z`, updatedAt: `${faker.date.past().toISOString().split('.')[0]}Z`, avatarId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), calendarColor: faker.helpers.arrayElement([faker.helpers.fromRegExp('^#[0-9A-Fa-f]{6}$'), null])}, foreignKey: {}, category: {id: faker.string.alpha({length: {min: 10, max: 20}}), name: faker.helpers.fromRegExp('\S'), slug: faker.helpers.fromRegExp('^[a-z0-9]+(?:-[a-z0-9]+)*$'), icon: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 60}}), null]), kind: faker.helpers.arrayElement([faker.helpers.arrayElement(['residential','commercial','industrial','land','attachment','construction_site'] as const), null]), displayOrder: faker.helpers.arrayElement([faker.number.float({min: 0, max: 32767, fractionDigits: 2}), null]), active: faker.datatype.boolean()}, assignedTo: {id: faker.string.alpha({length: {min: 10, max: 20}}), fullName: faker.string.alpha({length: {min: 1, max: 150}}), email: faker.internet.email(), passwordHash: faker.string.alpha({length: {min: 10, max: 255}}), accessLevel: faker.helpers.arrayElement(['admin','broker'] as const), emailConfirmedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), passwordChangedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), sessionsRevokedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), lastLoginAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), phone: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 30}}), null]), brokerCode: faker.helpers.arrayElement([faker.string.alpha({length: {min: 1, max: 20}}), null]), active: faker.datatype.boolean(), createdAt: `${faker.date.past().toISOString().split('.')[0]}Z`, updatedAt: `${faker.date.past().toISOString().split('.')[0]}Z`, avatarId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), calendarColor: faker.helpers.arrayElement([faker.helpers.fromRegExp('^#[0-9A-Fa-f]{6}$'), null])}, leadProperties: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({id: faker.string.alpha({length: {min: 10, max: 20}}), source: faker.helpers.arrayElement([faker.helpers.arrayElement(['automatic','manual'] as const), null]), primary: faker.datatype.boolean(), leadId: faker.string.alpha({length: {min: 10, max: 20}}), propertyId: faker.string.alpha({length: {min: 10, max: 20}}), matchScore: faker.helpers.arrayElement([faker.number.float({min: 0, max: 32767, fractionDigits: 2}), null]), matchTotal: faker.helpers.arrayElement([faker.number.float({min: 0, max: 32767, fractionDigits: 2}), null]), matchedCriteria: faker.helpers.arrayElements(['category','city','zones','budget','area','rooms','bedrooms','bathrooms','floor','elevator','parking','terrace','balcony'] as const), unmatchedCriteria: faker.helpers.arrayElements(['category','city','zones','budget','area','rooms','bedrooms','bathrooms','floor','elevator','parking','terrace','balcony'] as const), contactStatus: faker.helpers.arrayElement([faker.helpers.arrayElement(['to_contact','contacted','not_interested','visit_scheduled'] as const), null]), contactStatusUpdatedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), matchedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), contactStatusUpdatedById: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null])})), purchaseProposals: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({id: faker.string.alpha({length: {min: 10, max: 20}}), number: faker.string.alpha({length: {min: 1, max: 20}}), proposalAmount: faker.number.float({min: 0, max: 999999999999, fractionDigits: 2}), paymentMethod: faker.helpers.arrayElement(['cash','financed','direct_installments','exchange','other'] as const), status: faker.helpers.arrayElement([faker.helpers.arrayElement(['received','negotiating','accepted','rejected'] as const), null]), funnelPosition: faker.helpers.arrayElement([faker.number.float({min: 0, max: 2147483647, fractionDigits: 2}), null]), financed: faker.datatype.boolean(), proposalDate: `${faker.date.past().toISOString().split('.')[0]}Z`, validUntil: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), rejectionReason: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), notes: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), createdAt: `${faker.date.past().toISOString().split('.')[0]}Z`, updatedAt: `${faker.date.past().toISOString().split('.')[0]}Z`, propertyId: faker.string.alpha({length: {min: 10, max: 20}}), buyerId: faker.string.alpha({length: {min: 10, max: 20}}), leadId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), createdById: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), lastChangedAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null]), lastChangedById: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null])})), leadNeighborhoods: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({id: faker.string.alpha({length: {min: 10, max: 20}}), leadId: faker.string.alpha({length: {min: 10, max: 20}}), neighborhoodId: faker.string.alpha({length: {min: 10, max: 20}})})), leadCities: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({id: faker.string.alpha({length: {min: 10, max: 20}}), leadId: faker.string.alpha({length: {min: 10, max: 20}}), cityId: faker.string.alpha({length: {min: 10, max: 20}})}))})))
+
+export const getSystemLogControllerGetEntitiesResponseMock = (): string[] => (Array.from({length: faker.number.int({min: 1,max: 10})}, () => faker.word.sample()))
+
+export const getSystemLogExportControllerExportCsvResponseMock = (): Blob => (new Blob(faker.helpers.arrayElements(faker.word.words(10).split(' '))))
+
+export const getSystemLogControllerGetIpLocationResponseMock = (overrideResponse: Partial< SystemLogControllerGetIpLocation200 > = {}): SystemLogControllerGetIpLocation200 => ({latitude: faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), longitude: faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), city: faker.string.alpha({length: {min: 10, max: 20}}), region: faker.string.alpha({length: {min: 10, max: 20}}), country: faker.string.alpha({length: {min: 10, max: 20}}), ...overrideResponse})
+
+export const getSystemLogControllerGetRoutesResponseMock = (): string[] => (Array.from({length: faker.number.int({min: 1,max: 10})}, () => faker.word.sample()))
+
+export const getSystemLogControllerFindResponseMock = (overrideResponse: Partial< SystemLogControllerFind200 > = {}): SystemLogControllerFind200 => ({data: Array.from({ length: faker.number.int({ min: 1, max: 10 }) }, (_, i) => i + 1).map(() => ({id: faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), userId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), userEmail: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), ip: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), method: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), path: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), statusCode: faker.helpers.arrayElement([faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), null]), durationMs: faker.helpers.arrayElement([faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), null]), entity: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), entityId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), propertyId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), contractId: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), action: faker.helpers.arrayElement([faker.helpers.arrayElement(['create','update','delete','login','logout','export'] as const), null]), before: {}, after: {}, errorMessage: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), errorStack: faker.helpers.arrayElement([faker.string.alpha({length: {min: 10, max: 20}}), null]), legacyId: faker.helpers.arrayElement([faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), null]), createdAt: faker.helpers.arrayElement([`${faker.date.past().toISOString().split('.')[0]}Z`, null])})), total: faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), ...overrideResponse})
 
 export const getMarketingCampaignControllerSendResponseMock = (overrideResponse: Partial< MarketingCampaignControllerSend200 > = {}): MarketingCampaignControllerSend200 => ({sent: faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), failed: faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), skipped: faker.number.float({min: undefined, max: undefined, fractionDigits: 2}), ...overrideResponse})
 
@@ -672,30 +679,6 @@ export const getAttachmentControllerFindMockHandler = (overrideResponse?: Attach
     return new HttpResponse(JSON.stringify(overrideResponse !== undefined
     ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
     : getAttachmentControllerFindResponseMock()),
-      { status: 200,
-        headers: { 'Content-Type': 'application/json' }
-      })
-  }, options)
-}
-
-export const getAuditLogControllerCountMockHandler = (overrideResponse?: LoopbackCount | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<LoopbackCount> | LoopbackCount), options?: RequestHandlerOptions) => {
-  return http.get('*/audit-logs/count', async (info) => {
-  
-    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
-    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
-    : getAuditLogControllerCountResponseMock()),
-      { status: 200,
-        headers: { 'Content-Type': 'application/json' }
-      })
-  }, options)
-}
-
-export const getAuditLogControllerFindMockHandler = (overrideResponse?: AuditLogWithRelations[] | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<AuditLogWithRelations[]> | AuditLogWithRelations[]), options?: RequestHandlerOptions) => {
-  return http.get('*/audit-logs', async (info) => {
-  
-    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
-    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
-    : getAuditLogControllerFindResponseMock()),
       { status: 200,
         headers: { 'Content-Type': 'application/json' }
       })
@@ -1462,6 +1445,66 @@ export const getLeadControllerFindMockHandler = (overrideResponse?: LeadWithRela
     return new HttpResponse(JSON.stringify(overrideResponse !== undefined
     ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
     : getLeadControllerFindResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getSystemLogControllerGetEntitiesMockHandler = (overrideResponse?: string[] | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<string[]> | string[]), options?: RequestHandlerOptions) => {
+  return http.get('*/logs/entities', async (info) => {
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getSystemLogControllerGetEntitiesResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getSystemLogExportControllerExportCsvMockHandler = (overrideResponse?: Blob | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<Blob> | Blob), options?: RequestHandlerOptions) => {
+  return http.get('*/logs/export/csv', async (info) => {
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getSystemLogExportControllerExportCsvResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getSystemLogControllerGetIpLocationMockHandler = (overrideResponse?: SystemLogControllerGetIpLocation200 | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<SystemLogControllerGetIpLocation200> | SystemLogControllerGetIpLocation200), options?: RequestHandlerOptions) => {
+  return http.get('*/logs/ip-location', async (info) => {
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getSystemLogControllerGetIpLocationResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getSystemLogControllerGetRoutesMockHandler = (overrideResponse?: string[] | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<string[]> | string[]), options?: RequestHandlerOptions) => {
+  return http.get('*/logs/routes', async (info) => {
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getSystemLogControllerGetRoutesResponseMock()),
+      { status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      })
+  }, options)
+}
+
+export const getSystemLogControllerFindMockHandler = (overrideResponse?: SystemLogControllerFind200 | ((info: Parameters<Parameters<typeof http.get>[1]>[0]) => Promise<SystemLogControllerFind200> | SystemLogControllerFind200), options?: RequestHandlerOptions) => {
+  return http.get('*/logs', async (info) => {
+  
+    return new HttpResponse(JSON.stringify(overrideResponse !== undefined
+    ? (typeof overrideResponse === "function" ? await overrideResponse(info) : overrideResponse)
+    : getSystemLogControllerFindResponseMock()),
       { status: 200,
         headers: { 'Content-Type': 'application/json' }
       })
@@ -3775,8 +3818,6 @@ export const getDevitApiMock = () => [
   getAttachmentControllerFindByIdMockHandler(),
   getAttachmentControllerCreateMockHandler(),
   getAttachmentControllerFindMockHandler(),
-  getAuditLogControllerCountMockHandler(),
-  getAuditLogControllerFindMockHandler(),
   getAuthControllerForgotPasswordMockHandler(),
   getAuthControllerLoginMockHandler(),
   getAuthControllerLogoutMockHandler(),
@@ -3844,6 +3885,11 @@ export const getDevitApiMock = () => [
   getLeadControllerDeleteByIdMockHandler(),
   getLeadControllerCreateMockHandler(),
   getLeadControllerFindMockHandler(),
+  getSystemLogControllerGetEntitiesMockHandler(),
+  getSystemLogExportControllerExportCsvMockHandler(),
+  getSystemLogControllerGetIpLocationMockHandler(),
+  getSystemLogControllerGetRoutesMockHandler(),
+  getSystemLogControllerFindMockHandler(),
   getMarketingCampaignControllerSendMockHandler(),
   getMarketingWhatsappControllerQrCodeMockHandler(),
   getMarketingWhatsappControllerStatusMockHandler(),

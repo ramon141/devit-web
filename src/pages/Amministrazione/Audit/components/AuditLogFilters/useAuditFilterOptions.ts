@@ -1,23 +1,30 @@
 import { useTranslation } from 'react-i18next'
-import { useUserControllerFind } from '@/api/generated/api'
-import { AuditLogAction } from '@/api/generated/models/auditLogAction'
-import { AuditLogWithRelationsCategory } from '@/api/generated/models/auditLogWithRelationsCategory'
-import { AuditLogWithRelationsSource } from '@/api/generated/models/auditLogWithRelationsSource'
-import { AUDIT_ENTITIES } from '@/shared/constants/ui/auditEntities'
+import {
+  useSystemLogControllerGetEntities,
+  useUserControllerFind,
+} from '@/api/generated/api'
+import { SystemLogAction } from '@/api/generated/models/systemLogAction'
+
+const LOG_TYPES = ['AUDIT', 'REQUEST', 'ERROR']
+const STATUS_CODES = [200, 201, 204, 400, 401, 403, 404, 409, 422, 429, 500]
 
 export function useAuditFilterOptions() {
   const { t } = useTranslation('amministrazione')
   const { data: users } = useUserControllerFind({ filter: { order: ['fullName ASC'] } })
+  const { data: entities } = useSystemLogControllerGetEntities()
 
   const toOptions = (values: readonly string[], prefix: string) =>
     values.map((value) => ({ value, label: t(`${prefix}.${value}`, { defaultValue: value }) }))
 
   return {
-    actions: toOptions(Object.values(AuditLogAction), 'auditLogTable.actions'),
-    entities: toOptions(AUDIT_ENTITIES, 'auditLogTable.entities')
+    types: toOptions(LOG_TYPES, 'auditFilters.types'),
+    actions: toOptions(
+      Object.values(SystemLogAction).filter((action) => action !== null),
+      'auditLogTable.actions',
+    ),
+    entities: toOptions(entities ?? [], 'auditLogTable.entities')
       .sort((first, second) => first.label.localeCompare(second.label)),
-    sources: toOptions(Object.values(AuditLogWithRelationsSource), 'auditFilters.sources'),
-    categories: toOptions(Object.values(AuditLogWithRelationsCategory), 'auditFilters.categories'),
     users: (users ?? []).map((user) => ({ value: user.id ?? '', label: user.fullName })),
+    statusCodes: STATUS_CODES.map((code) => ({ value: String(code), label: String(code) })),
   }
 }

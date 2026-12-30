@@ -26,10 +26,10 @@ function ActionButton({ label, onClick, children }: ActionButtonProps) {
           <Button
             type="button"
             variant="ghost"
-            size="icon-xs"
+            size="icon-sm"
             aria-label={label}
             onClick={onClick}
-            className="text-foreground hover:bg-accent"
+            className="rounded-full text-foreground hover:bg-accent"
           />
         }
       >
@@ -51,7 +51,7 @@ function CalendarEventHoverCardActions({
   const { t } = useTranslation('agenda')
 
   return (
-    <div className="flex shrink-0 items-center gap-0.5">
+    <div className="flex shrink-0 items-center gap-0.5 rounded-full bg-white p-1 shadow-sm">
       <ActionButton label={t('agenda:hoverCard.edit')} onClick={onEdit}>
         <Pencil className="size-4" color={ACTION_COLORS.edit} />
       </ActionButton>

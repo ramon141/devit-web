@@ -32,3 +32,16 @@ export function getUserColor(userId: string | null | undefined) {
 export function getEventColor(event: CalendarEventWithRelations) {
   return event.backgroundColor || confirmationColors[event.confirmationStatus ?? 'pending']
 }
+
+// quem atende o compromisso: o corretor escolhido ou, sem ele, quem criou
+export function getEventUser(event: CalendarEventWithRelations) {
+  return event.broker ?? event.createdBy
+}
+
+// texto escuro em fundos claros (amarelo, rosa) e branco nos demais
+export function getReadableTextColor(hex: string) {
+  const [red = 0, green = 0, blue = 0] = [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16))
+  const brightness = (red * 299 + green * 587 + blue * 114) / 1000
+
+  return brightness > 150 ? '#14171a' : '#ffffff'
+}

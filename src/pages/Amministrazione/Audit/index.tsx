@@ -1,14 +1,22 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import ListHeader from '@/components/list/ListHeader'
 import TablePagination from '@/components/list/TablePagination'
 import JoyrideWrapper from '@/components/feedback/JoyrideWrapper'
 import TourFab from '@/components/feedback/TourFab'
+import type { SystemLog } from '@/api/generated/models'
 import { useAuditLogList } from '@/pages/Amministrazione/Audit/hooks/useAuditLogList'
 import { useAuditTour } from '@/pages/Amministrazione/Audit/hooks/useAuditTour'
 import AuditLogTable from '@/pages/Amministrazione/Audit/components/AuditLogTable'
 import AuditLogFilters from '@/pages/Amministrazione/Audit/components/AuditLogFilters'
+import AuditLogDetail from '@/pages/Amministrazione/Audit/components/AuditLogDetail'
+import AuditLogSummary from '@/pages/Amministrazione/Audit/components/AuditLogSummary'
+import ExportCsvButton from '@/pages/Amministrazione/Audit/components/ExportCsvButton'
 
 function Audit() {
-  const { logs, isLoading, totalItems, pageSize, page, setPage, filters, setFilters } =
-    useAuditLogList()
+  const { t } = useTranslation('amministrazione')
+  const list = useAuditLogList()
+  const [selected, setSelected] = useState<SystemLog | null>(null)
   const { run, stepIndex, tourKey, steps, handleJoyrideCallback, startTour } = useAuditTour()
 
   return (
@@ -22,18 +30,28 @@ function Audit() {
       />
       <TourFab onClick={startTour} />
 
-      <AuditLogFilters filters={filters} onChange={setFilters} />
+      <ListHeader
+        search={list.filters.path}
+        onSearchChange={(path) => list.setFilters({ ...list.filters, path })}
+        searchPlaceholder={t('auditFilters.searchPlaceholder')}
+        actions={<ExportCsvButton params={list.params} />}
+        filters={<AuditLogFilters filters={list.filters} onChange={list.setFilters} />}
+      />
+
+      <AuditLogSummary params={list.params} />
 
       <div id="audit-table">
-        <AuditLogTable logs={logs} isLoading={isLoading} />
+        <AuditLogTable logs={list.logs} isLoading={list.isLoading} onSelect={setSelected} />
       </div>
 
       <TablePagination
-        page={page}
-        pageSize={pageSize}
-        totalItems={totalItems}
-        onPageChange={setPage}
+        page={list.page}
+        pageSize={list.pageSize}
+        totalItems={list.totalItems}
+        onPageChange={list.setPage}
       />
+
+      <AuditLogDetail log={selected} onClose={() => setSelected(null)} />
     </div>
   )
 }

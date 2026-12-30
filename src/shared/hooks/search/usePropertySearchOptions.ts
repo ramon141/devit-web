@@ -54,3 +54,22 @@ export function usePropertySearchOptions(selectedId?: string) {
 
   return { options, properties: knownProperties, isLoading, search, setSearch }
 }
+
+// Versão para seleção múltipla: além da busca, carrega os já selecionados
+export function usePropertySearchOptionsMulti(selectedIds: string[]) {
+  const search = usePropertySearchOptions()
+
+  const { data: selectedProperties } = usePropertyControllerFind(
+    { filter: { where: { id: { inq: selectedIds } }, fields: { id: true, code: true, title: true } } },
+    { query: { enabled: selectedIds.length > 0 } },
+  )
+
+  const selectedOptions: SearchableSelectOption[] = (selectedProperties ?? []).map((property) => ({
+    value: property.id ?? '',
+    label: propertyLabel(property),
+  }))
+
+  const otherOptions = search.options.filter((option) => !selectedIds.includes(option.value))
+
+  return { ...search, options: [...selectedOptions, ...otherOptions] }
+}

@@ -102,7 +102,7 @@ export function useCalendarEventList() {
     filter: {
       where: buildWhere(range, filters),
       order: ['startAt ASC'],
-      include: ['lead', 'owner', 'createdBy'],
+      include: ['lead', 'owner', 'createdBy', 'broker'],
     },
   }, KEEP_PREVIOUS_DATA)
 

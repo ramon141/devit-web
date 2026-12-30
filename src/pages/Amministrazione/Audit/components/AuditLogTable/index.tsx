@@ -1,56 +1,46 @@
-import { StatusBadge } from '@/components/ui/display/status-badge'
 import { useTranslation } from 'react-i18next'
 import DataTable, { type DataTableColumn } from '@/components/list/DataTable'
-import { useUserControllerFind } from '@/api/generated/api'
-import type { AuditLog } from '@/api/generated/models'
-import { AuditLogAction } from '@/api/generated/models/auditLogAction'
+import { StatusBadge } from '@/components/ui/display/status-badge'
+import type { SystemLog } from '@/api/generated/models'
 import { formatDateTime } from '@/shared/utils/format/formatDate'
 
 type AuditLogTableProps = {
-  logs: AuditLog[]
+  logs: SystemLog[]
   isLoading: boolean
+  onSelect: (log: SystemLog) => void
 }
 
-function AuditLogTable({ logs, isLoading }: AuditLogTableProps) {
+function AuditLogTable({ logs, isLoading, onSelect }: AuditLogTableProps) {
   const { t } = useTranslation('amministrazione')
 
-  const actionLabels: Record<string, string> = Object.fromEntries(
-    Object.values(AuditLogAction).map(action => [
-      action,
-      t(`auditLogTable.actions.${action}`),
-    ]),
-  )
-
-  const userIds = [...new Set(logs.flatMap((log) => (log.userId ? [log.userId] : [])))]
-  const { data: users } = useUserControllerFind(
-    { filter: { where: { id: { inq: userIds } } } },
-    { query: { enabled: userIds.length > 0 } },
-  )
-  const userNames = new Map((users ?? []).map((user) => [user.id, user.fullName]))
-
-  const columns: DataTableColumn<AuditLog>[] = [
+  const columns: DataTableColumn<SystemLog>[] = [
+    { header: t('auditLogTable.columns.date'), cell: (log) => formatDateTime(log.createdAt ?? undefined) },
+    { header: t('auditLogTable.columns.user'), cell: (log) => log.userEmail ?? '—' },
     {
       header: t('auditLogTable.columns.action'),
-      cell: (log) => <StatusBadge value={log.action}>{actionLabels[log.action] ?? log.action}</StatusBadge>,
+      cell: (log) =>
+        log.action ? (
+          <StatusBadge value={log.action}>{t(`auditLogTable.actions.${log.action}`)}</StatusBadge>
+        ) : '—',
     },
     {
       header: t('auditLogTable.columns.entity'),
+      cell: (log) =>
+        log.entity ? t(`auditLogTable.entities.${log.entity}`, { defaultValue: log.entity }) : '—',
+    },
+    {
+      header: t('auditLogTable.columns.request'),
+      cellClassName: 'max-w-64 truncate text-xs text-muted-foreground',
+      cell: (log) => (log.path ? `${log.method} ${log.path}` : '—'),
+    },
+    {
+      header: t('auditLogTable.columns.status'),
       cell: (log) => (
-        <span className="font-medium">
-          {t(`auditLogTable.entities.${log.entity}`, { defaultValue: log.entity })}
+        <span className={log.errorMessage ? 'font-medium text-destructive' : ''}>
+          {log.statusCode ?? '—'}
         </span>
       ),
     },
-    {
-      header: t('auditLogTable.columns.entityId'),
-      cellClassName: 'max-w-40 truncate text-xs text-muted-foreground',
-      cell: (log) => log.entityId ?? '—',
-    },
-    {
-      header: t('auditLogTable.columns.user'),
-      cell: (log) => (log.userId ? (userNames.get(log.userId) ?? log.userId) : '—'),
-    },
-    { header: t('auditLogTable.columns.date'), cell: (log) => formatDateTime(log.createdAt) },
   ]
 
   return (
@@ -60,6 +50,7 @@ function AuditLogTable({ logs, isLoading }: AuditLogTableProps) {
       keyExtractor={(log) => String(log.id ?? '')}
       isLoading={isLoading}
       emptyMessage={t('auditLogTable.empty')}
+      onRowClick={onSelect}
     />
   )
 }

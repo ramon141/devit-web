@@ -1,7 +1,7 @@
 import SearchableSelect, { type SearchableSelectProps } from '@/components/fields/SearchableSelect'
 import MultiSelectField from '@/components/fields/MultiSelectField'
 import { usePersonSearchOptions, usePersonSearchOptionsMulti } from '@/shared/hooks/search/usePersonSearchOptions'
-import { usePropertySearchOptions } from '@/shared/hooks/search/usePropertySearchOptions'
+import { usePropertySearchOptions, usePropertySearchOptionsMulti } from '@/shared/hooks/search/usePropertySearchOptions'
 import { useLeadSearchOptions } from '@/shared/hooks/search/useLeadSearchOptions'
 import { useProposalSearchOptions } from '@/shared/hooks/search/useProposalSearchOptions'
 import type { PersonRole } from '@/api/generated/models'
@@ -51,6 +51,20 @@ export function PersonMultiSelect({ values, ...props }: PersonMultiSelectProps) 
       {...props}
       values={values}
       options={[...selectedOptions, ...options]}
+      isLoading={isLoading}
+      onSearchChange={setSearch}
+    />
+  )
+}
+
+export function PropertyMultiSelect({ values, ...props }: PersonMultiSelectProps) {
+  const { options, isLoading, setSearch } = usePropertySearchOptionsMulti(values)
+
+  return (
+    <MultiSelectField
+      {...props}
+      values={values}
+      options={options}
       isLoading={isLoading}
       onSearchChange={setSearch}
     />

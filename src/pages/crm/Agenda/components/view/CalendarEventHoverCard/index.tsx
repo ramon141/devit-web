@@ -1,13 +1,10 @@
 import { useRef } from 'react'
 import { createPortal } from 'react-dom'
-import dayjs from 'dayjs'
-import { useTranslation } from 'react-i18next'
 import type { CalendarEventWithRelations } from '@/api/generated/models'
 import CalendarEventDetails from '@/pages/crm/Agenda/components/view/CalendarEventDetails'
+import CalendarEventHoverCardHeader from '@/pages/crm/Agenda/components/view/CalendarEventHoverCard/components/CalendarEventHoverCardHeader'
 import CalendarEventHoverCardActions from '@/pages/crm/Agenda/components/view/CalendarEventHoverCard/components/CalendarEventHoverCardActions'
-import { getEventColor } from '@/pages/crm/Agenda/utils/eventColors'
 import { printElement } from '@/shared/utils/files/printElement'
-import { formatDate } from '@/shared/utils/format/formatDate'
 
 const CARD_WIDTH = 420
 const CARD_MAX_HEIGHT = 460
@@ -55,19 +52,12 @@ function CalendarEventHoverCard({
   onAttachments,
   onDelete,
 }: CalendarEventHoverCardProps) {
-  const { t } = useTranslation('agenda')
   const cardRef = useRef<HTMLDivElement>(null)
 
   if (!state) return null
 
   const { event } = state
   const { left, top, bottom } = getPosition(state.rect)
-
-  const timeRange = t('agenda:hoverCard.timeRange', {
-    date: formatDate(event.startAt),
-    start: dayjs(event.startAt).format('HH:mm'),
-    end: dayjs(event.endAt).format('HH:mm'),
-  })
 
   return createPortal(
     <div
@@ -76,7 +66,7 @@ function CalendarEventHoverCard({
       ref={cardRef}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
-      className="fixed z-50 flex animate-in flex-col overflow-hidden rounded-lg border bg-card shadow-xl duration-150 fade-in-0 zoom-in-95"
+      className="fixed z-50 flex animate-in flex-col overflow-hidden rounded-2xl border bg-card shadow-xl duration-150 fade-in-0 zoom-in-95"
       style={{
         left,
         top,
@@ -85,15 +75,7 @@ function CalendarEventHoverCard({
         maxHeight: CARD_MAX_HEIGHT,
       }}
     >
-      <div
-        className="flex items-start justify-between gap-3 border-b border-l-4 px-3 py-2"
-        style={{ borderLeftColor: getEventColor(event) }}
-      >
-        <div className="min-w-0">
-          <p className="truncate font-semibold">{event.title}</p>
-          <p className="text-xs text-muted-foreground">{timeRange}</p>
-        </div>
-
+      <CalendarEventHoverCardHeader event={event}>
         <CalendarEventHoverCardActions
           onEdit={() => onEdit(event)}
           onDuplicate={() => onDuplicate(event)}
@@ -101,10 +83,10 @@ function CalendarEventHoverCard({
           onAttachments={() => onAttachments(event)}
           onDelete={() => onDelete(event)}
         />
-      </div>
+      </CalendarEventHoverCardHeader>
 
-      <div className="overflow-y-auto p-3">
-        <CalendarEventDetails event={event} />
+      <div className="overflow-y-auto p-4">
+        <CalendarEventDetails event={event} hideTime />
       </div>
     </div>,
     // o portal precisa ficar dentro do root do React, senão os eventos de mouse

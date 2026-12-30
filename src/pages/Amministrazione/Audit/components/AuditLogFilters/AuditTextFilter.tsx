@@ -5,21 +5,13 @@ type AuditTextFilterProps = {
   id: string
   label: string
   value: string
-  error?: string
   onChange: (value: string) => void
 }
 
-function AuditTextFilter({ id, label, value, error, onChange }: AuditTextFilterProps) {
+function AuditTextFilter({ id, label, value, onChange }: AuditTextFilterProps) {
   return (
     <FormFieldWrapper id={id} label={label} htmlFor={`${id}-input`}>
-      <Input
-        id={`${id}-input`}
-        value={value}
-        aria-invalid={Boolean(error)}
-        onChange={(event) => onChange(event.target.value)}
-      />
-
-      {error && <p className="text-xs text-destructive">{error}</p>}
+      <Input id={`${id}-input`} value={value} onChange={(event) => onChange(event.target.value)} />
     </FormFieldWrapper>
   )
 }

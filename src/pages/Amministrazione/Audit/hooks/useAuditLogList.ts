@@ -1,40 +1,36 @@
-import { KEEP_PREVIOUS_DATA } from '@/shared/constants/ui/queryOptions'
 import { useState } from 'react'
-import { useAuditLogControllerCount, useAuditLogControllerFind } from '@/api/generated/api'
+import { useSystemLogControllerFind } from '@/api/generated/api'
+import { KEEP_PREVIOUS_DATA } from '@/shared/constants/ui/queryOptions'
 import { AUDIT_PAGE_SIZE as PAGE_SIZE } from '@/shared/constants/ui/pagination'
 import { useDebouncedValue } from '@/shared/hooks/ui/useDebouncedValue'
-import { buildAuditWhere, emptyAuditFilters, type AuditFiltersValues } from './auditWhere'
+import { buildLogParams, emptyLogFilters, type LogFiltersValues } from './logParams'
 
 export function useAuditLogList() {
   const [page, setPage] = useState(1)
-  const [filters, setFiltersState] = useState<AuditFiltersValues>(emptyAuditFilters)
-  const entityId = useDebouncedValue(filters.entityId)
+  const [filters, setFiltersState] = useState<LogFiltersValues>(emptyLogFilters)
   const ip = useDebouncedValue(filters.ip)
-  const where = buildAuditWhere({ ...filters, entityId, ip })
+  const errorText = useDebouncedValue(filters.errorText)
+  const path = useDebouncedValue(filters.path)
+  const params = buildLogParams({ ...filters, ip, errorText, path })
 
-  const { data: logs, isLoading } = useAuditLogControllerFind({
-    filter: {
-      where,
-      order: ['createdAt DESC'],
-      limit: PAGE_SIZE,
-      skip: (page - 1) * PAGE_SIZE,
-    },
-  }, KEEP_PREVIOUS_DATA)
+  const { data, isLoading } = useSystemLogControllerFind(
+    { ...params, page, limit: PAGE_SIZE },
+    KEEP_PREVIOUS_DATA,
+  )
 
-  const { data: countResult } = useAuditLogControllerCount({ where }, KEEP_PREVIOUS_DATA)
-
-  function setFilters(next: AuditFiltersValues) {
+  function setFilters(next: LogFiltersValues) {
     setFiltersState(next)
     setPage(1)
   }
 
   return {
+    logs: data?.data ?? [],
+    totalItems: data?.total ?? 0,
+    pageSize: PAGE_SIZE,
+    params,
     filters,
     setFilters,
-    logs: logs ?? [],
     isLoading,
-    totalItems: countResult?.count ?? 0,
-    pageSize: PAGE_SIZE,
     page,
     setPage,
   }

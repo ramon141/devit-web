@@ -40,11 +40,12 @@
       "export": "Esportazione"
     },
     "columns": {
+      "date": "Data",
+      "user": "Utente",
       "action": "Azione",
       "entity": "Entità",
-      "entityId": "ID entità",
-      "user": "Utente",
-      "date": "Data"
+      "request": "Richiesta",
+      "status": "Stato"
     },
     "empty": "Nessun log trovato.",
     "entities": {
@@ -313,12 +314,12 @@
         "content": "Qui puoi consultare lo storico delle azioni eseguite nel sistema."
       },
       "table": {
-        "title": "Elenco eventi",
-        "content": "Ogni riga registra un'azione: il tipo di azione, l'entità coinvolta, l'id dell'entità, l'utente responsabile e la data/ora."
+        "title": "Elenco registrazioni",
+        "content": "Ogni riga mostra quando, chi, cosa è stato fatto e il risultato."
       },
       "filters": {
         "title": "Filtri",
-        "content": "Combina i filtri per trovare azioni specifiche. Immobile, origine e tipo di modifica riguardano lo storico degli immobili. ID entità e indirizzo IP vanno inseriti per intero."
+        "content": "Combina i filtri per trovare azioni, richieste ed errori. Clicca su una registrazione per vedere il prima e dopo e la posizione approssimativa. Le registrazioni sono conservate per 1 anno."
       }
     },
     "utenti": {
@@ -529,35 +530,40 @@
   },
   "auditFilters": {
     "all": "Tutti",
+    "type": "Tipo",
     "action": "Azione",
     "entity": "Entità",
     "user": "Utente",
     "property": "Immobile",
-    "source": "Origine",
-    "category": "Tipo di modifica",
-    "entityId": "ID entità",
+    "status": "Stato",
     "ip": "Indirizzo IP",
+    "errorText": "Testo dell'errore",
     "period": "Periodo",
-    "invalidEntityId": "Inserisci l'ID completo",
-    "invalidIp": "Inserisci l'IP completo",
-    "sources": {
-      "management": "Gestionale",
-      "import": "Importazione",
-      "chatbot": "Chatbot"
+    "clear": "Pulisci filtri",
+    "types": {
+      "AUDIT": "Audit",
+      "REQUEST": "Richiesta",
+      "ERROR": "Errore"
     },
-    "categories": {
-      "data": "Dati",
-      "price": "Prezzo",
-      "status": "Stato",
-      "activation": "Attivazione",
-      "owner": "Proprietario",
-      "responsible": "Responsabile",
-      "photos": "Foto",
-      "documents": "Documenti",
-      "features": "Caratteristiche",
-      "rooms": "Locali",
-      "fees": "Spese",
-      "details": "Dettagli"
-    }
+    "searchPlaceholder": "Cerca per percorso..."
+  },
+  "auditDetail": {
+    "title": "Dettagli della registrazione",
+    "duration": "Durata: {{value}} ms",
+    "before": "Prima",
+    "after": "Dopo",
+    "error": "Errore",
+    "errorStack": "Dettaglio tecnico dell'errore"
+  },
+  "auditExport": {
+    "label": "Esporta CSV",
+    "pending": "Generazione del file...",
+    "success": "File generato."
+  },
+  "auditSummary": {
+    "total": "Registrazioni totali",
+    "audit": "Audit",
+    "request": "Richieste",
+    "error": "Errori"
   }
 }
