@@ -19,7 +19,7 @@ function ClientMatches({ group, isOpen, selected, reachable, onToggle }: ClientM
         ${isOpen ? 'grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'}`}
     >
       <div className="overflow-hidden">
-        <ul className="grid gap-1 border-t p-2">
+        <ul className="grid grid-cols-1 gap-1 border-t p-2">
           {group.items.map((match) => (
             <MatchRow
               key={match.id}

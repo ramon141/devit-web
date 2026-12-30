@@ -1,5 +1,10 @@
 import type { LeadPropertyWithRelations } from '@/api/generated/models'
 import { Checkbox } from '@/components/ui/form/checkbox'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/overlay/tooltip'
 import MatchScore from './MatchScore'
 
 type MatchRowProps = {
@@ -22,7 +27,12 @@ function MatchRow({ match, checked, disabled, onToggle }: MatchRowProps) {
           {match.property?.code}
         </span>
 
-        <span className="min-w-0 flex-1 truncate text-sm">{match.property?.title}</span>
+        <Tooltip>
+          <TooltipTrigger render={<span className="min-w-0 flex-1 truncate text-sm" />}>
+            {match.property?.title}
+          </TooltipTrigger>
+          <TooltipContent>{match.property?.title}</TooltipContent>
+        </Tooltip>
 
         {match.matchTotal != null && (
           <MatchScore score={match.matchScore ?? 0} total={match.matchTotal} />
